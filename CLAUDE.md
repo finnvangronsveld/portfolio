@@ -116,8 +116,11 @@ Python, React, SQL). Die site heeft nog lege plekken tussen haakjes: dat zijn de
 - De breedteverhouding van de naam (0.316 / 0.0905 in `site.css`) is opgemeten voor Archivo; bij een ander font opnieuw meten.
 - Git: repo `finnvangronsveld/portfolio` (privé, branch main), eerste commit 9/12/2026. De oude repo's heten nu
   `old-portfolio-2026` (daaruit draait wellicht de huidige finnvangronsveld.be op Railway), `old-portfolio-personal`, `old-portfolio-v1`.
-- Hosting: Finn wil deze site op Railway op finnvangronsveld.be (vervangt de huidige). Nog NIET gedaan: Railway-CLI staat
-  niet op deze pc en inloggen moet Finn zelf. Vóór de wissel: `/unslop` met storyvideo, echte teksten, SEO/GEO-standaard.
+- Hosting (live sinds 9/12/2026): Railway-project `portfolio-2026`, service `lab-main` bouwt uit `finnvangronsveld/portfolio`
+  (main, auto-deploy bij push) en draagt finnvangronsveld.be + www. Build/start via `railway.json` (`npm run build`,
+  `npm run start` = `serve dist`). CLI: `npx @railway/cli@latest` (ingelogd). De bronrepo wijzigen kan enkel in het dashboard.
+  Service `portfolio` (portfolio-production-35fb88c6.up.railway.app) was de test en mag weg; `web` en `lab-preview` zijn nog de oude.
+  Nog te doen op de live site: `/unslop` met storyvideo, echte teksten, SEO/GEO-standaard (robots, security.txt, headers).
 - `scripts/linkedin-banner.mjs` (dev-server moet draaien) maakt `exports/linkedin-banner.png` (4752 x 1188); `--top/--nx/--ny/--nw` als opties.
 - `scripts/despot.py <id> <x> <y> <straal>` haalt een stofvlek uit de lucht in alle breedtes van een headerfoto (gedaan voor
   giraf en schoenen, zelfde sensorvlek rechtsboven; onbewerkte versies in `.tmp/backup-photos`).
