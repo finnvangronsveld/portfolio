@@ -1,0 +1,142 @@
+[
+  {
+    "id": "giraf",
+    "ratio": 1.5,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "alt": {
+      "nl": "Giraf als silhouet tegen een avondlucht",
+      "en": "Giraffe silhouetted against an evening sky"
+    }
+  },
+  {
+    "id": "olifant",
+    "ratio": 1.5,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "alt": {
+      "nl": "Olifant met jong steekt een zandweg over",
+      "en": "Elephant and calf crossing a dirt road"
+    }
+  },
+  {
+    "id": "leeuw",
+    "ratio": 1.5,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "alt": {
+      "nl": "Leeuw en leeuwin in hoog droog gras",
+      "en": "Lion and lioness in tall dry grass"
+    }
+  },
+  {
+    "id": "golven",
+    "ratio": 1.5,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "alt": {
+      "nl": "Golven breken op rotsen onder een grijze lucht",
+      "en": "Waves breaking on rocks under a grey sky"
+    }
+  },
+  {
+    "id": "silhouet",
+    "ratio": 1.5,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "alt": {
+      "nl": "Silhouet van een persoon voor de lage zon",
+      "en": "Silhouette of a person in front of the low sun"
+    }
+  },
+  {
+    "id": "boom",
+    "ratio": 1.5,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "alt": {
+      "nl": "Boom op een heuvel bij zonsondergang",
+      "en": "Tree on a hill at sunset"
+    }
+  },
+  {
+    "id": "zon",
+    "ratio": 1.5,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "alt": {
+      "nl": "Kale boom naast de ondergaande zon",
+      "en": "Bare tree beside the setting sun"
+    }
+  },
+  {
+    "id": "schoenen",
+    "ratio": 1.5,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "alt": {
+      "nl": "Twee witte sneakers omhoog tegen de lucht, op een boot",
+      "en": "Two white sneakers up against the sky, on a boat"
+    }
+  },
+  {
+    "id": "auto",
+    "ratio": 1.5,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "alt": {
+      "nl": "Oranje oldtimer voor een geel huis in Kaapstad",
+      "en": "Orange vintage car in front of a yellow house in Cape Town"
+    }
+  },
+  {
+    "id": "kust",
+    "ratio": 1.5,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "alt": {
+      "nl": "Iemand in een groene trui loopt met open armen over de rotsen aan de kust",
+      "en": "Someone in a green jumper walking across coastal rocks with arms out"
+    }
+  }
+]

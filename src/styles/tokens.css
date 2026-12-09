@@ -1,0 +1,42 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem;
+  --text-display: clamp(3.1rem, 6.4vw, 7.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --container: 1280px; --gutter: 64px; --gap-columns: 32px; --section-gap: 144px;
+  --z-base: 1; --z-raised: 10; --z-nav: 300; --z-intro: 600;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1); --ease-swipe: cubic-bezier(0.77, 0, 0.18, 1);
+
+  /* huisstijl van Finn (2025 LOGO): donkerblauw als basis, lichtblauw en lime als accenten */
+  --color-paper: oklch(15% 0.028 268); --color-paper-2: oklch(20% 0.035 268); --color-paper-3: oklch(26% 0.04 268);
+  --color-ink: oklch(97% 0.006 260); --color-ink-2: oklch(86% 0.015 260); --color-muted: oklch(70% 0.025 262);
+  --color-rule: oklch(31% 0.035 268);
+  --color-accent: oklch(72% 0.13 145); --color-accent-ink: oklch(15% 0.028 268); --color-focus: oklch(72% 0.13 145);
+  --color-brand-blue: oklch(63% 0.06 250);
+  /* de naam op de foto: wit dat onderaan meekleurt met de foto; per headerfoto een eigen verloop */
+  --color-name-1: oklch(100% 0 0);
+  --name-schoenen-2: oklch(98% 0.02 240); --name-schoenen-3: oklch(95% 0.045 240); --dim-schoenen: 0.94;
+  --name-giraf-2: oklch(96% 0.035 75); --name-giraf-3: oklch(94% 0.055 68); --dim-giraf: 1;
+  --name-auto-2: oklch(98% 0.02 80); --name-auto-3: oklch(96% 0.05 80); --dim-auto: 0.8;
+  --name-kust-2: oklch(98% 0.02 140); --name-kust-3: oklch(95% 0.045 140); --dim-kust: 0.84;
+  /* overgang van de foto naar de pagina en de omtrek van de naam in de footer */
+  --color-fade: oklch(15% 0.028 268 / 0);
+  --color-panel: oklch(17% 0.03 268 / 0.72); --color-veil: oklch(12% 0.03 268 / 0.45);
+  --color-scroll: oklch(100% 0 0 / 0.22); --color-scroll-hover: oklch(100% 0 0 / 0.4);
+  --color-laptop: oklch(36% 0.012 265); --color-laptop-hi: oklch(56% 0.012 265); --color-laptop-lo: oklch(25% 0.012 265); --color-laptop-key: oklch(11% 0.008 265); --color-laptop-cap: oklch(17% 0.008 265);
+  --color-screen-glow: oklch(80% 0.06 250 / 0.16); --color-floor: oklch(0% 0 0 / 0.55);
+  --color-outline: oklch(97% 0.006 260 / 0.34);
+  --color-scrim: oklch(15% 0.028 268 / 0.42);
+  /* glas van de navbar */
+  --color-glass: oklch(15% 0.028 268 / 0.2); --color-glass-sheen: oklch(100% 0 0 / 0.07); --color-glass-rim: oklch(100% 0 0 / 0.1); --color-glass-top: oklch(100% 0 0 / 0.42); --color-glass-shade: oklch(0% 0 0 / 0.45);
+  /* stoffen van het wezen (later, src/liquid) */
+  --color-water: oklch(78% 0.07 215); --color-mercury: oklch(70% 0.01 250);
+
+  /* één familie, zoals het woordmerk: breed en zwaar voor koppen, gewoon voor tekst */
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px;
+  --tracking-display: -0.02em;
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 72px; --gap-columns: 16px; } }

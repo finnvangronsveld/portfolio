@@ -1,0 +1,117 @@
+# portfolio-liquid
+
+Persoonlijke portfolio van Finn Vangronsveld (Retie): alles over hem (school, projecten, studentenjobs, reizen, fotografie,
+dj, wie hij is). Tweetalig NL/EN. Idee: een stille site die pas leeft als je iets doet, met water/glas als materiaal.
+De vorige poging staat in `PROJECTS\personal-portfolio` (enkel feiten hergebruiken, niet het 3D-ontwerp).
+
+## Stand (9/12/2026)
+Proefversie van de landing, een voorstelscherm en een footer:
+1. Header: schermvullende foto, kiesbaar uit vier (giraf = standaard, schoenen op de boot, oranje auto (album-580: low angle, auto klein; door Finn zelf aangewezen), zus aan
+   de kust; auto en kust NIET bijsnijden, Finn wil de foto zoals hij is) met kleine previews rechtsonder. De naam (FINN / VANGRONSVELD, even breed zoals in het woordmerk) staat ACHTER
+   het onderwerp: een uitgesneden voorgrondlaag (`<id>-fg-*.webp`) ligt bovenop de tekst. De naam staat bij elke foto op
+   dezelfde plek; kleurverloop en helderheid verschillen per foto (`--name-<id>-*`, `--dim-<id>` in `tokens.css`;
+   `--dim` is een `brightness()` op foto EN uitsnede, zodat de uitsnede niet afsteekt). Wisselen = schuine veeg
+   (clip-path, 950 ms, `src/glass/hero.ts`): oude en nieuwe lagen met dezelfde rand, na `decode()`. Keuze in
+   localStorage `hero-scene`. Parallax: scroll-gestuurde CSS-animatie op de compositor waar de browser dat kent (`par-css`, `par-photo`/`par-name`), anders `--sy` via JS rechtstreeks in de scroll-gebeurtenis (een extra rAF deed het haperen). Zodra de naam in de navbar verschijnt, vervaagt de grote naam
+   (klasse `name-gone` op `<html>`, gezet in `nav.ts`).
+   Finn wil ENKEL foto's met een echt propere uitsnede. Afgevallen: kat, leeuw, kale boom, aap, groep op de rots,
+   olifanten, poes, en de eerste (zijdelingse) autofoto.
+   Onderaan de header: links social icons (Instagram, LinkedIn, GitHub, mail; links van finnvangronsveld.be), in het
+   midden de slogan met de pijl, rechts de fotokiezer. De naam in de navbar staat in het midden van de balk.
+2. Intro (`src/glass/intro.ts`): Finns logo verschijnt uit lange schetslijnen, vult zich, en vliegt dan naar zijn plek
+   in de navbar terwijl het donker wegtrekt; naam, slogan en nav komen tijdens die vlucht op. Moet snappy blijven.
+3. Navbar (naar het voorbeeld van sunday.ai dat Finn stuurde): bovenaan enkel het logo, gecentreerd, zonder glas. Zodra
+   je ±18% van de schermhoogte gescrold hebt (of de grote naam de balk raakt) gebeurt alles in één beweging (520 ms,
+   niet scrol-gekoppeld): de grote naam vervaagt (`name-gone`), het logo schuift opzij, de naam komt erachter, de hamburger
+   verschijnt en het glas groeit vanuit het midden open, gelijk met het schuivende logo (clip-path op `--p`), tot de glazen druppel met lensbreking (`is-named`, `src/glass/nav.ts`). De hamburger laat een
+   paneel uit de balk groeien (`.menu`, clip-path-morph, logo en kruis schuiven naar de hoeken) en een `.scrim` vervaagt
+   de rest van de pagina. Sluiten: kruis, klik ernaast, Esc, een link of 120 px scrollen. Zonder JS staan er gewone
+   links in een `<noscript>`. De rand van het glas is één uitgespaarde ring van 1 px (`.nav__glass::after`).
+4. Voorstelscherm (`#over`): Finns banner uit de ATLAZ-fotoshoot (`G:/My Drive/ATLAZ/Brand/SOCIALS/PHOTOS/V2/BANNER.jpg`)
+   over de volle breedte, de titel groot ACHTER hem (zelfde truc als de header, uitsnede `banner-fg-*.webp` via
+   `scripts/banner.py`), de twee alinea's op de lege muur links en rechts, feitenrij eronder. (De lichtvlek die de cursor volgde is weer weg: Finn haatte die.) Afgekeurd: het oude portret ("kut") en de versie
+   met een lichte band boven de foto ("nog altijd niet").
+4b. Projecten (`#projecten`, `src/glass/projects.ts`): een CSS-3D-laptop (deksel, toetsen, trackpad, rand, schaduw) die in
+   één beweging openklapt zodra hij in beeld komt (`is-ready` + `is-open`), GEEN scroll-lock (Finn wou dat niet). Je klikt
+   door vijf projecten; het scherm veegt naar het volgende, de tekst wisselt mee. Zolang je niets doet loopt hij zelf door:
+   het lime lijntje onder de actieve naam is een CSS-animatie (`proj-progress`, 5,5 s) en `animationend` zet het volgende
+   project; pauze bij hover op de lijst. Geen hover-effect op de laptop en geen blur-filters in deze sectie (Finn: mag niet laggen). Projecten en teksten uit
+   finnvangronsveld.be (`site.ts` > `projects`). Schermbeelden in `public/projects`: sites via `.tmp/shots/shoot.mjs`
+   (playwright-core uit `FlipForward/app` + Chrome); DriverDash = drie schermen uit `PROJECTS/driverdash/mobile/store/screenshots`
+   (demo-gegevens "Sam"), want Finn wou de app zien, niet de landingspagina.
+4c. Trackrecord (`#track`, `src/glass/reveal.ts`): de 13 regels van de timeline op finnvangronsveld.be (`site.ts` > `track`),
+   één lijn links die meevult met de scrol, knooppunten die vollopen, open ring voor wat gepland is, filter op soort
+   (alles/school/werk/persoonlijk) die de rest dimt. De fotosectie is weggehaald (komt later terug).
+4c2. Interesses (`#interesses`, onder het trackrecord): zelfde wissel als de projecten (`[data-switcher]` in
+   `src/glass/projects.ts` bedient beide), maar gespiegeld: vrijstaand beeld links (`.stage`), lijst rechts, het woord groot
+   in omtrek achter het beeld. Drie items: dj en producer, fotografie, auto's (`site.ts` > `interests`). De beelden zijn
+   door Gemini GEGENEREERD (Finn vroeg dat zelf, via zijn Chrome): draaitafels, Sony a7 III, donkergroene 911 Turbo S
+   recht van achter; uitgesneden met `scripts/cutout_obj.py <id> <bron>` naar `public/interests`, afmetingen in
+   `src/data/interests.json`. Bronnen in `originals/interests/`. Geen echte foto's: vermelden als Finn ernaar vraagt.
+4d. Opkomen: `[data-reveal]` krijgt `is-in` (reveal.ts); `.rise .l` = letters die omhoog komen, `.rv` = blokken die opkomen.
+   Klasse `js` op `<html>` komt van het inline script in `Base.astro`; zonder JS staat alles er gewoon.
+4e. Taal: knop met wereldbol rechtsboven in de header (scrolt mee weg), in het menu en in de footer. De wissel laadt de
+   pagina NIET opnieuw (`src/glass/lang.ts`): de andere taal wordt opgehaald, enkel tekst en attributen worden vervangen
+   (`sync`), de tekstblokken vervagen uit en in, URL via `pushState`. Nieuwe secties: zorg dat NL en EN dezelfde
+   DOM-structuur hebben en zet het tekstblok in de `:is(...)`-lijst in `site.css`. Schuifbalk: smal en donker.
+5. Footer (`.end`): mailadres groot, socials en links, daaronder de naam over de volle breedte, gevuld met het verloop van
+   de headernaam; letters komen één voor één omhoog en liften bij hover. De cursorlens met de giraffoto is weg (`foot.ts` bestaat niet meer).
+6. Kleur: donkerblauw uit Finns huisstijl als basis, lime als accent (het bruin van eerst vond hij lelijk).
+
+Wat Finn afkeurde (niet opnieuw doen): de zandkleurige layout met losse afdrukken ("lelijk"), een trage intro met
+laadlijn en cirkel ("mega kut"), de overgang waarbij je door het logo naar de site zoomt ("kut"), bruine sitekleur,
+een navbar die half gevormd blijft hangen bij een beetje scrollen, een donkere rand rond het glas, het font Bricolage Grotesque ("basisfont beu"), een te grote naam.
+Finn kijkt mee in Zen (Firefox): altijd ook de Firefox-weg van de lens nakijken (`?lens=clone` dwingt die af in Chrome).
+
+Huisstijl: `G:\My Drive\Finn Vangronsveld5 LOGO` (SVG van het icoon, PNG's van het woordmerk). Het icoon staat in
+`src/components/Logo.astro` en `public/favicon.svg`.
+
+Basisinhoud: finnvangronsveld.be is de recentste bron (3e jaar Toegepaste Informatica Thomas More Geel, afstuderen 2027;
+oprichter FlipForward; ATLAZ Records sinds feb 2026; chauffeur bij Get Driven sinds nov 2025; stage VanRoey Turnhout
+maart 2027 gepland; 15 jaar scouts waarvan 4 als leider; dj sinds sept 2023, hardstyle; Sony a7 III; reizen Marokko 2023,
+Zuid-Korea 2023 (Wereldjamboree), Bali en Java 2024, Zuid-Afrika 2026; project DriverDash; skills Java, C#, .NET, PHP,
+Python, React, SQL). Die site heeft nog lege plekken tussen haakjes: dat zijn de vragen voor het interview.
+
+## Stack en structuur
+- Astro 7 + TypeScript, geen UI-framework. Statische HTML per taal: `src/pages/{nl,en}/index.astro`, `/` stuurt door naar `/nl/`.
+- `src/components/Page.astro` is de pagina, `src/layouts/Base.astro` de schil (intro-overlay, SVG-filter `#drop`, scripts).
+- `src/content/site.ts`: alle zichtbare tekst per taal (nu proeftekst).
+- `src/styles/{tokens,base,site}.css`: alle kleuren en fonts via tokens in `tokens.css`. Font lokaal via Fontsource:
+  Archivo Variable (breed en zwaar voor koppen, `wdth` 125 / 900; gewoon voor tekst).
+- `src/glass/nav.ts`: bouwt een verplaatsingskaart (canvas naar PNG) voor `feDisplacementMap` (filter `#drop` in Base)
+  en zet `--p` (0..1) op de nav volgens de scrolpositie. Chromium zet het filter op de achtergrond
+  (`backdrop-filter: url(#drop)`, klasse `glass-warp`); Firefox/Zen/Safari krijgen mat glas (gewone backdrop-blur, klasse `glass-blur`): de
+  meescrollende kopie met lens haperde bij scrollen en bestaat enkel nog achter `?lens=clone` (klasse `glass-clone`). Instellingen: `BEZEL`, `STRENGTH`, `DISTANCE`.
+- `src/glass/intro.ts` + de `intro-*`-regels in `site.css`: de intro. Klasse `intro` komt van een inline script in de head
+  (niet bij "minder beweging", niet na een taalwissel); `intro-go` start het opkomen van de inhoud.
+- `src/liquid/`: onafgewerkte motor voor een vrij bewegend waterwezen (WebGL2-shader, renderer, stoffen, geluid).
+  Wordt nu nergens geladen. `director.ts`, `sim.ts` en `main.ts` bestaan nog niet of zijn leeg.
+- `scripts/cutout_ai.py <id> <foto> <ai|sky> [uitsnede|-] [focus]` (focus = vak rond een klein onderwerp, geeft een veel fijner masker; masker wordt verhard en 1 px ingekrompen) maakt een headerfoto plus voorgrondlaag (`ai` = rembg, lokaal model;
+  `sky` = alles wat donkerder is dan de lucht). Venv in `.tmp/venv` (`pip install "rembg[cpu]" pillow numpy`).
+  `scripts/extend_sky.py` rekt de egale lucht bovenaan uit om een onderwerp omlaag te schuiven (gebruikt voor de kale boom).
+  `scripts/cutout.mjs` is de oudere versie voor de giraf.
+- `originals/afrika/` (niet in git; `afrika-NNN` = nummering van een onvolledige eerste doorloop, `album-NNN` = positie in het volledige album van 731, lijst in `.tmp/saf/full.json`, ophalen met `.tmp/saf/get.py`; schoenen = album-700, auto = afrika-326, kust = WALLPAPERS SAF-557): 38 gekozen foto's uit Finns Google Photos-album "ZUID AFRIKA FINN" (2400 px breed),
+  zonder herkenbare gezichten van anderen. Nummer in de bestandsnaam = positie in het album. Headerfoto's: 168 en 220.
+- `scripts/photos.mjs`: verkleint een selectie uit `G:\My Drive\Afbeeldingen\WALLPAPERS\DESKTOP` naar `public/photos`
+  (WebP, 480/960/1600/2400) en schrijft `src/data/photos.json`. Originelen nooit in de repo.
+  `scripts/contact.mjs <map> <uit.jpg>` maakt een contactblad om foto's te kiezen.
+
+## Draaien
+- `npm run dev` (poort 4321), `npm run build`, `npm run photos`.
+
+## Conventies
+- Hallmark-vloer: geen letterlijke kleuren of fonts buiten `tokens.css`, enkel `transform`/`opacity`/`filter`/`clip`/`mask`
+  animeren, alles zichtbaar zonder JS, `prefers-reduced-motion` gerespecteerd.
+- Geen verzonnen feiten over Finn. Tekst in Vlaams Nederlands en Engels, geen slogans.
+- Gsm is een eigen layout; altijd nakijken op 360 tot 430 px.
+
+## Open
+- Tweakit.ai (assets die Finn vet vindt): catalogus met login en credits; Finn moet zelf inloggen en zeggen welke
+  assets hij wil. Niet zelf een account maken of credits uitgeven.
+- Glas: in Chrome nagekeken via beide wegen; in Zen kijkt Finn zelf na.
+- Interview met Finn per thema (hij wil uitgebreid bevraagd worden), daarna echte inhoud in `src/content`.
+- Beslissen of het vrij bewegende waterwezen (`src/liquid`) er nog komt, of dat het glas van de navbar de richting wordt.
+- Geluid: bronnen (enkel CC0) eerst aan Finn voorleggen, pas daarna downloaden; `CREDITS.md` bijhouden.
+- De lens-kopie is nog niet in echte Firefox/Zen en Safari nagekeken, enkel afgedwongen in Chrome.
+- De breedteverhouding van de naam (0.316 / 0.0905 in `site.css`) is opgemeten voor Archivo; bij een ander font opnieuw meten.
+- Nog niet gedaan: git-commit, graphify, sloplint, hosting en domein. Vóór livegang `/unslop` met storyvideo.

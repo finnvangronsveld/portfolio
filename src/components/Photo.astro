@@ -1,0 +1,23 @@
+---
+import photos from '../data/photos.json';
+import type { Lang } from '../content/site';
+
+interface Props { id: string; lang: Lang; sizes: string; eager?: boolean; hero?: boolean }
+const { id, lang, sizes, eager = false, hero = false } = Astro.props;
+const p = photos.find((x) => x.id === id)!;
+const w = p.widths[p.widths.length - 1];
+const h = Math.round(w / p.ratio);
+const srcset = p.widths.map((x) => `/photos/${id}-${x}.webp ${x}w`).join(', ');
+---
+<img
+  src={`/photos/${id}-${p.widths[1]}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={w}
+  height={h}
+  alt={p.alt[lang]}
+  data-liquid-photo={id}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={hero ? 'high' : undefined}
+/>

@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/site.css';
+import { site, type Lang } from '../content/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = site[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="alternate" hreflang="nl" href="/nl/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Intro enkel met scripting aan, zonder "minder beweging", en niet opnieuw na een taalwissel.
+      (function () {
+        document.documentElement.classList.add('js');
+        var skip = sessionStorage.getItem('skip-intro');
+        sessionStorage.removeItem('skip-intro');
+        if (!skip && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+        // na een taalwissel: tekst begint vervaagd en de pagina staat op dezelfde scrolpositie (src/glass/lang.ts)
+        var swap = sessionStorage.getItem('lang-swap');
+        if (swap !== null) {
+          sessionStorage.removeItem('lang-swap');
+          document.documentElement.classList.add('lang-in');
+          history.scrollRestoration = 'manual';
+          addEventListener('DOMContentLoaded', function () { var h = document.documentElement; h.style.scrollBehavior = 'auto'; scrollTo(0, +swap); h.style.scrollBehavior = ''; });
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="intro-screen" aria-hidden="true" data-intro></div>
+    <slot />
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <filter id="drop" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feImage id="drop-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"></feImage>
+        <feDisplacementMap class="drop-disp" data-k="1" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" result="dr"></feDisplacementMap>
+        <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"></feColorMatrix>
+        <feDisplacementMap class="drop-disp" data-k="0.95" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" result="dg"></feDisplacementMap>
+        <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"></feColorMatrix>
+        <feDisplacementMap class="drop-disp" data-k="0.9" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" result="db"></feDisplacementMap>
+        <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"></feColorMatrix>
+        <feBlend in="r" in2="g" mode="screen" result="rg"></feBlend>
+        <feBlend in="rg" in2="b" mode="screen" result="rgb"></feBlend>
+        <feGaussianBlur in="rgb" stdDeviation="0.35"></feGaussianBlur>
+      </filter>
+    </svg>
+    <script>
+      import '../glass/intro.ts';
+      import '../glass/hero.ts';
+      import '../glass/reveal.ts';
+      import '../glass/projects.ts';
+      import '../glass/lang.ts';
+      import '../glass/nav.ts';
+    </script>
+  </body>
+</html>
