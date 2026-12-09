@@ -124,4 +124,9 @@ Python, React, SQL). Die site heeft nog lege plekken tussen haakjes: dat zijn de
 - `scripts/linkedin-banner.mjs` (dev-server moet draaien) maakt `exports/linkedin-banner.png` (4752 x 1188); `--top/--nx/--ny/--nw` als opties.
 - `scripts/despot.py <id> <x> <y> <straal>` haalt een stofvlek uit de lucht in alle breedtes van een headerfoto (gedaan voor
   giraf en schoenen, zelfde sensorvlek rechtsboven; onbewerkte versies in `.tmp/backup-photos`).
+- Let op bij CSS: altijd de GEBOUWDE site nameten (`npm run build` + `npx serve dist`), niet enkel dev. De minifier plakte
+  `animation-timeline` in de `animation`-shorthand (ongeldig, dus live geen parallax); die staat daarom in een aparte regel.
+- `/` stuurt door met een echte 302 (`public/serve.json`), niet meer met Astro's tussenpagina.
+- Wissel op het laptopscherm = schuiven met `transform` (geen `clip-path`: liep mis in Zen binnen de 3D-context).
+  De titel van de wisselsecties schaalt met `cqi` op `.proj__head`, zodat hij nooit afgesneden wordt.
 - Nog niet gedaan: graphify, sloplint.

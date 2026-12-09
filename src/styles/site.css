@@ -154,8 +154,11 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 @media (prefers-reduced-motion: reduce) { .hero__layer, .hero__name-in { transform: none; } }
 /* parallax op de compositor: de scrolpositie stuurt de animatie, zonder JS (klasse par-css komt uit src/glass/hero.ts) */
 @supports (animation-timeline: scroll()) {
-  .par-css .hero__layer { transform: none; animation: par-photo linear both; animation-timeline: scroll(root); animation-range: 0 110svh; }
-  .par-css .hero__name-in { transform: none; animation: par-name linear both; animation-timeline: scroll(root); animation-range: 0 110svh; }
+  .par-css .hero__layer { transform: none; animation: par-photo linear both; }
+  .par-css .hero__name-in { transform: none; animation: par-name linear both; }
+  /* de tijdlijn staat bewust in een eigen regel met een andere selector: de minifier plakte ze anders in de
+     `animation`-shorthand, en die verwerpt de browser dan in zijn geheel (live was er zo geen parallax meer) */
+  html.par-css .hero :is(.hero__layer, .hero__name-in) { animation-timeline: scroll(root); animation-range: 0 110svh; }
 }
 @keyframes par-photo { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 33svh, 0); } }
 @keyframes par-name { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 68.2svh, 0); } }
@@ -185,10 +188,11 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 /* ---------- projecten: de laptop klapt open zodra hij in beeld is; je klikt door de projecten (src/glass/projects.ts) ---------- */
 .proj { position: relative; overflow: clip; }
 .proj__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--space-xl) var(--gap-columns); padding-block: var(--space-4xl) var(--space-3xl); }
-.proj__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
+/* de kop is een container: de titel schaalt met de breedte van de kolom en past er dus altijd in, naast de teller */
+.proj__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); container-type: inline-size; }
 /* letters zijn losse blokjes (voor het opkomen), dus het woord mag nooit midden afbreken: één regel, en kleiner op smalle kolommen */
 .rise > span { display: block; white-space: nowrap; }
-.proj__title { font-size: min(var(--text-section), 3.3vw); }
+.proj__title { font-size: min(var(--text-section), 9.2cqi); flex: none; }
 .track__title { font-size: var(--text-section); }
 .proj__title, .track__title { font-weight: 900; font-variation-settings: "wdth" 125; text-transform: uppercase; line-height: 1; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; }
 .proj__count { font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -228,10 +232,12 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 .laptop__screen { position: relative; height: 100%; border-radius: 0.3rem; overflow: hidden; background: var(--color-paper); }
 .proj.is-ready .laptop__screen > * { opacity: 0; transition: opacity 0.5s linear 0.55s; }
 .proj.is-ready.is-open .laptop__screen > * { opacity: 1; }
-.laptop__shot { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; object-fit: cover; object-position: 50% 0; clip-path: inset(0 0 0 100%); }
-.laptop__shot.is-prev { clip-path: inset(0); z-index: 1; }
-.laptop__shot.is-active { clip-path: inset(0); z-index: 2; }
-.proj.is-open .laptop__shot.is-active, .proj:not(.is-ready) .laptop__shot.is-active { transition: clip-path 0.7s var(--ease-swipe), opacity 0.5s linear; }
+.laptop__shot { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; object-fit: cover; object-position: 50% 0; transform: translateX(101%); }
+/* wissel: het nieuwe beeld schuift van rechts over het oude, dat zelf een eindje naar links wegschuift. Enkel transform:
+   een clip-path-overgang binnen de 3D-laptop liep mis in Firefox/Zen */
+.laptop__shot.is-prev { transform: translateX(-22%); z-index: 1; }
+.laptop__shot.is-active { transform: none; z-index: 2; }
+.proj.is-open .laptop__shot:is(.is-active, .is-prev), .proj:not(.is-ready) .laptop__shot:is(.is-active, .is-prev) { transition: transform 0.7s var(--ease-swipe), opacity 0.5s linear; }
 .laptop__sheen { position: absolute; inset: 0; z-index: 3; background: linear-gradient(118deg, var(--color-screen-glow), transparent 30%); pointer-events: none; }
 .laptop__back { transform: rotateX(180deg); background: linear-gradient(to bottom, var(--color-laptop-hi), var(--color-laptop)); display: grid; place-items: center; }
 .laptop__logo { width: 12%; color: var(--color-laptop-lo); transform: rotate(180deg); }
@@ -351,7 +357,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
   .hero__social { grid-row: 2; grid-column: 1; }
   .proj__in { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-3xl) var(--space-2xl); }
   .laptop { grid-row: 1; max-width: 30rem; }
-  .proj__title { font-size: min(var(--text-section), 8.5vw); }
   .track__title { font-size: min(var(--text-section), 9vw); }
   .proj--flip .proj__in { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-xl) var(--space-3xl); }
   .track__row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); }
