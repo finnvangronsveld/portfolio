@@ -57,7 +57,10 @@ export const site = {
     aboutMeta: ['Finn Vangronsveld', 'Retie, België', 'Student en ondernemer', 'Afstuderen in 2027'],
     footTop: 'Naar boven',
     footLinks: 'Elders',
-    credit: 'Foto\'s: eigen werk.',
+    footAsk: 'Een vraag, een project of gewoon hallo? Stuur een mail.',
+    footCopy: 'Kopieer', footCopied: 'Gekopieerd',
+    footSocial: 'Socials', footWhere: 'Thuisbasis', footCountry: 'België',
+    credit: 'Foto\'s bovenaan: eigen werk. Beelden bij interesses: gemaakt met Gemini.',
   },
   en: {
     title: 'Finn Vangronsveld',
@@ -114,6 +117,9 @@ export const site = {
     aboutMeta: ['Finn Vangronsveld', 'Retie, Belgium', 'Student and founder', 'Graduating in 2027'],
     footTop: 'Back to top',
     footLinks: 'Elsewhere',
-    credit: 'Photos: my own.',
+    footAsk: 'A question, a project or just hello? Send me an email.',
+    footCopy: 'Copy', footCopied: 'Copied',
+    footSocial: 'Socials', footWhere: 'Home base', footCountry: 'Belgium',
+    credit: 'Photos at the top: my own. Images under interests: made with Gemini.',
   },
 } as const;
