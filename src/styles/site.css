@@ -339,7 +339,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 .end__up:is(:hover, :focus-visible) { background-size: 100% 100%; color: var(--color-accent-ink); border-color: var(--color-accent); }
 .end__up:is(:hover, :focus-visible) svg { animation: end-up 0.6s var(--ease-swipe); }
 @keyframes end-up { 45% { transform: translateY(-160%); } 46% { transform: translateY(160%); } 100% { transform: none; } }
-:is(.end__mail, .end__copy, .end__links a, .end__up):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+:is(.end__mail, .end__copy, .end__links a, .end__up):focus-visible { outline: var(--end-focus-width) solid var(--color-focus); outline-offset: var(--end-focus-offset); }
 .end__name { container-type: inline-size; margin: 0 var(--gutter); display: grid; justify-items: center; font-weight: 900; font-variation-settings: "wdth" 125; text-transform: uppercase; line-height: 0.82; letter-spacing: var(--tracking-display); user-select: none; -webkit-user-select: none; }
 .end__first, .end__last { display: block; white-space: nowrap; overflow: hidden; padding-top: 0.2em; }
 .end__first { font-size: var(--end-first-size); margin-top: -0.14em; }

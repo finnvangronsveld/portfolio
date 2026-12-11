@@ -40,6 +40,7 @@
 
   /* footer (.end) */
   --end-target: 44px;                       /* minimale klikzone */
+  --end-focus-width: 2px; --end-focus-offset: 4px;
   --end-mail-size: 6.1cqi;                  /* mailadres over de volle breedte van de kolom */
   --end-mail-size-sm: 10.2cqi;              /* gsm: op twee regels, gesplitst aan de @ */
   --end-up-size: 3.5rem;
