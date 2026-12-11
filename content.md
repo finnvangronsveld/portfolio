@@ -26,6 +26,7 @@ elkaar stelt: wie is dit? → wat heeft hij gemaakt? → wat heeft hij al gedaan
 | 5 | Interesses | `#interesses` | Wat hem eigen maakt (dj, fotografie, auto's). Na het werk, want het is extra. |
 | 6 | Contact | `#contact` | De belangrijkste taak. Onderaan omdat de bezoeker dan alles gezien heeft; elke sectie is via het menu ook rechtstreeks bereikbaar. |
 | 7 | Footer | - | Mailadres, socials, taalwissel en terug naar boven: geen doodlopend einde. |
+| - | 404 | elk onbekend adres (`dist/404.html`) | Een foutmelding met een weg terug: zegt wat er misging (de pagina bestaat niet), toont het gevraagde adres en biedt de startpagina als grote knop plus wegwijzers naar projecten, trackrecord, interesses en contact. NL, of EN als het adres met /en begint. |
 | - | Projectpagina's | `/nl/projecten/<id>/`, `/en/projects/<id>/` | Per project iets meer uitleg (DriverDash, FlipForward, Skolio, FlavorChef, Ground Field). |
 
 ## Per sectie
@@ -80,6 +81,7 @@ elkaar stelt: wie is dit? → wat heeft hij gemaakt? → wat heeft hij al gedaan
 | Wat | Bron |
 |-----|------|
 | Headerfoto's (giraf, schoenen, auto, kust) | Eigen foto's van Finn, Zuid-Afrika 2026, Sony a7 III. Uitsneden gemaakt met rembg (lokaal model). |
+| Foto op de 404 (vuurtoren van Cape Point) | Eigen foto van Finn, album "ZUID AFRIKA FINN". Uitsnede met rembg, drie stofvlekken weggewerkt. |
 | Banner bij "Over mij" | ATLAZ-fotoshoot (huisstijl ATLAZ Records); fotograaf nog aan te vullen. |
 | Beelden bij Interesses (draaitafels, camera, 911) | Gegenereerd met Google Gemini op vraag van Finn, uitgesneden met rembg. Geen echte foto's. |
 | Schermbeelden van projecten | Schermafdrukken van Finns eigen sites; DriverDash met demogegevens ("Sam"). |

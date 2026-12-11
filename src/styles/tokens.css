@@ -20,6 +20,9 @@
   --name-giraf-2: oklch(96% 0.035 75); --name-giraf-3: oklch(94% 0.055 68); --dim-giraf: 1;
   --name-auto-2: oklch(98% 0.02 80); --name-auto-3: oklch(96% 0.05 80); --dim-auto: 0.8;
   --name-kust-2: oklch(98% 0.02 140); --name-kust-3: oklch(95% 0.045 140); --dim-kust: 0.84;
+  /* 404: de vuurtoren in de mist; "404" staat in nachtblauw achter de toren en loopt onderaan uit in de mist */
+  --name-vuurtoren-1: oklch(22% 0.04 268); --name-vuurtoren-2: oklch(30% 0.045 266); --name-vuurtoren-3: oklch(30% 0.045 266 / 0.55); --dim-vuurtoren: 0.94;
+  --color-err-top: oklch(15% 0.028 268 / 0.82); --color-err-veil: oklch(15% 0.028 268 / 0.86);
   /* overgang van de foto naar de pagina en de omtrek van de naam in de footer */
   --color-fade: oklch(15% 0.028 268 / 0);
   --color-panel: oklch(17% 0.03 268 / 0.72); --color-veil: oklch(12% 0.03 268 / 0.45);
@@ -36,6 +39,7 @@
   /* één familie, zoals het woordmerk: breed en zwaar voor koppen, gewoon voor tekst */
   --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; /* enkel voor een adres of code in de tekst (bv. het gevraagde adres op de 404) */
   --radius-card: 4px; --radius-pill: 999px; --radius-panel: 1.25rem; --radius-photo: 0.6rem; --radius-thumb: 6px;
   --rule-hair: 1px; --rule-mid: 1.5px; --rule-bold: 2px; --rule-heavy: 3px;
   --tracking-display: -0.02em;
@@ -68,6 +72,10 @@
   /* de laptop in de projectensectie */
   --perspective-laptop: 2600px; --radius-lid: 0.95rem; --radius-hinge: 0.2rem; --radius-screen: 0.3rem; --radius-deck: 1.15rem; --radius-keys: 0.35rem; --radius-pad: 0.4rem;
   --depth-lip: 0.2rem; --depth-shadow: 0.5rem;
+  /* de 404-pagina: waar het cijfer op de foto staat (delen van de foto), hoe groot, en de wegwijzers */
+  --err-photo-x: 0.49; --err-num-x: 49%; --err-num-y: 36%; --err-num-y-s: 39%; --err-num-w: 0.27; --err-num-max: 40cqw;
+  --size-err-copy: 34rem; --size-err-top: 13rem; --size-err-scene-s: 50svh; --size-sign: 12.5rem; --size-sign-tip: 1.1rem; --size-post: 0.45rem;
+  --shift-tilt: -2deg;
 }
 @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; } }
 @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 72px; --gap-columns: 16px; } }
