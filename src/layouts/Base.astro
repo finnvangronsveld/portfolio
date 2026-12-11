@@ -37,6 +37,7 @@ const t = site[lang];
     </script>
   </head>
   <body>
+    <a class="skip" href="#inhoud">{t.skip}</a>
     <div class="intro-screen" aria-hidden="true" data-intro></div>
     <slot />
     <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -59,6 +60,7 @@ const t = site[lang];
       import '../glass/reveal.ts';
       import '../glass/projects.ts';
       import '../glass/lang.ts';
+      import '../glass/contact.ts';
       import '../glass/nav.ts';
     </script>
   </body>

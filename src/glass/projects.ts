@@ -1,6 +1,6 @@
 // Wisselsecties (projecten met de laptop, interesses met de vrijstaande foto's): je klikt door de lijst, het beeld
 // wisselt mee. Zolang je niets doet loopt de lijst zelf door; het lijntje onder de actieve naam is een CSS-animatie
-// (`proj-progress`) en als die afloopt gaat het volgende item open. Geen scroll-lock.
+// (`proj-progress`) en als die afloopt gaat het volgende item open. Geen scroll-lock. De pauzeknop zet het stil.
 // De laptop klapt in één beweging open zodra hij in beeld komt (`is-ready` + `is-open`).
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -25,6 +25,13 @@ document.querySelectorAll<HTMLElement>('[data-switcher]').forEach((sec) => {
   };
   infos.forEach((n, k) => { n.inert = k !== 0; });
   picks.forEach((b, i) => b.addEventListener('click', () => set(i)));
+  // pauzeknop: automatisch doorlopen mag je altijd stilzetten (WCAG 2.2.2), los van hover of focus
+  const pause = sec.querySelector<HTMLButtonElement>('[data-pause]');
+  pause?.addEventListener('click', () => {
+    const on = pause.getAttribute('aria-pressed') !== 'true';
+    pause.setAttribute('aria-pressed', String(on));
+    sec.classList.toggle('is-paused', on);
+  });
   sec.addEventListener('animationend', (e) => { if (e.animationName === 'proj-progress') set((cur + 1) % N); });
 
   if (!reduce) {

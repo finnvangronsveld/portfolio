@@ -130,3 +130,11 @@ Python, React, SQL). Die site heeft nog lege plekken tussen haakjes: dat zijn de
 - Wissel op het laptopscherm = schuiven met `transform` (geen `clip-path`: liep mis in Zen binnen de 3D-context).
   De titel van de wisselsecties schaalt met `cqi` op `.proj__head`, zodat hij nooit afgesneden wordt.
 - Nog niet gedaan: graphify, sloplint.
+
+## UI/UX-schoolopdracht (indienen 10/1/2027, Canvas)
+- De site is ook Finns individuele UI/UX-opdracht. Werkafspraken in `AGENTS.md`, inhoudsplan in `content.md`,
+  opzet van het verslag in `docs/ontwerpverslag.md` (screenshots in `docs/verslag/img/`).
+- Contact (`#contact`, `src/glass/contact.ts`): formulier met alle statussen. `PUBLIC_CONTACT_ENDPOINT` (Railway-variabele,
+  bv. Formspree) = versturen via fetch; leeg = mailto met het bericht erin.
+- Pauzeknop `[data-pause]` bij de wisselsecties, skiplink `.skip` naar `#inhoud`, klikzones `--size-target`.
+- Geen px/rem/kleurcodes buiten `tokens.css` (behalve breekpunten in `@media`); controle-grep staat in `AGENTS.md`.
