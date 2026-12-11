@@ -54,3 +54,14 @@
 }
 @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; } }
 @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 72px; --gap-columns: 16px; } }
+
+/* projectpagina's (src/styles/project.css): enkel hier losse waarden */
+:root {
+  --size-touch: 44px; --size-icon: 18px; --size-dot: 0.55rem; --size-bar: 2.4rem; --size-proj-info: 10rem;
+  --stroke-focus: 2px; --offset-focus: 4px; --offset-underline: 0.3em; --shift-hover: 6px; --shift-rise: 1.25rem;
+  --radius-frame: 0.9rem; --tracking-label: 0.08em; --size-fact-min: 9rem;
+  --text-project-fit: 9.4cqi; --text-project-max: 10rem; --text-next-fit: 9.4cqi;
+  --measure-lead: 44ch; --measure-text: 62ch;
+  --nav-clear: 6.5rem; --sticky-top: 7rem;
+  --color-frame: oklch(20% 0.035 268); --color-dot: oklch(40% 0.03 268);
+}

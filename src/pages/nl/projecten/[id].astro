@@ -1,0 +1,10 @@
+---
+import ProjectPage from '../../../components/ProjectPage.astro';
+import { site } from '../../../content/site';
+
+export function getStaticPaths() {
+  return site.nl.projects.map((p) => ({ params: { id: p.id } }));
+}
+const { id } = Astro.params;
+---
+<ProjectPage lang="nl" id={id!} />
