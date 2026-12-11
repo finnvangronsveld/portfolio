@@ -63,7 +63,7 @@ Proefversie van de landing, een voorstelscherm en een footer:
    stofvlekken weg met `despot.py`). De foto ligt in een vak dat zelf "cover" doet (container-eenheden), zodat het cijfer
    bij elke schermverhouding op dezelfde plek in de foto staat (`--err-*`, `--name-vuurtoren-*`, `--dim-vuurtoren` in
    `tokens.css`). Eronder: "Fout 404", de titel, uitleg, het gevraagde adres (enkel met JS, als tekst), de lime knop
-   "Terug naar de startpagina" en een wegwijzer (paal met borden om en om naar links en rechts, clip-path op `::before`
+   "Ga terug naar de startpagina" en een wegwijzer (paal met borden om en om naar links en rechts, clip-path op `::before`
    zodat de focusring heel blijft) naar projecten, trackrecord, interesses en contact. Beide talen staan in de ene
    pagina: een inline script in de head zet `l-en` als het adres met /en begint; de taalknop wisselt de blokken zonder
    herladen (geen `lang.ts`). Zonder JS: NL met een gewone link naar `/en/`. `Base.astro` heeft daarvoor `bare` (geen
