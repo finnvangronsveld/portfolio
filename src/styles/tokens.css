@@ -37,6 +37,19 @@
   --font-body: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px;
   --tracking-display: -0.02em;
+
+  /* footer (.end) */
+  --end-target: 44px;                       /* minimale klikzone */
+  --end-mail-size: 6.1cqi;                  /* mailadres over de volle breedte van de kolom */
+  --end-mail-size-sm: 10.2cqi;              /* gsm: op twee regels, gesplitst aan de @ */
+  --end-up-size: 3.5rem;
+  --end-first-size: 31.6cqw; --end-last-size: 9.05cqw; /* FINN en VANGRONSVELD even breed (gemeten voor Archivo) */
+  --end-wave: 0.12em;                       /* hoe hoog een letter opveert onder de cursor */
+  --end-wave-reach: 1.6;                    /* breedte van de golf, in letters */
+  --end-curtain: -28%;                      /* de footer schuift onder de pagina uit */
+  --end-glow: oklch(72% 0.13 145 / 0.1);
+  --end-tint-giraf: var(--name-giraf-3); --end-tint-schoenen: var(--name-schoenen-3);
+  --end-tint-auto: var(--name-auto-3); --end-tint-kust: var(--name-kust-3);
 }
 @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; } }
 @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 72px; --gap-columns: 16px; } }

@@ -248,31 +248,51 @@ const scenes = [
       </section>
     </main>
 
-    <footer class="end" data-reveal>
-      <div class="container end__top">
-        <div class="end__lead">
-          <p class="end__slogan">{t.slogan}</p>
-          <a class="end__mail" href="mailto:finnvangronsveld@gmail.com">finnvangronsveld@gmail.com</a>
+    <footer class="end" data-reveal data-end>
+      <div class="end__in">
+        <div class="container end__top">
+          <p class="end__kicker"><span class="end__dot" aria-hidden="true"></span>{t.footAsk}</p>
+          <div class="end__mailrow">
+            <a class="end__mail roll" href="mailto:finnvangronsveld@gmail.com" aria-label="finnvangronsveld@gmail.com">
+              <span class="roll__a" aria-hidden="true">{['finnvangronsveld', '@gmail.com'].map((part, k) => <span class="seg">{part.split('').map((c, i) => <span class="l" style={`--i: ${i + k * 16}`}>{c}</span>)}</span>)}</span>
+              <span class="roll__b" aria-hidden="true">{['finnvangronsveld', '@gmail.com'].map((part, k) => <span class="seg">{part.split('').map((c, i) => <span class="l" style={`--i: ${i + k * 16}`}>{c}</span>)}</span>)}</span>
+            </a>
+            <button type="button" class="end__copy" data-copy="finnvangronsveld@gmail.com"><span class="end__copy-a">{t.footCopy}</span><span class="end__copy-b" aria-hidden="true">{t.footCopied}</span></button>
+          </div>
         </div>
-        <ul class="end__links">
-          <li><a href="https://www.instagram.com/finnvangronsveld/" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/in/finnvangronsveld/" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/finnvangronsveld" rel="noopener">GitHub</a></li>
-        </ul>
-        <ul class="end__links">
-          <li><a href="https://flipforward.be" rel="noopener">FlipForward</a></li>
-          <li><a href="https://driverdash.be" rel="noopener">DriverDash</a></li>
-          <li><a class="lang" href={`/${other}/`} hreflang={other} lang={other} data-lang-switch><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"></path></svg>{t.otherLang}</a></li>
-          <li><a href="#top">{t.footTop}</a></li>
-        </ul>
-      </div>
-      <p class="end__name" aria-label="Finn Vangronsveld">
-        <span class="end__first" aria-hidden="true">{'FINN'.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c}</span>)}</span>
-        <span class="end__last" aria-hidden="true">{'VANGRONSVELD'.split('').map((c, i) => <span class="l" style={`--i: ${i + 4}`}>{c}</span>)}</span>
-      </p>
-      <div class="container end__base">
-        <span>© 2026 Finn Vangronsveld</span>
-        <span>{t.credit}</span>
+        <div class="container end__mid">
+          <div class="end__col">
+            <p class="end__label">{t.footSocial}</p>
+            <ul class="end__links">
+              <li><a href="https://www.instagram.com/finnvangronsveld/" rel="noopener me"><span>Instagram</span><svg class="end__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/finnvangronsveld/" rel="noopener me"><span>LinkedIn</span><svg class="end__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+              <li><a href="https://github.com/finnvangronsveld" rel="noopener me"><span>GitHub</span><svg class="end__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+            </ul>
+          </div>
+          <div class="end__col">
+            <p class="end__label">{t.footLinks}</p>
+            <ul class="end__links">
+              <li><a href="https://flipforward.be" rel="noopener"><span>FlipForward</span><svg class="end__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+              <li><a href="https://driverdash.be" rel="noopener"><span>DriverDash</span><svg class="end__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+              <li><a class="lang" href={`/${other}/`} hreflang={other} lang={other} data-lang-switch><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"></path></svg>{t.otherLang}</a></li>
+            </ul>
+          </div>
+          <div class="end__col">
+            <p class="end__label">{t.footWhere}</p>
+            <p class="end__place">Retie, {t.footCountry}<span class="end__clock" data-clock aria-hidden="true"></span></p>
+          </div>
+          <a class="end__up" href="#top" aria-label={t.footTop}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"></path></svg>
+          </a>
+        </div>
+        <p class="end__name" aria-label="Finn Vangronsveld" data-wave>
+          <span class="end__first" aria-hidden="true">{'FINN'.split('').map((c, i) => <span class="l" style={`--i: ${i}`}><span class="w">{c}</span></span>)}</span>
+          <span class="end__last" aria-hidden="true">{'VANGRONSVELD'.split('').map((c, i) => <span class="l" style={`--i: ${i + 4}`}><span class="w">{c}</span></span>)}</span>
+        </p>
+        <div class="container end__base">
+          <span>© 2026 Finn Vangronsveld</span>
+          <span>{t.credit}</span>
+        </div>
       </div>
     </footer>
   </div>
