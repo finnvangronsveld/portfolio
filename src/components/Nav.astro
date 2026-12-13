@@ -1,0 +1,61 @@
+---
+// Navbar (logo, naam, hamburger) en het menu dat eruit groeit. Gedeeld door de startpagina en de projectpagina's.
+// prefix: '' op de startpagina (ankers), `/nl/` of `/en/` op subpagina's. alt: adres van deze pagina in de andere taal.
+import Logo from './Logo.astro';
+import { site, type Lang } from '../content/site';
+
+interface Props { lang: Lang; prefix?: string; alt?: string }
+const { lang, prefix = '' } = Astro.props;
+const t = site[lang];
+const other = lang === 'nl' ? 'en' : 'nl';
+const alt = Astro.props.alt ?? `/${other}/`;
+const menuLinks = [
+  { k: 'top', href: prefix + '#top', label: t.menuTop },
+  { k: 'over', href: prefix + '#over', label: t.menuAbout },
+  { k: 'proj', href: prefix + '#projecten', label: t.menuProjects },
+  { k: 'track', href: prefix + '#track', label: t.menuTrack },
+  { k: 'int', href: prefix + '#interesses', label: t.menuInterests },
+  { k: 'contact', href: prefix + '#contact', label: t.menuContact },
+  { k: 'ff', href: 'https://flipforward.be', label: 'FlipForward' },
+];
+---
+<header class="nav" data-nav>
+  <div class="nav__glass" aria-hidden="true"></div>
+  <a class="nav__mark" href={`/${lang}/`} aria-label={t.home}>
+    <Logo class="nav__logo" />
+  </a>
+  <span class="nav__name" aria-hidden="true"><span>Finn Vangronsveld</span></span>
+  <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label={t.menuOpen} data-open={t.menuOpen} data-close={t.menuClose}>
+    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+  <noscript>
+    <div class="nav__tools">
+      <a class="tool" href="#fotos">{t.photos}</a>
+      <a class="tool" href={alt} hreflang={other} lang={other}>{t.otherLang}</a>
+    </div>
+  </noscript>
+</header>
+
+<div class="scrim" data-menu-scrim aria-hidden="true"></div>
+<nav class="menu" id="menu" data-menu inert aria-label="Menu">
+  <ul class="menu__links">
+    {menuLinks.map((m) => (
+      <li><a href={m.href} data-k={m.k} aria-label={m.label} rel={m.href.startsWith('http') ? 'noopener' : undefined}>
+        <span class="roll" aria-hidden="true">
+          <span class="roll__a">{m.label.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c}</span>)}</span>
+          <span class="roll__b">{m.label.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c}</span>)}</span>
+        </span>
+      </a></li>
+    ))}
+  </ul>
+  <figure class="menu__photo">
+    <img data-k="top" src="/photos/giraf-960.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+    <img data-k="over" src="/me/banner-1200.webp" width="1200" height="514" alt="" loading="lazy" decoding="async" />
+    <img data-k="proj" src="/projects/driverdash-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />
+  </figure>
+  <p class="menu__foot">
+    <span>{t.slogan}</span>
+    <span>{t.aboutMeta[1]}</span>
+    <a class="lang" href={alt} hreflang={other} lang={other} data-lang-switch><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.800-3.900-9S9.400 5.800 12 3z"></path></svg>{t.otherLang}</a>
+  </p>
+</nav>

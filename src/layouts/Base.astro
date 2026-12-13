@@ -4,20 +4,24 @@ import '../styles/site.css';
 import { site, type Lang } from '../content/site';
 import SiteScripts from './SiteScripts.astro';
 
+// title/description/paths: voor subpagina's (projecten); intro: false slaat de logo-intro over
 // bare = een losse pagina zonder intro, glas en headerscripts (bv. 404.astro); die brengt zelf haar skiplink en scripts mee
-interface Props { lang: Lang; title?: string; bare?: boolean }
-const { lang, title, bare = false } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; paths?: { nl: string; en: string }; intro?: boolean; bare?: boolean }
+const { lang, intro = true, bare = false } = Astro.props;
 const t = site[lang];
+const title = Astro.props.title ?? t.title;
+const description = Astro.props.description ?? t.description;
+const paths = Astro.props.paths ?? { nl: '/nl/', en: '/en/' };
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-no-intro={intro ? undefined : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ?? t.title}</title>
-    {!bare && <meta name="description" content={t.description} />}
-    {!bare && <link rel="alternate" hreflang="nl" href="/nl/" />}
-    {!bare && <link rel="alternate" hreflang="en" href="/en/" />}
+    <title>{title}</title>
+    {!bare && <meta name="description" content={description} />}
+    {!bare && <link rel="alternate" hreflang="nl" href={paths.nl} />}
+    {!bare && <link rel="alternate" hreflang="en" href={paths.en} />}
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {bare ? <script is:inline>document.documentElement.classList.add('js');</script> : <script is:inline>
@@ -26,7 +30,7 @@ const t = site[lang];
         document.documentElement.classList.add('js');
         var skip = sessionStorage.getItem('skip-intro');
         sessionStorage.removeItem('skip-intro');
-        if (!skip && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+        if (!skip && !document.documentElement.hasAttribute('data-no-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
         // na een taalwissel: tekst begint vervaagd en de pagina staat op dezelfde scrolpositie (src/glass/lang.ts)
         var swap = sessionStorage.getItem('lang-swap');
         if (swap !== null) {
