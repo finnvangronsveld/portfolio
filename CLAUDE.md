@@ -54,8 +54,12 @@ Proefversie van de landing, een voorstelscherm en een footer:
    pagina NIET opnieuw (`src/glass/lang.ts`): de andere taal wordt opgehaald, enkel tekst en attributen worden vervangen
    (`sync`), de tekstblokken vervagen uit en in, URL via `pushState`. Nieuwe secties: zorg dat NL en EN dezelfde
    DOM-structuur hebben en zet het tekstblok in de `:is(...)`-lijst in `site.css`. Schuifbalk: smal en donker.
-5. Footer (`.end`): mailadres groot, socials en links, daaronder de naam over de volle breedte, gevuld met het verloop van
-   de headernaam; letters komen één voor één omhoog en liften bij hover. De cursorlens met de giraffoto is weg (`foot.ts` bestaat niet meer).
+5. Footer (`.end`, `src/glass/foot.ts`): mailadres over de volle breedte met letter-rol naar lime bij hover en een
+   kopieerknop (enkel met JS), daaronder drie kolommen (socials, elders + taal, Retie met live klok in Europe/Brussels)
+   en een ronde knop naar boven. Daaronder de naam over de volle breedte, verloop volgt de gekozen headerfoto
+   (`--end-tint-*`); de letters zijn veren die opveren onder de cursor (golf, `--end-wave`). Gordijn: de footer schuift
+   mee omhoog bij het inscrollen (`end-curtain`, scroll-gestuurd, enkel met `par-css`). Footerwaarden staan als
+   `--end-*` in `tokens.css`. Gsm: mailadres op twee regels, gesplitst aan de @.
 6. Kleur: donkerblauw uit Finns huisstijl als basis, lime als accent (het bruin van eerst vond hij lelijk).
 
 Wat Finn afkeurde (niet opnieuw doen): de zandkleurige layout met losse afdrukken ("lelijk"), een trage intro met

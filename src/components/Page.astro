@@ -2,7 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Photo from './Photo.astro';
 import Logo from './Logo.astro';
+import Nav from './Nav.astro';
 import { site, type Lang } from '../content/site';
+import { projectPath, projectUi } from '../content/projects';
+import '../styles/project.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,15 +23,6 @@ const keys = kbRows.flatMap((row, r) => {
   const y = kbH.slice(0, r).reduce((a, b) => a + b + 2, 0);
   return row.map((w) => { const k = { x: +(x + 1).toFixed(2), y, w: +(w * kbU - 2).toFixed(2), h: kbH[r] }; x += w * kbU; return k; });
 });
-const menuLinks = [
-  { k: 'top', href: '#top', label: t.menuTop },
-  { k: 'over', href: '#over', label: t.menuAbout },
-  { k: 'proj', href: '#projecten', label: t.menuProjects },
-  { k: 'track', href: '#track', label: t.menuTrack },
-  { k: 'int', href: '#interesses', label: t.menuInterests },
-  { k: 'contact', href: '#contact', label: t.menuContact },
-  { k: 'ff', href: 'https://flipforward.be', label: 'FlipForward' },
-];
 // Headerfoto's waar de naam achter het onderwerp staat. De naam staat bij elke foto op dezelfde plek;
 // pos = horizontaal brandpunt bij het bijsnijden (het onderwerp ligt daar).
 // contactformulier: zonder adres van een formulierdienst (PUBLIC_CONTACT_ENDPOINT, bv. Formspree) gaat het bericht via mailto
@@ -43,46 +37,7 @@ const scenes = [
 ] as const;
 ---
 <Base lang={lang}>
-  <header class="nav" data-nav>
-    <div class="nav__glass" aria-hidden="true"></div>
-    <a class="nav__mark" href={`/${lang}/`} aria-label={t.home}>
-      <Logo class="nav__logo" />
-    </a>
-    <span class="nav__name" aria-hidden="true"><span>Finn Vangronsveld</span></span>
-    <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label={t.menuOpen} data-open={t.menuOpen} data-close={t.menuClose}>
-      <span aria-hidden="true"></span><span aria-hidden="true"></span>
-    </button>
-    <noscript>
-      <div class="nav__tools">
-        <a class="tool" href="#fotos">{t.photos}</a>
-        <a class="tool" href={`/${other}/`} hreflang={other} lang={other}>{t.otherLang}</a>
-      </div>
-    </noscript>
-  </header>
-
-  <div class="scrim" data-menu-scrim aria-hidden="true"></div>
-  <nav class="menu" id="menu" data-menu inert aria-label="Menu">
-    <ul class="menu__links">
-      {menuLinks.map((m) => (
-        <li><a href={m.href} data-k={m.k} aria-label={m.label} rel={m.href.startsWith('http') ? 'noopener' : undefined}>
-          <span class="roll" aria-hidden="true">
-            <span class="roll__a">{m.label.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c}</span>)}</span>
-            <span class="roll__b">{m.label.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c}</span>)}</span>
-          </span>
-        </a></li>
-      ))}
-    </ul>
-    <figure class="menu__photo">
-      <img data-k="top" src="/photos/giraf-960.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
-      <img data-k="over" src="/me/banner-1200.webp" width="1200" height="514" alt="" loading="lazy" decoding="async" />
-      <img data-k="proj" src="/projects/driverdash-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />
-    </figure>
-    <p class="menu__foot">
-      <span>{t.slogan}</span>
-      <span>{t.aboutMeta[1]}</span>
-      <a class="lang" href={`/${other}/`} hreflang={other} lang={other} data-lang-switch><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.800-3.900-9S9.400 5.800 12 3z"></path></svg>{t.otherLang}</a>
-    </p>
-  </nav>
+  <Nav lang={lang} />
 
   <div data-page>
     <main id="inhoud" tabindex="-1">
@@ -181,7 +136,10 @@ const scenes = [
               {t.projects.map((p, i) => (
                 <div class:list={['proj__info', { 'is-active': i === 0 }]}>
                   <p>{p.meta}</p>
-                  <a href={`https://${p.host}`} rel="noopener">{p.host}</a>
+                  <div class="proj__links">
+                    <a class="proj__more" href={projectPath(lang, p.id)}>{projectUi[lang].more}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                    <a href={`https://${p.host}`} rel="noopener">{p.host}</a>
+                  </div>
                 </div>
               ))}
             </div>
@@ -309,31 +267,52 @@ const scenes = [
       </section>
     </main>
 
-    <footer class="end" data-reveal>
-      <div class="container end__top">
-        <div class="end__lead">
-          <p class="end__slogan">{t.slogan}</p>
-          <a class="end__mail" href="mailto:finnvangronsveld@gmail.com">finnvangronsveld@gmail.com</a>
+    <footer class="end" data-reveal data-end>
+      <div class="end__in">
+        <div class="container end__top">
+          <p class="end__kicker"><span class="end__dot" aria-hidden="true"></span>{t.footAsk}</p>
+          <div class="end__mailrow">
+            <a class="end__mail roll" href="mailto:finnvangronsveld@gmail.com" aria-label="finnvangronsveld@gmail.com">
+              <span class="roll__a" aria-hidden="true">{['finnvangronsveld', '@gmail.com'].map((part, k) => <span class="seg">{part.split('').map((c, i) => <span class="l" style={`--i: ${i + k * 16}`}>{c}</span>)}</span>)}</span>
+              <span class="roll__b" aria-hidden="true">{['finnvangronsveld', '@gmail.com'].map((part, k) => <span class="seg">{part.split('').map((c, i) => <span class="l" style={`--i: ${i + k * 16}`}>{c}</span>)}</span>)}</span>
+            </a>
+            <button type="button" class="end__copy" data-copy="finnvangronsveld@gmail.com"><span class="end__copy-a">{t.footCopy}</span><span class="end__copy-b" aria-hidden="true">{t.footCopied}</span></button>
+          </div>
         </div>
-        <ul class="end__links">
-          <li><a href="https://www.instagram.com/finnvangronsveld/" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/in/finnvangronsveld/" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/finnvangronsveld" rel="noopener">GitHub</a></li>
-        </ul>
-        <ul class="end__links">
-          <li><a href="https://flipforward.be" rel="noopener">FlipForward</a></li>
-          <li><a href="https://driverdash.be" rel="noopener">DriverDash</a></li>
-          <li><a class="lang" href={`/${other}/`} hreflang={other} lang={other} data-lang-switch><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"></path></svg>{t.otherLang}</a></li>
-          <li><a href="#top">{t.footTop}</a></li>
-        </ul>
-      </div>
-      <p class="end__name" aria-label="Finn Vangronsveld">
-        <span class="end__first" aria-hidden="true">{'FINN'.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c}</span>)}</span>
-        <span class="end__last" aria-hidden="true">{'VANGRONSVELD'.split('').map((c, i) => <span class="l" style={`--i: ${i + 4}`}>{c}</span>)}</span>
-      </p>
-      <div class="container end__base">
-        <span>© 2026 Finn Vangronsveld</span>
-        <span>{t.credit}</span>
+        <div class="container end__mid">
+          <div class="end__col">
+            <p class="end__label">{t.footSocial}</p>
+            <ul class="end__links">
+              <li><a href="https://www.instagram.com/finnvangronsveld/" rel="noopener me"><span>Instagram</span><svg class="end__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/finnvangronsveld/" rel="noopener me"><span>LinkedIn</span><svg class="end__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+              <li><a href="https://github.com/finnvangronsveld" rel="noopener me"><span>GitHub</span><svg class="end__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+            </ul>
+          </div>
+          <div class="end__col">
+            <p class="end__label">{t.footLinks}</p>
+            <ul class="end__links">
+              <li><a href="https://flipforward.be" rel="noopener"><span>FlipForward</span><svg class="end__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+              <li><a href="https://driverdash.be" rel="noopener"><span>DriverDash</span><svg class="end__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+              <li><a class="lang" href={`/${other}/`} hreflang={other} lang={other} data-lang-switch><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"></path></svg>{t.otherLang}</a></li>
+            </ul>
+          </div>
+          <div class="end__col">
+            <p class="end__label">{t.footWhere}</p>
+            <p class="end__place">Retie, {t.footCountry}<span class="end__clock" data-clock aria-hidden="true"></span></p>
+          </div>
+          <a class="end__up" href="#top" aria-label={t.footTop}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"></path></svg>
+          </a>
+        </div>
+        <p class="end__name" data-wave>
+          <span class="visually-hidden">Finn Vangronsveld</span>
+          <span class="end__first" aria-hidden="true">{'FINN'.split('').map((c, i) => <span class="l" style={`--i: ${i}`}><span class="w">{c}</span></span>)}</span>
+          <span class="end__last" aria-hidden="true">{'VANGRONSVELD'.split('').map((c, i) => <span class="l" style={`--i: ${i + 4}`}><span class="w">{c}</span></span>)}</span>
+        </p>
+        <div class="container end__base">
+          <span>© 2026 Finn Vangronsveld</span>
+          <span>{t.credit}</span>
+        </div>
       </div>
     </footer>
   </div>

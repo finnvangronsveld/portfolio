@@ -55,7 +55,7 @@ in het menu (`<noscript>`) en verstuurt het formulier zichzelf via `action`.
 ## Hoe ik het nakeek
 | Controle | Resultaat |
 |---|---|
-| axe-core (WCAG 2.0/2.1/2.2 A en AA) op `/nl/` en `/en/`, op 1280 en 320 px | Geen fouten buiten de footer. De footer wordt apart herwerkt. |
+| axe-core (WCAG 2.0/2.1/2.2 A en AA) op `/nl/`, `/en/` en een projectpagina, op 1280 en 320 px | Geen fouten, ook niet op de projectpagina's. |
 | Breedte 320 px en 200 % zoom (640 px) | Geen horizontale schuifbalk. |
 | Enkel toetsenbord: Tab, Shift+Tab, Enter, Spatie, Esc | Elke knop en link bereikbaar, in een logische volgorde. |
 | Formulier: leeg, fout, bezig, verstuurd, mislukt | Zie de screenshots `*-contact-*` in `docs/verslag/img/`. |

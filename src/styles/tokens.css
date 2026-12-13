@@ -68,6 +68,31 @@
   /* de laptop in de projectensectie */
   --perspective-laptop: 2600px; --radius-lid: 0.95rem; --radius-hinge: 0.2rem; --radius-screen: 0.3rem; --radius-deck: 1.15rem; --radius-keys: 0.35rem; --radius-pad: 0.4rem;
   --depth-lip: 0.2rem; --depth-shadow: 0.5rem;
+
+  /* footer (.end) */
+  --end-target: 44px;                       /* minimale klikzone */
+  --end-focus-width: 2px; --end-focus-offset: 4px;
+  --end-mail-size: 6.1cqi;                  /* mailadres over de volle breedte van de kolom */
+  --end-mail-size-sm: 10.2cqi;              /* gsm: op twee regels, gesplitst aan de @ */
+  --end-up-size: 3.5rem;
+  --end-first-size: 31.6cqw; --end-last-size: 9.05cqw; /* FINN en VANGRONSVELD even breed (gemeten voor Archivo) */
+  --end-wave: 0.12em;                       /* hoe hoog een letter opveert onder de cursor */
+  --end-wave-reach: 1.6;                    /* breedte van de golf, in letters */
+  --end-curtain: -28%;                      /* de footer schuift onder de pagina uit */
+  --end-glow: oklch(72% 0.13 145 / 0.1);
+  --end-tint-giraf: var(--name-giraf-3); --end-tint-schoenen: var(--name-schoenen-3);
+  --end-tint-auto: var(--name-auto-3); --end-tint-kust: var(--name-kust-3);
 }
 @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; } }
 @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 72px; --gap-columns: 16px; } }
+
+/* projectpagina's (src/styles/project.css): enkel hier losse waarden */
+:root {
+  --size-touch: 44px; --size-icon: 18px; --size-dot: 0.55rem; --size-bar: 2.4rem; --size-proj-info: 10rem;
+  --stroke-focus: 2px; --offset-focus: 4px; --offset-underline: 0.3em; --shift-hover: 6px; --shift-rise: 1.25rem;
+  --radius-frame: 0.9rem; --tracking-label: 0.08em; --size-fact-min: 9rem;
+  --text-project-fit: 9.4cqi; --text-project-max: 10rem; --text-next-fit: 9.4cqi;
+  --measure-lead: 44ch; --measure-text: 62ch;
+  --nav-clear: 6.5rem; --sticky-top: 7rem;
+  --color-frame: oklch(20% 0.035 268); --color-dot: oklch(40% 0.03 268);
+}
