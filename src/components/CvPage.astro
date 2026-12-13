@@ -1,0 +1,143 @@
+---
+// Het cv, opgebouwd als een LinkedIn-profiel: bovenaan een banner (de giraf met de naam erachter, zoals de header en
+// de LinkedIn-banner), een ronde profielfoto die over de rand hangt, naam, kopregel en knoppen. Daaronder een echte
+// cv-layout: links contact, vaardigheden en interesses, rechts profiel, ervaring, opleiding, projecten en scouts.
+// Afdrukken of "Opslaan als pdf" geeft één A4 in dezelfde stijl (@media print in cv.css); scripts/cv-pdf.mjs maakt
+// daarmee de pdf's in public/cv. Teksten: src/content/cv.ts. Stijl: src/styles/cv.css (enkel tokens).
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Logo from './Logo.astro';
+import { site, type Lang } from '../content/site';
+import { cv, cvPath, cvPdf } from '../content/cv';
+import '../styles/cv.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = cv[lang];
+const L = t.labels;
+const other: Lang = lang === 'nl' ? 'en' : 'nl';
+const home = `/${lang}/`;
+const mail = 'finnvangronsveld@gmail.com';
+const fg = [960, 1600, 2400];
+const sections = [
+  { id: 'ervaring', h: L.experience, items: t.experience },
+  { id: 'opleiding', h: L.education, items: t.education },
+  { id: 'projecten', h: L.projects, items: t.projects },
+  { id: 'scouts', h: L.volunteer, items: t.volunteer },
+];
+const arrow = '<path d="M7 17 17 7M8 7h9v9"></path>';
+---
+<Base lang={lang} title={t.title} description={t.description} paths={{ nl: cvPath('nl'), en: cvPath('en') }} intro={false}>
+  <Nav lang={lang} prefix={home} alt={cvPath(other)} />
+
+  <div data-page>
+    <main class="cv" id="top">
+      <article class="cv__sheet">
+        <!-- profielkop: banner, foto, naam, kopregel, knoppen -->
+        <header class="cv__top" data-reveal>
+          <div class="cv__banner">
+            <img class="cv__banner-photo" src="/photos/giraf-1600.webp" srcset="/photos/giraf-960.webp 960w, /photos/giraf-1600.webp 1600w, /photos/giraf-2400.webp 2400w" sizes="(max-width: 80rem) 100vw, 80rem" width="2400" height="1600" alt={t.bannerAlt} fetchpriority="high" decoding="async" />
+            <span class="cv__banner-name" aria-hidden="true"><span class="cv__banner-first">Finn</span><span class="cv__banner-last">Vangronsveld</span></span>
+            <img class="cv__banner-photo cv__banner-fg" src="/photos/giraf-fg-1600.webp" srcset={fg.map((w) => `/photos/giraf-fg-${w}.webp ${w}w`).join(', ')} sizes="(max-width: 80rem) 100vw, 80rem" width="2400" height="1600" alt="" decoding="async" />
+            <Logo class="cv__banner-logo" />
+          </div>
+
+          <div class="cv__id">
+            <img class="cv__avatar" src="/me/avatar-480.webp" srcset="/me/avatar-240.webp 240w, /me/avatar-480.webp 480w" sizes="10rem" width="480" height="480" alt={t.avatarAlt} decoding="async" />
+            <div class="cv__who">
+              <h1 class="cv__name">Finn Vangronsveld</h1>
+              <p class="cv__headline">{t.headline}</p>
+              <p class="cv__meta">
+                <span>{t.location}</span>
+                <a href={`mailto:${mail}`}>{mail}</a>
+                <a href="https://finnvangronsveld.be" rel="noopener">finnvangronsveld.be</a>
+              </p>
+            </div>
+            <ul class="cv__now" aria-label={L.now}>
+              {t.now.map((n) => (
+                <li><span class="cv__now-dot" aria-hidden="true"></span><span><strong>{n.label}</strong><span>{n.note}</span></span></li>
+              ))}
+            </ul>
+            <div class="cv__actions">
+              <a class="cv__btn cv__btn--main" href={cvPdf(lang)} download>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+                <span>{t.actions.pdf}</span>
+              </a>
+              <a class="cv__btn" href={`mailto:${mail}`}><span>{t.actions.mail}</span></a>
+              <a class="cv__btn cv__btn--icon" href="https://www.linkedin.com/in/finnvangronsveld/" rel="noopener me" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"></path></svg>
+              </a>
+              <a class="cv__btn cv__btn--icon" href="https://github.com/finnvangronsveld" rel="noopener me" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path></svg>
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <!-- het eigenlijke cv: zijbalk links, tijdlijnen rechts -->
+        <div class="cv__body">
+          <aside class="cv__side" data-reveal>
+            <section class="cv__block rv" style="--i: 0">
+              <h2 class="cv__label">{L.contact}</h2>
+              <dl class="cv__facts">
+                <div><dt>{L.mail}</dt><dd><a href={`mailto:${mail}`}>finnvangronsveld@<wbr />gmail.com</a></dd></div>
+                <div><dt>{L.web}</dt><dd><a href="https://finnvangronsveld.be" rel="noopener">finnvangronsveld.be</a></dd></div>
+                <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/finnvangronsveld/" rel="noopener me">in/finnvangronsveld</a></dd></div>
+                <div><dt>GitHub</dt><dd><a href="https://github.com/finnvangronsveld" rel="noopener me">finnvangronsveld</a></dd></div>
+                <div><dt>{L.place}</dt><dd>{t.location}</dd></div>
+              </dl>
+            </section>
+            <section class="cv__block rv" style="--i: 1">
+              <h2 class="cv__label">{L.skills}</h2>
+              <ul class="cv__chips">{t.skills.map((s) => <li>{s}</li>)}</ul>
+            </section>
+            <section class="cv__block rv" style="--i: 2">
+              <h2 class="cv__label">{L.interests}</h2>
+              <ul class="cv__list">{t.interests.map((s) => <li>{s}</li>)}</ul>
+            </section>
+            <section class="cv__block rv" style="--i: 3">
+              <h2 class="cv__label">{L.travel}</h2>
+              <ul class="cv__list">{t.travel.map((s) => <li>{s}</li>)}</ul>
+            </section>
+          </aside>
+
+          <div class="cv__main">
+            <section class="cv__block cv__profile" data-reveal aria-labelledby="cv-profiel">
+              <h2 class="cv__label" id="cv-profiel">{L.profile}</h2>
+              <p class="rv" style="--i: 0">{t.profile}</p>
+            </section>
+            {sections.map((s) => (
+              <section class="cv__block" data-reveal aria-labelledby={`cv-${s.id}`}>
+                <h2 class="cv__label" id={`cv-${s.id}`}>{s.h}</h2>
+                <ol class="cv__entries">
+                  {s.items.map((e, k) => (
+                    <li class:list={['cv__entry rv', { 'is-planned': e.planned }]} style={`--i: ${k}`}>
+                      <span class="cv__dot" aria-hidden="true"></span>
+                      <p class="cv__when">{e.when}{e.planned && <span class="cv__tag">{L.planned}</span>}</p>
+                      <h3 class="cv__role">{e.role}</h3>
+                      <p class="cv__org">
+                        {e.href
+                          ? <a href={e.href} rel="noopener">{e.org}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow}></svg></a>
+                          : <span>{e.org}</span>}
+                        {e.where && <span class="cv__where">{e.where}</span>}
+                      </p>
+                      {e.text && <p class="cv__text">{e.text}</p>}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <p class="cv__base">
+        <a class="cv__back" href={home}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+          {t.back}
+        </a>
+        <a class="lang" href={cvPath(other)} hreflang={other} lang={other} data-lang-switch>{site[lang].otherLang}</a>
+      </p>
+    </main>
+  </div>
+</Base>

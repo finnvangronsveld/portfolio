@@ -60,6 +60,13 @@ Proefversie van de landing, een voorstelscherm en een footer:
    (`--end-tint-*`); de letters zijn veren die opveren onder de cursor (golf, `--end-wave`). Gordijn: de footer schuift
    mee omhoog bij het inscrollen (`end-curtain`, scroll-gestuurd, enkel met `par-css`). Footerwaarden staan als
    `--end-*` in `tokens.css`. Gsm: mailadres op twee regels, gesplitst aan de @.
+5b. Cv (`/nl/cv/`, `/en/cv/`, `src/components/CvPage.astro`, tekst in `src/content/cv.ts`, stijl `src/styles/cv.css`):
+   opgebouwd als een LinkedIn-profiel (banner = giraf met de naam erachter zoals `scripts/linkedin-banner.mjs`, ronde
+   profielfoto over de rand, kopregel, knoppen), daaronder zijbalk (contact, vaardigheden, interesses, reizen) en
+   tijdlijnen (ervaring, opleiding, projecten, scouts). Afdrukken = één A4 in dezelfde donkere stijl (`@media print`);
+   breekpunten in cv.css staan onder `screen` zodat de afdruk twee kolommen houdt. Pdf's in `public/cv` maken met
+   `scripts/cv-pdf.mjs` (na build + serve op 4400) en opnieuw maken na elke tekstwijziging. Profielfoto
+   `public/me/avatar-*.webp` is voorlopig uitgesneden uit de ATLAZ-banner. Link "Cv" in het menu (`Nav.astro`).
 6. Kleur: donkerblauw uit Finns huisstijl als basis, lime als accent (het bruin van eerst vond hij lelijk).
 
 Wat Finn afkeurde (niet opnieuw doen): de zandkleurige layout met losse afdrukken ("lelijk"), een trage intro met
