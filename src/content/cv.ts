@@ -27,7 +27,7 @@ export const cv = {
     back: 'Naar mijn portfolio',
     labels: {
       profile: 'Profiel', experience: 'Ervaring', education: 'Opleiding', projects: 'Projecten', volunteer: 'Vrijwilligerswerk',
-      contact: 'Contact', skills: 'Technische vaardigheden', soft: 'Zachte vaardigheden', interests: 'Interesses', travel: 'Reizen', planned: 'gepland', now: 'Nu',
+      contact: 'Contact', skills: 'Technische vaardigheden', soft: 'Zachte vaardigheden', interests: 'Interesses', planned: 'gepland', now: 'Nu',
       mail: 'E-mail', web: 'Website', place: 'Woonplaats',
     },
     profile: 'Derdejaarsstudent Toegepaste Informatica aan Thomas More Geel, afstuderen in 2027. Ik bouw websites en webapps van idee tot live: voor klanten met mijn webbureau FlipForward, en met DriverDash voor chauffeurs. In groepsprojecten neem ik de projectleiding op, als schakel tussen de klant en de code.',
@@ -53,7 +53,6 @@ export const cv = {
       { name: 'Klantcontact', proof: 'eigen klanten bij FlipForward' },
     ],
     interests: ['Fotografie, Sony a7 III', 'Auto\'s'],
-    travel: ['Marokko 2023', 'Zuid-Korea 2023', 'Bali en Java 2024', 'Zuid-Afrika 2026'],
   },
   en: {
     title: 'CV · Finn Vangronsveld',
@@ -70,7 +69,7 @@ export const cv = {
     back: 'Back to my portfolio',
     labels: {
       profile: 'Profile', experience: 'Experience', education: 'Education', projects: 'Projects', volunteer: 'Volunteering',
-      contact: 'Contact', skills: 'Technical skills', soft: 'Soft skills', interests: 'Interests', travel: 'Travel', planned: 'planned', now: 'Now',
+      contact: 'Contact', skills: 'Technical skills', soft: 'Soft skills', interests: 'Interests', planned: 'planned', now: 'Now',
       mail: 'Email', web: 'Website', place: 'Based in',
     },
     profile: 'Third-year Applied Computer Science student at Thomas More Geel, graduating in 2027. I build websites and web apps from idea to launch: for clients with my web agency FlipForward, and with DriverDash for chauffeurs. In group projects I take on the project lead, as the link between the client and the code.',
@@ -96,6 +95,5 @@ export const cv = {
       { name: 'Client contact', proof: 'own clients at FlipForward' },
     ],
     interests: ['Photography, Sony a7 III', 'Cars'],
-    travel: ['Morocco 2023', 'South Korea 2023', 'Bali and Java 2024', 'South Africa 2026'],
   },
 } as const;
