@@ -25,6 +25,10 @@ const keys = kbRows.flatMap((row, r) => {
 });
 // Headerfoto's waar de naam achter het onderwerp staat. De naam staat bij elke foto op dezelfde plek;
 // pos = horizontaal brandpunt bij het bijsnijden (het onderwerp ligt daar).
+// contactformulier: zonder adres van een formulierdienst (PUBLIC_CONTACT_ENDPOINT, bv. Formspree) gaat het bericht via mailto
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined;
+const mail = 'finnvangronsveld@gmail.com';
+const c = t.contact;
 const scenes = [
   { id: 'giraf', pos: '48%' },
   { id: 'schoenen', pos: '50%' },
@@ -36,7 +40,7 @@ const scenes = [
   <Nav lang={lang} />
 
   <div data-page>
-    <main>
+    <main id="inhoud" tabindex="-1">
       <section class="hero" id="top" data-hero data-scene={scenes[0].id}>
         <div class="hero__layer">
           {scenes.map((sc, i) => (
@@ -109,6 +113,12 @@ const scenes = [
         <ul class="container about__facts">
           {t.aboutMeta.map((m) => <li>{m}</li>)}
         </ul>
+        <div class="container about__skills">
+          <h3 class="about__skills-title">{t.skillsTitle}</h3>
+          <ul class="about__skills-list">
+            {t.skills.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
       </section>
 
       <section class="proj" id="projecten" data-switcher data-reveal>
@@ -116,7 +126,12 @@ const scenes = [
           <div class="proj__side">
             <div class="proj__head">
               <h2 class="proj__title rise" aria-label={t.projTitle}><span aria-hidden="true">{t.projTitle.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c === ' ' ? '\u00a0' : c}</span>)}</span></h2>
-              <p class="proj__count"><span data-count>01</span> / {String(t.projects.length).padStart(2, '0')}</p>
+              <div class="proj__ctrl">
+                <p class="proj__count"><span data-count>01</span> / {String(t.projects.length).padStart(2, '0')}</p>
+                <button type="button" class="proj__pause" data-pause aria-pressed="false" aria-label={t.autoplay} title={t.autoplay}>
+                  <svg class="proj__pause-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path><path class="i-play" d="M8 5.5v13l10.5-6.5z"></path></svg>
+                </button>
+              </div>
             </div>
             <ul class="proj__list">
               {t.projects.map((p, i) => (
@@ -164,6 +179,7 @@ const scenes = [
             ))}
           </div>
         </div>
+        <p class="visually-hidden" aria-live="polite" data-track-status data-template={t.trackStatus}></p>
         <ol class="track__list">
           {t.track.map((r, i) => (
             <li class:list={['track__row', 'rv', { 'is-planned': r.planned }]} data-kind={r.kind} style={`--i: ${Math.min(i, 8)}`}>
@@ -188,7 +204,12 @@ const scenes = [
           <div class="proj__side">
             <div class="proj__head">
               <h2 class="proj__title rise" aria-label={t.intTitle}><span aria-hidden="true">{t.intTitle.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c === ' ' ? '\u00a0' : c}</span>)}</span></h2>
-              <p class="proj__count"><span data-count>01</span> / {String(t.interests.length).padStart(2, '0')}</p>
+              <div class="proj__ctrl">
+                <p class="proj__count"><span data-count>01</span> / {String(t.interests.length).padStart(2, '0')}</p>
+                <button type="button" class="proj__pause" data-pause aria-pressed="false" aria-label={t.autoplay} title={t.autoplay}>
+                  <svg class="proj__pause-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path><path class="i-play" d="M8 5.5v13l10.5-6.5z"></path></svg>
+                </button>
+              </div>
             </div>
             <ul class="proj__list">
               {t.interests.map((p, i) => (
@@ -204,6 +225,51 @@ const scenes = [
             </div>
           </div>
         </div>
+      </section>
+      <section class="container contact" id="contact" data-reveal aria-labelledby="contact-title">
+        <div class="contact__head">
+          <h2 class="contact__title rise" id="contact-title" aria-label={c.title}><span aria-hidden="true">{c.title.split('').map((ch, i) => <span class="l" style={`--i: ${i}`}>{ch}</span>)}</span></h2>
+          <p class="contact__intro rv" style="--i: 1">{c.intro} <a href={`mailto:${mail}`}>{mail}</a></p>
+        </div>
+        <form class="contact__form rv" style="--i: 2" action={endpoint || `mailto:${mail}`} method="post" enctype={endpoint ? undefined : 'text/plain'} novalidate data-contact data-endpoint={endpoint || ''} data-mail={mail}>
+          <p class="contact__summary" tabindex="-1" data-summary hidden></p>
+          <fieldset class="contact__fields" data-fields>
+            <div class="field">
+              <label class="field__label" for="c-name">{c.name}</label>
+              <input class="field__input" id="c-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="c-name-err" />
+              <p class="field__error" id="c-name-err" data-error></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="c-email">{c.email}</label>
+              <input class="field__input" id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="c-email-hint c-email-err" />
+              <p class="field__hint" id="c-email-hint">{c.emailHint}</p>
+              <p class="field__error" id="c-email-err" data-error></p>
+            </div>
+            <div class="field field--wide">
+              <label class="field__label" for="c-topic">{c.topic}</label>
+              <select class="field__input field__select" id="c-topic" name="topic">
+                {c.topics.map((o) => <option>{o}</option>)}
+              </select>
+            </div>
+            <div class="field field--wide">
+              <label class="field__label" for="c-message">{c.message}</label>
+              <textarea class="field__input field__area" id="c-message" name="message" rows="6" required minlength="10" maxlength="5000" aria-describedby="c-message-hint c-message-err"></textarea>
+              <p class="field__hint" id="c-message-hint">{c.messageHint}</p>
+              <p class="field__error" id="c-message-err" data-error></p>
+            </div>
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="c-gotcha">{c.honey}</label>
+              <input id="c-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+          </fieldset>
+          <div class="contact__actions">
+            <button class="btn" type="submit" data-submit><span class="btn__spin" aria-hidden="true"></span><span data-label>{c.send}</span></button>
+          </div>
+          <div class="contact__status" role="status" aria-live="polite" tabindex="-1" data-status></div>
+          <div hidden data-msgs>
+            {Object.entries({ ...c.msgs, send: c.send, sending: c.sending }).map(([k, v]) => <span data-msg={k}>{v}</span>)}
+          </div>
+        </form>
       </section>
     </main>
 

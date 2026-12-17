@@ -12,6 +12,7 @@
   --color-ink: oklch(97% 0.006 260); --color-ink-2: oklch(86% 0.015 260); --color-muted: oklch(70% 0.025 262);
   --color-rule: oklch(31% 0.035 268);
   --color-accent: oklch(72% 0.13 145); --color-accent-ink: oklch(15% 0.028 268); --color-focus: oklch(72% 0.13 145);
+  --color-danger: oklch(74% 0.15 25); --color-field-line: oklch(58% 0.03 262);
   --color-brand-blue: oklch(63% 0.06 250);
   /* de naam op de foto: wit dat onderaan meekleurt met de foto; per headerfoto een eigen verloop */
   --color-name-1: oklch(100% 0 0);
@@ -35,8 +36,38 @@
   /* één familie, zoals het woordmerk: breed en zwaar voor koppen, gewoon voor tekst */
   --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px;
+  --radius-card: 4px; --radius-pill: 999px; --radius-panel: 1.25rem; --radius-photo: 0.6rem; --radius-thumb: 6px;
+  --rule-hair: 1px; --rule-mid: 1.5px; --rule-bold: 2px; --rule-heavy: 3px;
   --tracking-display: -0.02em;
+
+  /* toegankelijkheid: minimale klikzone en de focusring (overal dezelfde) */
+  --size-target: 44px;
+  --focus-ring: var(--rule-bold) solid var(--color-focus); --focus-offset: 2px; --focus-offset-wide: 4px;
+
+  /* kleine verschuivingen bij hover en opkomen */
+  --shift-xs: 3px; --shift-s: 6px; --shift-m: 10px;
+  --blur-glass: 14px; --blur-panel: 26px;
+  --shadow-glass: 0 14px 32px -14px var(--color-glass-shade);
+  --color-mask: #000; /* enkel als masker (wat zwart is, blijft zichtbaar), nooit als zichtbare kleur */
+
+  /* tekstmaten van onderdelen */
+  --text-nav: 0.8rem; --text-nav-s: 0.7rem;
+  --text-menu: clamp(1.6rem, 1.2vw + 1.2rem, 2.1rem);
+  --text-pick: clamp(1.4rem, 1vw + 1.1rem, 2rem);
+  --text-row: clamp(1.15rem, 0.7vw + 1rem, 1.6rem);
+  --text-about: min(6.7vw, 8rem); --text-about-s: 10.4vw;
+
+  /* maten van onderdelen */
+  --size-bar: 3.75rem; --size-bar-w: 23rem; --size-menu-w: 60rem; --size-logo: 1.6rem;
+  --size-burger: 22px; --space-burger: 6px; --size-scrollbar: 10px;
+  --size-name: 50rem; --size-cta: 3.25rem; --size-thumb: 3.75rem;
+  --size-stage-min: 34rem; --size-stage-max: 56rem; --size-stage-s: 30rem; --size-banner-s: 26rem; --size-about-copy: 21rem;
+  --size-info: 7.5rem; --size-laptop: 46rem; --size-laptop-s: 30rem;
+  --size-when: 9.5rem; --size-dot: 0.7rem; --size-track-indent: 2.25rem; --size-track-indent-s: 1.75rem; --size-track-line: 0.3rem; --size-track-end: 0.9rem;
+  --parallax-photo: 0.3px; --parallax-name: 0.62px; /* px per gescrolde pixel (--sy uit hero.ts) */
+  /* de laptop in de projectensectie */
+  --perspective-laptop: 2600px; --radius-lid: 0.95rem; --radius-hinge: 0.2rem; --radius-screen: 0.3rem; --radius-deck: 1.15rem; --radius-keys: 0.35rem; --radius-pad: 0.4rem;
+  --depth-lip: 0.2rem; --depth-shadow: 0.5rem;
 
   /* footer (.end) */
   --end-target: 44px;                       /* minimale klikzone */

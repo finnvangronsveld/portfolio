@@ -14,6 +14,9 @@ if (track) {
     const k = c.dataset.kindPick!;
     chips.forEach((o) => { const on = o === c; o.classList.toggle('is-active', on); o.setAttribute('aria-pressed', String(on)); });
     rows.forEach((r) => r.classList.toggle('is-dim', k !== 'all' && r.dataset.kind !== k));
+    // schermlezers horen hoeveel regels er na het filteren uitgelicht zijn
+    const status = track.querySelector<HTMLElement>('[data-track-status]');
+    if (status) status.textContent = (status.dataset.template ?? '').replace('{n}', String(rows.filter((r) => !r.classList.contains('is-dim')).length)).replace('{total}', String(rows.length));
   }));
   const list = track.querySelector<HTMLElement>('.track__list')!;
   let ticking = false, near = false;

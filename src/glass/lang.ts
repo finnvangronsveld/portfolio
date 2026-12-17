@@ -1,8 +1,8 @@
 // Taalwissel zonder de pagina opnieuw te laden: de andere taal wordt opgehaald en enkel de woorden worden vervangen.
 // Foto's, scrolpositie en alle toestand blijven staan, dus er is geen flits; de tekst vervaagt uit en weer in.
 const root = document.documentElement;
-const AREAS = ['[data-page]', '.menu', '.nav__mark', '.nav__burger'];
-const ATTRS = ['href', 'hreflang', 'lang', 'aria-label', 'alt', 'title', 'data-open', 'data-close'];
+const AREAS = ['[data-page]', '.menu', '.nav__mark', '.nav__burger', '.skip'];
+const ATTRS = ['href', 'hreflang', 'lang', 'aria-label', 'alt', 'title', 'data-open', 'data-close', 'data-template'];
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function sync(a: Node, b: Node) {
@@ -29,6 +29,7 @@ async function swap(href: string, push: boolean) {
     const d = doc.querySelector('meta[name="description"]')?.getAttribute('content');
     if (d) document.querySelector('meta[name="description"]')?.setAttribute('content', d);
     if (push) history.pushState({}, '', href);
+    document.dispatchEvent(new Event('lang:swapped')); // bv. contact.ts zet zijn melding opnieuw in de nieuwe taal
     requestAnimationFrame(() => root.classList.remove('lang-out'));
   } catch {
     sessionStorage.setItem('skip-intro', '1');

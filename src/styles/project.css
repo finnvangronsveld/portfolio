@@ -99,3 +99,4 @@
   .pp__bar { display: none; }
   .pp__host { display: none; }
 }
+.pp__head:focus { outline: none; }
