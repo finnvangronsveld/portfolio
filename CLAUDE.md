@@ -69,7 +69,9 @@ Proefversie van de landing, een voorstelscherm en een footer:
    `public/me/avatar-*.webp` is voorlopig uitgesneden uit de ATLAZ-banner. Link "Cv" in het menu (`Nav.astro`).
    Volgt de leerstof van Communication Skills 3 (Canvas-cursus 55199, week 8b; opdracht "Updated CV, cover letter and
    e-portfolio", deadline 12/01/2027): opleiding bovenaan, omgekeerd chronologisch, actiewerkwoorden, harde en zachte
-   vaardigheden apart (zachte met bewijs, nooit percentages), soort per regel (stage, eigen zaak, studentenjob).
+   vaardigheden apart (zachte met bewijs, nooit percentages), soort per regel (eigen zaak, studentenjob).
+   Finn wil op het cv: GEEN geplande stage, GEEN dj ("niet professioneel"; ATLAZ Records heet daar gewoon "eigen
+   eenmanszaak"), FlipForward bij projecten, geen Skolio of FlavorChef. Profielfoto = foto in pak die Finn zelf aanleverde.
 6. Kleur: donkerblauw uit Finns huisstijl als basis, lime als accent (het bruin van eerst vond hij lelijk).
 
 Wat Finn afkeurde (niet opnieuw doen): de zandkleurige layout met losse afdrukken ("lelijk"), een trage intro met
