@@ -113,6 +113,12 @@ const scenes = [
         <ul class="container about__facts">
           {t.aboutMeta.map((m) => <li>{m}</li>)}
         </ul>
+        <div class="container about__skills">
+          <h3 class="about__skills-title">{t.skillsTitle}</h3>
+          <ul class="about__skills-list">
+            {t.skills.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
       </section>
 
       <section class="proj" id="projecten" data-switcher data-reveal>
