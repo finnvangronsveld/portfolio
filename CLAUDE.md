@@ -70,7 +70,7 @@ Proefversie van de landing, een voorstelscherm en een footer:
    Volgt de leerstof van Communication Skills 3 (Canvas-cursus 55199, week 8b; opdracht "Updated CV, cover letter and
    e-portfolio", deadline 12/01/2027): opleiding bovenaan, omgekeerd chronologisch, actiewerkwoorden, harde en zachte
    vaardigheden apart (zachte met bewijs, nooit percentages), soort per regel (eigen zaak, studentenjob).
-   Finn wil op het cv: GEEN geplande stage, GEEN reizen, GEEN dj ("niet professioneel"; ATLAZ Records heet daar gewoon "eigen
+   Finn wil op het cv: GEEN geplande stage, GEEN reizen, GEEN interesses (enkel professioneel + opleiding), GEEN dj ("niet professioneel"; ATLAZ Records heet daar gewoon "eigen
    eenmanszaak"), FlipForward bij projecten, geen Skolio of FlavorChef. Profielfoto = foto in pak die Finn zelf aanleverde.
 6. Kleur: donkerblauw uit Finns huisstijl als basis, lime als accent (het bruin van eerst vond hij lelijk).
 
