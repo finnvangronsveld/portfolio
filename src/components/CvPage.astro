@@ -20,8 +20,8 @@ const home = `/${lang}/`;
 const mail = 'finnvangronsveld@gmail.com';
 const fg = [960, 1600, 2400];
 const sections = [
-  { id: 'ervaring', h: L.experience, items: t.experience },
   { id: 'opleiding', h: L.education, items: t.education },
+  { id: 'ervaring', h: L.experience, items: t.experience },
   { id: 'projecten', h: L.projects, items: t.projects },
   { id: 'scouts', h: L.volunteer, items: t.volunteer },
 ];
@@ -92,10 +92,14 @@ const arrow = '<path d="M7 17 17 7M8 7h9v9"></path>';
               <ul class="cv__chips">{t.skills.map((s) => <li>{s}</li>)}</ul>
             </section>
             <section class="cv__block rv" style="--i: 2">
+              <h2 class="cv__label">{L.soft}</h2>
+              <ul class="cv__soft">{t.soft.map((s) => <li><strong>{s.name}</strong><span>{s.proof}</span></li>)}</ul>
+            </section>
+            <section class="cv__block rv" style="--i: 3">
               <h2 class="cv__label">{L.interests}</h2>
               <ul class="cv__list">{t.interests.map((s) => <li>{s}</li>)}</ul>
             </section>
-            <section class="cv__block rv" style="--i: 3">
+            <section class="cv__block rv" style="--i: 4">
               <h2 class="cv__label">{L.travel}</h2>
               <ul class="cv__list">{t.travel.map((s) => <li>{s}</li>)}</ul>
             </section>
@@ -113,7 +117,7 @@ const arrow = '<path d="M7 17 17 7M8 7h9v9"></path>';
                   {s.items.map((e, k) => (
                     <li class:list={['cv__entry rv', { 'is-planned': e.planned }]} style={`--i: ${k}`}>
                       <span class="cv__dot" aria-hidden="true"></span>
-                      <p class="cv__when">{e.when}{e.planned && <span class="cv__tag">{L.planned}</span>}</p>
+                      <p class="cv__when">{e.when}{e.kind && <span class="cv__kind">{e.kind}</span>}{e.planned && <span class="cv__tag">{L.planned}</span>}</p>
                       <h3 class="cv__role">{e.role}</h3>
                       <p class="cv__org">
                         {e.href

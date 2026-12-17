@@ -58,6 +58,10 @@
 .cv__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-xs); }
 .cv__chips li { flex: none; line-height: 1.5; }
 .cv__chips li { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-outline); font-size: var(--text-sm); }
+.cv__soft { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.cv__soft li { display: grid; }
+.cv__soft strong { font-weight: 600; }
+.cv__soft span { font-size: var(--text-sm); color: var(--color-muted); }
 .cv__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); color: var(--color-ink-2); }
 
 /* tijdlijn: één lijn links met een punt per regel, open ring voor wat gepland is (zoals het trackrecord) */
@@ -67,6 +71,8 @@
 .cv__dot { position: absolute; left: 0; top: var(--space-2xs); width: var(--size-cv-dot); height: var(--size-cv-dot); border-radius: var(--radius-pill); background: var(--color-accent); }
 .cv__entry.is-planned .cv__dot { background: var(--color-cv-card); box-shadow: inset 0 0 0 var(--rule-cv-ring) var(--color-accent); }
 .cv__when { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.cv__kind { color: var(--color-ink-2); }
+.cv__kind::before { content: "·"; margin-right: var(--space-xs); color: var(--color-muted); }
 .cv__tag { padding: 0 var(--space-xs); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-accent); color: var(--color-accent); font-size: var(--text-xs); }
 .cv__role { font-size: var(--text-lg); font-weight: 700; line-height: 1.2; }
 .cv__org { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-sm); color: var(--color-ink-2); }

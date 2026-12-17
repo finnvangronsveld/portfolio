@@ -78,5 +78,5 @@
   --size-cv-dot: 0.65rem; --space-cv-indent: 1.6rem;
   --color-cv-card: var(--color-paper-2);
   /* afdruk en pdf: één A4 */
-  --print-root: 8pt; --print-gap: 3.5mm; --print-pad: 9mm; --ratio-cv-banner-print: 6 / 1; --size-cv-side-print: 15rem; --size-avatar-print: 6rem; --text-cv-first-print: 9cqi; --text-cv-last-print: 2.58cqi;
+  --print-root: 7.8pt; --print-gap: 3mm; --print-pad: 9mm; --ratio-cv-banner-print: 6 / 1; --size-cv-side-print: 15rem; --size-avatar-print: 6rem; --text-cv-first-print: 9cqi; --text-cv-last-print: 2.58cqi;
 }
