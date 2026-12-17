@@ -22,7 +22,6 @@ const paths = Astro.props.paths ?? { nl: '/nl/', en: '/en/' };
     {!bare && <meta name="description" content={description} />}
     {!bare && <link rel="alternate" hreflang="nl" href={paths.nl} />}
     {!bare && <link rel="alternate" hreflang="en" href={paths.en} />}
-    <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {bare ? <script is:inline>document.documentElement.classList.add('js');</script> : <script is:inline>
       // Intro enkel met scripting aan, zonder "minder beweging", en niet opnieuw na een taalwissel.

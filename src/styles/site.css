@@ -173,7 +173,13 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 .about__stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--color-paper), var(--color-fade) 16%, var(--color-fade) 62%, var(--color-paper)); pointer-events: none; }
 .about__copy { position: absolute; inset: auto 0 9% 0; display: flex; justify-content: space-between; align-items: end; gap: var(--gap-columns); pointer-events: none; }
 .about__copy p { width: min(var(--size-about-copy), 24vw); color: var(--color-ink-2); }
-.about__facts { display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; list-style: none; margin-block: 0; padding-block: var(--space-lg) var(--space-3xl); font-size: var(--text-sm); color: var(--color-muted); border-top: var(--rule-hair) solid var(--color-rule); }
+.about__facts { display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; list-style: none; margin-block: 0; padding-block: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); border-top: var(--rule-hair) solid var(--color-rule); }
+
+/* vaardigheden: enkel de namen, geen balkjes of percentages (die zeggen niets) */
+.about__skills { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); padding-block: var(--space-md) var(--space-3xl); }
+.about__skills-title { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.about__skills-list { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; margin: 0; padding: 0; }
+.about__skills-list li { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
 
 /* ---------- gedeeld: opkomen bij in beeld komen (src/glass/reveal.ts); zonder JS of met minder beweging staat alles er gewoon ---------- */
 .rise { display: block; overflow: hidden; padding-block: 0.08em; margin-block: -0.08em; }
@@ -427,8 +433,8 @@ main:focus { outline: none; }
 .hero__lang:hover { color: var(--color-accent); }
 .hero__lang:focus-visible { outline: var(--focus-ring); outline-offset: calc(var(--focus-offset-wide) * -1); }
 /* taalwissel zonder herladen (src/glass/lang.ts): de tekstblokken vervagen uit, de woorden wisselen, ze vervagen weer in */
-:is(.hero__mid, .hero__lang, .about__title, .about__copy, .about__facts, .proj__side, .stage__word, .track__head, .track__list, .contact__head, .contact__form, .end__top, .end__mid, .end__base, .menu__links, .menu__foot) { transition: opacity 0.45s var(--ease-out); }
-.lang-out :is(.hero__mid, .hero__lang, .about__title, .about__copy, .about__facts, .proj__side, .stage__word, .track__head, .track__list, .contact__head, .contact__form, .end__top, .end__mid, .end__base, .menu__links, .menu__foot) { opacity: 0; transition-duration: 0.24s; }
+:is(.hero__mid, .hero__lang, .about__title, .about__copy, .about__facts, .about__skills, .proj__side, .stage__word, .track__head, .track__list, .contact__head, .contact__form, .end__top, .end__mid, .end__base, .menu__links, .menu__foot) { transition: opacity 0.45s var(--ease-out); }
+.lang-out :is(.hero__mid, .hero__lang, .about__title, .about__copy, .about__facts, .about__skills, .proj__side, .stage__word, .track__head, .track__list, .contact__head, .contact__form, .end__top, .end__mid, .end__base, .menu__links, .menu__foot) { opacity: 0; transition-duration: 0.24s; }
 @media (prefers-reduced-motion: reduce) { .laptop__shot, .proj__pick, .proj__info, .proj__info.is-active, .track__what { transition-duration: 0.01s; transition-delay: 0s; } }
 
 
@@ -477,7 +483,8 @@ main:focus { outline: none; }
   .about__stage::after { background: linear-gradient(to bottom, var(--color-paper), var(--color-fade) 12%, var(--color-fade) 72%, var(--color-paper)); }
   .about__copy { position: static; display: grid; gap: var(--space-lg); padding-block: var(--space-md) var(--space-xl); }
   .about__copy p { width: auto; font-size: var(--text-lead); }
-  .about__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: var(--space-2xl); }
+  .about__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about__skills { padding-bottom: var(--space-2xl); }
   .hero__thumb { width: var(--size-target); }
 }
 /* smalle gsm: de iconen en de fotokiezer passen met klikzones van 44 px niet naast elkaar, dus elk op een eigen rij */

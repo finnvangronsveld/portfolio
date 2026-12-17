@@ -150,6 +150,7 @@ Python, React, SQL). Die site heeft nog lege plekken tussen haakjes: dat zijn de
 ## UI/UX-schoolopdracht (indienen 10/1/2027, Canvas)
 - De site is ook Finns individuele UI/UX-opdracht. Werkafspraken in `AGENTS.md`, inhoudsplan in `content.md`,
   opzet van het verslag in `docs/ontwerpverslag.md` (screenshots in `docs/verslag/img/`), toegankelijkheid uitgelegd in `docs/toegankelijkheid.md`.
+- Ook het e-portfolio voor Communication Skills 3 (deadline 12/1/2027): leerstof naast de site in `docs/communication-skills.md`. `noindex` is weg: de site moet vindbaar zijn.
 - Contact (`#contact`, `src/glass/contact.ts`): formulier met alle statussen. `PUBLIC_CONTACT_ENDPOINT` (Railway-variabele,
   bv. Formspree) = versturen via fetch; leeg = mailto met het bericht erin.
 - Pauzeknop `[data-pause]` bij de wisselsecties, skiplink `.skip` naar `#inhoud`, klikzones `--size-target`.
