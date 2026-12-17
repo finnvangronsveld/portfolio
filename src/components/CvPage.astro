@@ -95,6 +95,10 @@ const arrow = '<path d="M7 17 17 7M8 7h9v9"></path>';
               <h2 class="cv__label">{L.soft}</h2>
               <ul class="cv__soft">{t.soft.map((s) => <li><strong>{s.name}</strong><span>{s.proof}</span></li>)}</ul>
             </section>
+            <section class="cv__block rv" style="--i: 3">
+              <h2 class="cv__label">{L.languages}</h2>
+              <ul class="cv__soft">{t.languages.map((l) => <li><strong>{l.name}</strong><span>{l.level}</span></li>)}</ul>
+            </section>
           </aside>
 
           <div class="cv__main">

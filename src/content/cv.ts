@@ -27,7 +27,7 @@ export const cv = {
     back: 'Naar mijn portfolio',
     labels: {
       profile: 'Profiel', experience: 'Ervaring', education: 'Opleiding', projects: 'Projecten', volunteer: 'Vrijwilligerswerk',
-      contact: 'Contact', skills: 'Technische vaardigheden', soft: 'Zachte vaardigheden', planned: 'gepland', now: 'Nu',
+      contact: 'Contact', skills: 'Technische vaardigheden', soft: 'Zachte vaardigheden', languages: 'Talen', planned: 'gepland', now: 'Nu',
       mail: 'E-mail', web: 'Website', place: 'Woonplaats',
     },
     profile: 'Derdejaarsstudent Toegepaste Informatica aan Thomas More Geel, afstuderen in 2027. Ik bouw websites en webapps van idee tot live: voor klanten met mijn webbureau FlipForward, en met DriverDash voor chauffeurs. In groepsprojecten neem ik de projectleiding op, als schakel tussen de klant en de code.',
@@ -47,6 +47,11 @@ export const cv = {
       { role: 'Leider', org: 'Scouts', when: '15 jaar lid, 4 als leider', text: 'Begeleid als leider de activiteiten van de scouts, nu in mijn vierde jaar, na elf jaar als lid. Nam in 2023 deel aan de Wereldjamboree in Zuid-Korea.' },
     ] as Entry[],
     skills: ['Java', 'C#', '.NET', 'PHP', 'Python', 'React', 'SQL'],
+    languages: [
+      { name: 'Nederlands', level: 'moedertaal' },
+      { name: 'Engels', level: 'goed, niveau secundair onderwijs (ASO)' },
+      { name: 'Frans', level: 'basis' },
+    ],
     soft: [
       { name: 'Projectleiding', proof: 'in elk groepsproject' },
       { name: 'Leidinggeven', proof: '4 jaar scoutsleider' },
@@ -68,7 +73,7 @@ export const cv = {
     back: 'Back to my portfolio',
     labels: {
       profile: 'Profile', experience: 'Experience', education: 'Education', projects: 'Projects', volunteer: 'Volunteering',
-      contact: 'Contact', skills: 'Technical skills', soft: 'Soft skills', planned: 'planned', now: 'Now',
+      contact: 'Contact', skills: 'Technical skills', soft: 'Soft skills', languages: 'Languages', planned: 'planned', now: 'Now',
       mail: 'Email', web: 'Website', place: 'Based in',
     },
     profile: 'Third-year Applied Computer Science student at Thomas More Geel, graduating in 2027. I build websites and web apps from idea to launch: for clients with my web agency FlipForward, and with DriverDash for chauffeurs. In group projects I take on the project lead, as the link between the client and the code.',
@@ -88,6 +93,11 @@ export const cv = {
       { role: 'Leader', org: 'Scouts', when: '15 years, 4 as a leader', text: 'Lead scout activities, now in my fourth year as a leader after eleven years as a member. Took part in the 2023 World Scout Jamboree in South Korea.' },
     ] as Entry[],
     skills: ['Java', 'C#', '.NET', 'PHP', 'Python', 'React', 'SQL'],
+    languages: [
+      { name: 'Dutch', level: 'native' },
+      { name: 'English', level: 'good, secondary-school level' },
+      { name: 'French', level: 'basic' },
+    ],
     soft: [
       { name: 'Project lead', proof: 'in every group project' },
       { name: 'Leadership', proof: '4 years as a scout leader' },
