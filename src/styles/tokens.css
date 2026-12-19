@@ -68,7 +68,7 @@
 
 /* startpagina (src/styles/site.css): alle maten hier, met namen; de breekpunten in @media (60rem, 40rem, 30rem) kunnen geen var() gebruiken */
 :root {
-  --size-scrollbar: 10px; --size-logo: 1.6rem; --size-cta: 3.25rem; --size-cta-sm: 2.75rem;
+  --size-scrollbar: 10px; --size-hidden: 1px; --size-logo: 1.6rem; --size-cta: 3.25rem; --size-cta-sm: 2.75rem;
   --size-thumb: 3.75rem; --size-thumb-sm: var(--size-touch); --radius-thumb: 6px;
   --stroke-thin: 1.5px; --stroke-bold: 2px; --stroke-thick: 3px; --offset-focus-tight: 2px;
   --shift-xs: 2px; --shift-sm: 3px; --shift-md: 4px; --shift-lg: 8px; --shift-xl: 10px;
