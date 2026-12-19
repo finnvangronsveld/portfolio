@@ -67,6 +67,39 @@ document.addEventListener('click', (e) => {
   localStorage.setItem(KEY, btn.dataset.pick);
 });
 
+// automatisch doorlopen: de klok is de CSS-animatie `hero-progress` op de actieve fotoknop (zie site.css); als die
+// afloopt komt de volgende foto. Pauzeknop vooraan in de kiezer (WCAG 2.2.2), keuze in localStorage `hero-auto`.
+// Bij "minder beweging" staat hij standaard uit, en wisselt hij zonder veeg (zie show()).
+const AUTO_KEY = 'hero-auto';
+const main = document.querySelector<HTMLElement>('#top[data-hero]');
+const autoBtn = main?.querySelector<HTMLButtonElement>('[data-hero-auto]');
+if (main && autoBtn) {
+  const order = Array.from(main.querySelectorAll<HTMLElement>('[data-pick]')).map((b) => b.dataset.pick!);
+  const pref = localStorage.getItem(AUTO_KEY);
+  const setAuto = (on: boolean) => {
+    for (const hero of heroes()) hero.classList.toggle('is-auto', on);
+    autoBtn.setAttribute('aria-pressed', String(on));
+  };
+  setAuto(pref ? pref === 'on' : !reduce);
+  autoBtn.hidden = false;
+  autoBtn.addEventListener('click', () => {
+    const on = autoBtn.getAttribute('aria-pressed') !== 'true';
+    setAuto(on);
+    localStorage.setItem(AUTO_KEY, on ? 'on' : 'off');
+  });
+  main.addEventListener('animationend', (e) => {
+    if (e.animationName !== 'hero-progress') return;
+    const i = order.indexOf(main.dataset.scene ?? '');
+    show(order[(i + 1) % order.length], true);
+  });
+  new IntersectionObserver(([e]) => main.classList.toggle('is-inview', e.isIntersecting), { threshold: 0.35 }).observe(main);
+  const hold = () => main.classList.toggle('is-held', document.hidden || document.documentElement.classList.contains('intro'));
+  document.addEventListener('visibilitychange', hold);
+  // tijdens de intro staat de klok stil; die haalt de klasse `intro` weg als hij klaar is
+  new MutationObserver(hold).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  hold();
+}
+
 const saved = localStorage.getItem(KEY);
 if (saved && document.querySelector(`[data-scene-id="${CSS.escape(saved)}"]`)) show(saved);
 // de kopie in de navbar wordt later gemaakt: daarna nog eens gelijkzetten

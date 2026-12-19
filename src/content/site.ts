@@ -8,6 +8,7 @@ export const site = {
     slogan: 'Gedreven en nieuwsgierig.',
     scrollDown: 'Naar beneden',
     pickPhoto: 'Kies de foto van de header',
+    autoPhoto: 'Foto\'s automatisch laten wisselen',
     scenes: { schoenen: 'Schoenen', giraf: 'Giraf', auto: 'Auto', kust: 'Kust' },
     aboutTitle: 'De jongen achter de camera.',
     about: [
@@ -78,6 +79,7 @@ export const site = {
     slogan: 'Driven and curious.',
     scrollDown: 'Scroll down',
     pickPhoto: 'Choose the header photo',
+    autoPhoto: 'Change the photos automatically',
     scenes: { schoenen: 'Shoes', giraf: 'Giraffe', auto: 'Car', kust: 'Coast' },
     aboutTitle: 'The guy behind the camera.',
     about: [

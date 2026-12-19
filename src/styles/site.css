@@ -155,6 +155,23 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 .hero__thumb[aria-pressed="true"] img { outline-color: var(--color-ink); }
 .hero__thumb:focus-visible { outline: none; opacity: 1; }
 .hero__thumb:focus-visible img { outline: var(--stroke-focus) solid var(--color-focus); }
+/* automatisch doorlopen (src/glass/hero.ts): het lime lijntje onder de actieve foto is de klok; loopt het af, dan komt
+   de volgende foto. Stil zolang de header uit beeld is, de tab verborgen is, of de muis/focus op de kiezer staat.
+   `keep-motion` op de knop: de globale regel voor minder beweging zou de klok anders tot 0 ms inkorten. */
+.hero__thumb { position: relative; }
+/* het lijntje hangt net onder het plaatje (hoogte = breedte x 2/3, verticaal gecentreerd in de knop) */
+.hero__thumb::after { content: ""; position: absolute; inset: calc(50% + var(--size-thumb) / 3 + var(--space-2xs) + var(--offset-focus-tight)) 0 auto 0; height: var(--stroke-bold); border-radius: var(--radius-pill); background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.hero.is-auto .hero__thumb[aria-pressed="true"]::after { animation: hero-progress 7s linear both paused; }
+.hero.is-auto.is-inview:not(.is-held) .hero__thumb[aria-pressed="true"]::after { animation-play-state: running; }
+.hero.is-auto .hero__picker:has(.hero__thumb:focus-visible) .hero__thumb[aria-pressed="true"]::after { animation-play-state: paused; }
+/* enkel met een echte muis: op een gsm blijft :hover na een tik hangen en zou de klok nooit meer lopen */
+@media (hover: hover) { .hero.is-auto .hero__picker:hover .hero__thumb[aria-pressed="true"]::after { animation-play-state: paused; } }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero__auto { appearance: none; display: grid; place-items: center; width: var(--size-touch); height: var(--size-touch); padding: 0; border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-ink); cursor: pointer; opacity: 0.6; transition: opacity 0.2s linear, color 0.2s linear; }
+.hero__auto[hidden] { display: none; }
+.hero__auto:hover { opacity: 1; color: var(--color-accent); }
+.hero__auto:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); opacity: 1; }
+.hero__auto[aria-pressed="true"] .hero__auto-play, .hero__auto[aria-pressed="false"] .hero__auto-pause { display: none; }
 @media (prefers-reduced-motion: reduce) { .hero__layer, .hero__name-in { transform: none; } }
 /* parallax op de compositor: de scrolpositie stuurt de animatie, zonder JS (klasse par-css komt uit src/glass/hero.ts) */
 @supports (animation-timeline: scroll()) {
@@ -424,6 +441,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
   .about__copy p { width: auto; font-size: var(--text-lead); }
   .about__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: var(--space-2xl); }
   .hero__thumb { width: var(--size-thumb-sm); }
+  .hero__thumb::after { top: calc(50% + var(--size-thumb-sm) / 3 + var(--space-2xs) + var(--offset-focus-tight)); }
 }
 @media (max-width: 40rem) {
   .end__mail { font-size: var(--end-mail-size-sm); }

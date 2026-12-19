@@ -86,8 +86,12 @@ const scenes = [
             </a>
           </div>
           <div class="hero__picker" role="group" aria-label={t.pickPhoto}>
+            <button type="button" class="hero__auto" data-hero-auto aria-pressed="true" aria-label={t.autoPhoto} title={t.autoPhoto} hidden>
+              <svg class="hero__auto-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+              <svg class="hero__auto-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg>
+            </button>
             {scenes.map((sc, i) => (
-              <button type="button" class="hero__thumb" data-pick={sc.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={t.scenes[sc.id]}>
+              <button type="button" class="hero__thumb keep-motion" data-pick={sc.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={t.scenes[sc.id]}>
                 <img src={`/photos/${sc.id}-480.webp`} width="480" height="320" alt="" decoding="async" />
               </button>
             ))}
