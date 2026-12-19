@@ -52,7 +52,9 @@ Proefversie van de landing, een voorstelscherm en een footer:
    Klasse `js` op `<html>` komt van het inline script in `Base.astro`; zonder JS staat alles er gewoon.
 4e. Taal: knop met wereldbol rechtsboven in de header (scrolt mee weg), in het menu en in de footer. De wissel laadt de
    pagina NIET opnieuw (`src/glass/lang.ts`): de andere taal wordt opgehaald, enkel tekst en attributen worden vervangen
-   (`sync`), de tekstblokken vervagen uit en in, URL via `pushState`. Nieuwe secties: zorg dat NL en EN dezelfde
+   (`sync`), de tekstblokken vervagen uit en in, URL via `pushState`. De wissel onthoudt de keuze in cookie `lang` (1 jaar).
+   Eerste bezoek op `/`: `server.mjs` stuurt door (302) naar de cookie, anders de eerste van nl/en in Accept-Language,
+   anders Engels. Wie rechtstreeks op `/nl/` of `/en/` binnenkomt, blijft daar. Nieuwe secties: zorg dat NL en EN dezelfde
    DOM-structuur hebben en zet het tekstblok in de `:is(...)`-lijst in `site.css`. Schuifbalk: smal en donker.
 5. Footer (`.end`, `src/glass/foot.ts`): mailadres over de volle breedte met letter-rol naar lime bij hover en een
    kopieerknop (enkel met JS), daaronder drie kolommen (socials, elders + taal, Retie met live klok in Europe/Brussels)
@@ -139,7 +141,7 @@ Python, React, SQL). Die site heeft nog lege plekken tussen haakjes: dat zijn de
   `old-portfolio-2026` (daaruit draait wellicht de huidige finnvangronsveld.be op Railway), `old-portfolio-personal`, `old-portfolio-v1`.
 - Hosting (live sinds 9/12/2026): Railway-project `portfolio-2026`, service `lab-main` bouwt uit `finnvangronsveld/portfolio`
   (main, auto-deploy bij push) en draagt finnvangronsveld.be + www. Build/start via `railway.json` (`npm run build`,
-  `npm run start` = `serve dist`). CLI: `npx @railway/cli@latest` (ingelogd). De bronrepo wijzigen kan enkel in het dashboard.
+  `npm run start` = `node server.mjs`). CLI: `npx @railway/cli@latest` (ingelogd). De bronrepo wijzigen kan enkel in het dashboard.
   De testservice `portfolio` is weer verwijderd; `web` en `lab-preview` zijn nog de oude.
   Nog te doen op de live site: `/unslop` met storyvideo, echte teksten, SEO/GEO-standaard (robots, security.txt, headers).
 - `scripts/linkedin-banner.mjs` (dev-server moet draaien) maakt `exports/linkedin-banner.png` (4752 x 1188); `--top/--nx/--ny/--nw` als opties.
@@ -147,7 +149,8 @@ Python, React, SQL). Die site heeft nog lege plekken tussen haakjes: dat zijn de
   giraf en schoenen, zelfde sensorvlek rechtsboven; onbewerkte versies in `.tmp/backup-photos`).
 - Let op bij CSS: altijd de GEBOUWDE site nameten (`npm run build` + `npx serve dist`), niet enkel dev. De minifier plakte
   `animation-timeline` in de `animation`-shorthand (ongeldig, dus live geen parallax); die staat daarom in een aparte regel.
-- `/` stuurt door met een echte 302 (`public/serve.json`), niet meer met Astro's tussenpagina.
+- `/` stuurt door met een echte 302 uit `server.mjs` (serve-handler + compression, vervangt `serve dist`), naar de taal
+  van de bezoeker. `src/pages/index.astro` doet hetzelfde in de browser, enkel voor dev en `npx serve dist`.
 - Wissel op het laptopscherm = schuiven met `transform` (geen `clip-path`: liep mis in Zen binnen de 3D-context).
   De titel van de wisselsecties schaalt met `cqi` op `.proj__head`, zodat hij nooit afgesneden wordt.
 - Nog niet gedaan: graphify, sloplint.
