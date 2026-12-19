@@ -47,12 +47,13 @@ Proefversie van de landing, een voorstelscherm en een footer:
 4c. Trackrecord (`#track`, `src/glass/reveal.ts`): de 13 regels van de timeline op finnvangronsveld.be (`site.ts` > `track`),
    één lijn links die meevult met de scrol, knooppunten die vollopen, open ring voor wat gepland is, filter op soort
    (alles/school/werk/persoonlijk) die de rest dimt. De fotosectie is weggehaald (komt later terug).
-4c2. Interesses (`#interesses`, onder het trackrecord): zelfde wissel als de projecten (`[data-switcher]` in
-   `src/glass/projects.ts` bedient beide), maar gespiegeld: vrijstaand beeld links (`.stage`), lijst rechts, het woord groot
-   in omtrek achter het beeld. Drie items: dj en producer, fotografie, auto's (`site.ts` > `interests`). De beelden zijn
-   door Gemini GEGENEREERD (Finn vroeg dat zelf, via zijn Chrome): draaitafels, Sony a7 III, donkergroene 911 Turbo S
-   recht van achter; uitgesneden met `scripts/cutout_obj.py <id> <bron>` naar `public/interests`, afmetingen in
-   `src/data/interests.json`. Bronnen in `originals/interests/`. Geen echte foto's: vermelden als Finn ernaar vraagt.
+4c2. Galerij (`#galerij`, onder het trackrecord, verving op 19/12 de interesses die Finn "best boring" vond): naar de
+   3D-marquee van Aceternity. 42 foto's uit het Google Photos-album "ZUID AFRIKA FINN" (`public/gallery/za-<albumpositie>-{480,960}.webp`,
+   lijst en alt-teksten in `src/data/gallery.json`), gekozen volgens Finns regels: geen dubbels, de beste uit elke reeks
+   bijna-dezelfde foto's, nooit herkenbare gezichten in het onderwerp. 8 schuine kolommen (rotateX + rotateZ) van 10 foto's,
+   elke kolom 10 verder in de lijst; enkel CSS (`gal-run`, reeks twee keer, -50%). Stil tot `is-in`, stil onder de cursor
+   (rest dimt, aangewezen foto vergroot), geen beweging bij "minder beweging". Waarden `--gal-*` in `tokens.css`. Enkel de
+   eerste keer dat een foto voorkomt draagt hij een alt-tekst; de tweede reeks per kolom is `aria-hidden`.
 4d. Opkomen: `[data-reveal]` krijgt `is-in` (reveal.ts); `.rise .l` = letters die omhoog komen, `.rv` = blokken die opkomen.
    Klasse `js` op `<html>` komt van het inline script in `Base.astro`; zonder JS staat alles er gewoon.
 4e. Taal: knop met wereldbol rechtsboven in de header (scrolt mee weg), in het menu en in de footer. De wissel laadt de

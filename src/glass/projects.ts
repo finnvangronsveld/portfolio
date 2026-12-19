@@ -1,4 +1,4 @@
-// Wisselsecties (projecten met de laptop, interesses met de vrijstaande foto's): je klikt door de lijst, het beeld
+// Wisselsecties (projecten met de laptop): je klikt door de lijst, het beeld
 // wisselt mee. Zolang je niets doet loopt de lijst zelf door; het lijntje onder de actieve naam is een CSS-animatie
 // (`proj-progress`) en als die afloopt gaat het volgende item open. Geen scroll-lock.
 // De laptop klapt in één beweging open zodra hij in beeld komt (`is-ready` + `is-open`).

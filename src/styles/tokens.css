@@ -96,6 +96,8 @@
   --about-copy-w: min(21rem, 24vw); --text-about: min(6.7vw, 8rem);
   /* projecten en de laptop */
   --text-pick: clamp(1.4rem, 1vw + 1.1rem, 2rem); --proj-info-min: 7.5rem;
+  --gal-card: clamp(13rem, 19vw, 20rem); --gal-card-sm: 10.5rem; --gal-gap: clamp(0.75rem, 1.2vw, 1.25rem); --gal-speed: 80s;
+  --gal-band-h: clamp(30rem, 78svh, 46rem); --gal-band-h-sm: 26rem; --gal-tilt-x: 50deg; --gal-tilt-z: -38deg;
   --laptop-max: 46rem; --laptop-max-sm: 30rem; --laptop-perspective: 2600px; --laptop-lip: 0.2rem; --laptop-drop: 0.5rem;
   --radius-laptop-lid: 0.95rem; --radius-laptop-foot: 1.15rem; --radius-laptop-edge: 0.2rem; --radius-laptop-screen: 0.3rem; --radius-laptop-keys: 0.35rem; --radius-laptop-pad: 0.4rem;
   /* trackrecord */
