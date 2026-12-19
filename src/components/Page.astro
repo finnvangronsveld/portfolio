@@ -12,8 +12,10 @@ const { lang } = Astro.props;
 const t = site[lang];
 const other = lang === 'nl' ? 'en' : 'nl';
 const fgWidths = [960, 1600, 2400];
-// afmetingen van de vrijstaande beelden in de interessesectie (scripts/cutout_obj.py schrijft ze weg)
-import dims from '../data/interests.json';
+// galerij: eigen foto's in schuine kolommen die eindeloos op en neer schuiven (enkel CSS). Elke kolom is een andere
+// volgorde van dezelfde tien foto's; de eerste kolom toont elke foto één keer en draagt de alt-teksten, de rest is herhaling.
+import photos from '../data/photos.json';
+const galCols = [0, 5, 3, 8, 6, 1, 4, 9].map((start, c) => Array.from({ length: photos.length }, (_, k) => photos[(start + k * (c % 2 ? 3 : 1)) % photos.length]));
 // toetsenbord van de laptop in de projectensectie: echte rijen met brede toetsen en een spatiebalk
 const kbRows = [Array(14).fill(14.6 / 14), [...Array(13).fill(1), 1.6], [1.6, ...Array(13).fill(1)], [1.9, ...Array(11).fill(1), 1.7], [2.4, ...Array(10).fill(1), 2.2], [1, 1, 1, 1.3, 5, 1.3, 1, 1, 1, 1]];
 const kbH = [9, 16, 16, 16, 16, 16];
@@ -175,33 +177,26 @@ const scenes = [
         </ol>
       </section>
 
-      <section class="proj proj--flip" id="interesses" data-switcher data-reveal>
-        <div class="container proj__in">
-          <div class="stage" data-visual aria-hidden="true">
-            {t.interests.map((p, i) => (
-              <span class:list={['stage__word', { 'is-active': i === 0 }]} data-word>{p.word}</span>
+      <section class="gal" id="galerij" aria-labelledby="gal-title" data-reveal>
+        <div class="container gal__head">
+          <h2 class="gal__title rise" id="gal-title" aria-label={t.galTitle}><span aria-hidden="true">{t.galTitle.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c === ' ' ? '\u00a0' : c}</span>)}</span></h2>
+          <p class="gal__lead rv">{t.galLead}</p>
+        </div>
+        <div class="gal__band">
+          <div class="gal__plane">
+            {galCols.map((col, c) => (
+              <div class="gal__col" style={`--c: ${c}`}>
+                {[0, 1].map((copy) => (
+                  <ul class="gal__set" aria-hidden={copy === 1 || c > 0 ? 'true' : undefined}>
+                    {col.map((p) => (
+                      <li class="gal__card">
+                        <img src={`/photos/${p.id}-960.webp`} srcset={`/photos/${p.id}-480.webp 480w, /photos/${p.id}-960.webp 960w`} sizes="(max-width: 40rem) 45vw, 20rem" width="960" height={Math.round(960 / p.ratio)} alt={copy === 0 && c === 0 ? p.alt[lang] : ''} fetchpriority="low" decoding="async" />
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
             ))}
-            {t.interests.map((p, i) => (
-              <img class:list={['stage__img', `stage__img--${p.id}`, { 'is-active': i === 0 }]} data-shot src={`/interests/${p.id}-1600.webp`} srcset={`/interests/${p.id}-800.webp 800w, /interests/${p.id}-1600.webp 1600w`} sizes="(max-width: 60rem) 90vw, 54vw" width={dims[p.id].w} height={dims[p.id].h} alt="" loading="lazy" decoding="async" />
-            ))}
-          </div>
-          <div class="proj__side">
-            <div class="proj__head">
-              <h2 class="proj__title rise" aria-label={t.intTitle}><span aria-hidden="true">{t.intTitle.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c === ' ' ? '\u00a0' : c}</span>)}</span></h2>
-              <p class="proj__count"><span data-count>01</span> / {String(t.interests.length).padStart(2, '0')}</p>
-            </div>
-            <ul class="proj__list">
-              {t.interests.map((p, i) => (
-                <li class="rv" style={`--i: ${i}`}><button type="button" class:list={['proj__pick', { 'is-active': i === 0 }]} data-item={p.id} aria-pressed={i === 0 ? 'true' : 'false'}><span class="proj__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{p.name}</button></li>
-              ))}
-            </ul>
-            <div class="proj__infos rv" style="--i: 4">
-              {t.interests.map((p, i) => (
-                <div class:list={['proj__info', { 'is-active': i === 0 }]}>
-                  <p>{p.meta}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>

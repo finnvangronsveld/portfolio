@@ -44,12 +44,8 @@ export const site = {
       { when: 'mrt 2027', what: 'Stage bij VanRoey, Turnhout (gepland)', kind: 'professional', planned: true },
       { when: '2027', what: 'Afstuderen (gepland)', kind: 'education', planned: true },
     ],
-    menuInterests: 'Interesses', menuCv: 'Cv', intTitle: 'Interesses',
-    interests: [
-      { id: 'dj', name: 'Dj en producer', word: 'DJ', meta: 'Ik draai sinds september 2023, hardstyle. Sinds februari 2026 loopt dat via ATLAZ Records, mijn eigen zaak.' },
-      { id: 'foto', name: 'Fotografie', word: 'FOTO', meta: 'Mijn Sony a7 III gaat mee op elke reis: Marokko, Zuid-Korea, Bali en Java, Zuid-Afrika. Alle foto\'s bovenaan deze site zijn van mij.' },
-      { id: 'auto', name: 'Auto\'s', word: 'AUTO', meta: 'Sinds november 2025 rijd ik als privéchauffeur voor Get Driven. Mijn favoriet: de 911 Turbo S.' },
-    ],
+    menuGallery: 'Foto\'s', menuCv: 'Cv',
+    galTitle: 'Door mijn lens', galLead: 'Mijn Sony a7 III gaat mee op elke reis. Alle foto\'s hier zijn eigen werk.',
     aboutLines: ['De jongen achter', 'de camera.'],
     aboutMeta: ['Finn Vangronsveld', 'Retie, België', 'Student en ondernemer', 'Afstuderen in 2027'],
     contact: {
@@ -70,7 +66,7 @@ export const site = {
     footAsk: 'Een vraag, een project of gewoon hallo? Stuur een mail.',
     footCopy: 'Kopieer', footCopied: 'Gekopieerd',
     footSocial: 'Socials', footWhere: 'Thuisbasis', footCountry: 'België',
-    credit: 'Foto\'s bovenaan: eigen werk. Beelden bij interesses: gemaakt met Gemini.',
+    credit: 'Alle foto\'s: eigen werk.',
   },
   en: {
     title: 'Finn Vangronsveld',
@@ -114,12 +110,8 @@ export const site = {
       { when: 'Mar 2027', what: 'Internship at VanRoey, Turnhout (planned)', kind: 'professional', planned: true },
       { when: '2027', what: 'Graduation (planned)', kind: 'education', planned: true },
     ],
-    menuInterests: 'Interests', menuCv: 'CV', intTitle: 'Interests',
-    interests: [
-      { id: 'dj', name: 'DJ and producer', word: 'DJ', meta: 'I have been DJing since September 2023, hardstyle. Since February 2026 that runs through ATLAZ Records, my own business.' },
-      { id: 'foto', name: 'Photography', word: 'PHOTO', meta: 'My Sony a7 III comes along on every trip: Morocco, South Korea, Bali and Java, South Africa. All photos at the top of this site are mine.' },
-      { id: 'auto', name: 'Cars', word: 'CARS', meta: 'Since November 2025 I drive as a private chauffeur for Get Driven. My favourite: the 911 Turbo S.' },
-    ],
+    menuGallery: 'Photos', menuCv: 'CV',
+    galTitle: 'Through my lens', galLead: 'My Sony a7 III comes along on every trip. Every photo here is my own.',
     aboutLines: ['The guy behind', 'the camera.'],
     aboutMeta: ['Finn Vangronsveld', 'Retie, Belgium', 'Student and founder', 'Graduating in 2027'],
     contact: {
@@ -140,6 +132,6 @@ export const site = {
     footAsk: 'A question, a project or just hello? Send me an email.',
     footCopy: 'Copy', footCopied: 'Copied',
     footSocial: 'Socials', footWhere: 'Home base', footCountry: 'Belgium',
-    credit: 'Photos at the top: my own. Images under interests: made with Gemini.',
+    credit: 'All photos: my own.',
   },
 } as const;

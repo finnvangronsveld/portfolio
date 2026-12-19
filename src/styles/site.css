@@ -257,22 +257,30 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 .laptop__lip::after { content: ""; background: var(--color-laptop-lo); }
 .laptop__shadow { position: absolute; inset: 100% -10% auto -10%; aspect-ratio: 16 / 9; transform-origin: 50% 0; transform: rotateX(90deg) translateZ(calc(var(--laptop-drop) * -1)); background: radial-gradient(closest-side, var(--color-floor), transparent 88%); }
 
-/* ---------- interesses: zelfde wissel als de projecten, maar gespiegeld; vrijstaande foto links met het woord groot erachter ---------- */
-.proj--flip .proj__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; padding-block: var(--space-4xl); }
-.stage { position: relative; aspect-ratio: 16 / 10; display: grid; place-items: center; container-type: inline-size; }
-.stage__word { position: absolute; inset: 0; display: grid; place-items: center; font-size: 21cqi; font-weight: 900; font-variation-settings: "wdth" 125; line-height: 0.8; letter-spacing: -0.03em; text-transform: uppercase; color: transparent; -webkit-text-stroke: var(--stroke-thin) var(--color-rule); white-space: nowrap; opacity: 0; transform: translateY(12%); transition: opacity 0.3s linear, transform 0.6s var(--ease-out); }
-.stage__word.is-active { opacity: 1; transform: none; transition: opacity 0.5s linear 0.1s, transform 0.8s var(--ease-out) 0.1s; }
-.stage__img { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; max-width: none; object-fit: contain; opacity: 0; transform: translateX(-9%) scale(0.92); transition: opacity 0.3s linear, transform 0.5s var(--ease-swipe); }
-.stage__img.is-prev { transform: translateX(9%) scale(0.92); }
-.stage__img.is-active { opacity: 1; transform: none; transition: opacity 0.45s linear 0.12s, transform 0.8s var(--ease-out) 0.12s; }
-.stage__img--auto { width: 82%; height: 82%; }
-.stage__img--foto { width: 70%; height: 86%; }
-/* komt op zodra de sectie in beeld is */
-.proj--flip.is-ready .stage__img.is-active { opacity: 0; transform: translateY(8%) scale(0.92); }
-.proj--flip.is-ready.is-open .stage__img.is-active { opacity: 1; transform: none; }
-.proj--flip.is-ready .stage__word.is-active { opacity: 0; }
-.proj--flip.is-ready.is-open .stage__word.is-active { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .stage__img, .stage__word { transition-duration: 0.01s; transition-delay: 0s; } }
+/* ---------- galerij: eigen foto's in schuine kolommen die eindeloos schuiven (naar de 3D-marquee van Aceternity) ----------
+   Enkel CSS: elke kolom bevat zijn reeks twee keer en schuift 50% op, dus de lus heeft geen naad. Even kolommen gaan omhoog,
+   oneven omlaag, elk aan een iets ander tempo. Stil tot de sectie in beeld komt, stil onder de cursor, stil bij minder beweging. */
+.gal { padding-top: var(--section-gap); }
+.gal__head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-lg); }
+.gal__title { font-size: var(--text-section); font-weight: 900; font-variation-settings: "wdth" 125; text-transform: uppercase; line-height: 1; letter-spacing: var(--tracking-display); }
+.gal__lead { max-width: var(--measure-lead); font-size: var(--text-lead); color: var(--color-ink-2); }
+.gal__band { position: relative; height: var(--gal-band-h); margin-top: var(--space-xl); overflow: clip;
+  mask-image: linear-gradient(to bottom, transparent, var(--color-mask) 18%, var(--color-mask) 82%, transparent), linear-gradient(to right, transparent, var(--color-mask) 10%, var(--color-mask) 90%, transparent);
+  mask-composite: intersect; }
+.gal__plane { position: absolute; left: 50%; top: 50%; display: flex; gap: var(--gal-gap); transform: translate(-50%, -50%) rotateX(var(--gal-tilt-x)) rotateZ(var(--gal-tilt-z)) translateY(25%); transform-style: preserve-3d; }
+.gal__col { flex: none; width: var(--gal-card); display: grid; gap: var(--gal-gap); animation: gal-run var(--gal-speed) linear infinite; animation-duration: calc(var(--gal-speed) + var(--c) * 4s); }
+.gal__col:nth-child(even) { animation-direction: reverse; }
+.gal__set { display: grid; gap: var(--gal-gap); margin: 0; padding: 0; list-style: none; }
+.gal__card { overflow: hidden; border-radius: var(--radius-photo); background: var(--color-paper-2); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-glass-rim); }
+.gal__card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.6s var(--ease-out), opacity 0.4s linear; }
+@keyframes gal-run { from { transform: translateY(0); } to { transform: translateY(calc(-50% - var(--gal-gap) / 2)); } }
+.js .gal:not(.is-in) .gal__col { animation-play-state: paused; }
+@media (hover: hover) {
+  .gal__band:hover .gal__col { animation-play-state: paused; }
+  .gal__band:hover .gal__card img { opacity: var(--opacity-dim); }
+  .gal__band .gal__card:hover img { opacity: 1; transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) { .gal__col { animation: none; } .gal__card img { transition: none; } }
 
 /* ---------- trackrecord: één lijn die meevult met de scrol, rijen die opkomen, filter op soort (src/glass/reveal.ts) ---------- */
 .track { padding-block: var(--space-3xl) var(--space-4xl); }
@@ -372,8 +380,8 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 .hero__lang:hover { color: var(--color-accent); }
 .hero__lang:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: calc(var(--offset-focus) * -1); }
 /* taalwissel zonder herladen (src/glass/lang.ts): de tekstblokken vervagen uit, de woorden wisselen, ze vervagen weer in */
-:is(.hero__mid, .hero__lang, .about__title, .about__copy, .about__facts, .proj__side, .stage__word, .track__head, .track__list, .end__top, .end__mid, .end__base, .menu__links, .menu__foot) { transition: opacity 0.45s var(--ease-out); }
-.lang-out :is(.hero__mid, .hero__lang, .about__title, .about__copy, .about__facts, .proj__side, .stage__word, .track__head, .track__list, .end__top, .end__mid, .end__base, .menu__links, .menu__foot) { opacity: 0; transition-duration: 0.24s; }
+:is(.hero__mid, .hero__lang, .about__title, .about__copy, .about__facts, .proj__side, .gal__head, .track__head, .track__list, .end__top, .end__mid, .end__base, .menu__links, .menu__foot) { transition: opacity 0.45s var(--ease-out); }
+.lang-out :is(.hero__mid, .hero__lang, .about__title, .about__copy, .about__facts, .proj__side, .gal__head, .track__head, .track__list, .end__top, .end__mid, .end__base, .menu__links, .menu__foot) { opacity: 0; transition-duration: 0.24s; }
 @media (prefers-reduced-motion: reduce) { .laptop__shot, .proj__pick, .proj__info, .proj__info.is-active, .track__what { transition-duration: 0.01s; transition-delay: 0s; } }
 
 
@@ -405,7 +413,9 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
   .proj__in { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-3xl) var(--space-2xl); }
   .laptop { grid-row: 1; max-width: var(--laptop-max-sm); }
   .track__title { font-size: min(var(--text-section), 9vw); }
-  .proj--flip .proj__in { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-xl) var(--space-3xl); }
+  .gal { padding-top: var(--space-3xl); }
+  .gal__title { font-size: min(var(--text-section), 7.6vw); }
+  .gal__band { --gal-card: var(--gal-card-sm); height: var(--gal-band-h-sm); margin-top: var(--space-lg); }
   .track__row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); }
   .track__what { grid-column: 1 / -1; grid-row: 2; }
   .track__list { padding-left: var(--track-indent-sm); }
