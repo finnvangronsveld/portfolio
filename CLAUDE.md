@@ -25,7 +25,9 @@ Proefversie van de landing, een voorstelscherm en een footer:
    niet scrol-gekoppeld): de grote naam vervaagt (`name-gone`), het logo schuift opzij, de naam komt erachter, de hamburger
    verschijnt en het glas groeit vanuit het midden open, gelijk met het schuivende logo (clip-path op `--p`), tot de glazen druppel met lensbreking (`is-named`, `src/glass/nav.ts`). De hamburger laat een
    paneel uit de balk groeien (`.menu`, clip-path-morph, logo en kruis schuiven naar de hoeken) en een `.scrim` vervaagt
-   de rest van de pagina. Sluiten: kruis, klik ernaast, Esc, een link of 120 px scrollen. Zonder JS staan er gewone
+   de rest van de pagina. In het paneel: genummerde links (de link zelf schuift niet, enkel de inhoud: anders flikkerde
+   de hover) en rechts per link een eigen beeld (`menuShots` in `Nav.astro`; Begin = gekozen headerfoto) dat via JS
+   (`shots` in `nav.ts`) van onder over het vorige veegt; het laatste blijft staan tussen links. Sluiten: kruis, klik ernaast, Esc, een link of 120 px scrollen. Zonder JS staan er gewone
    links in een `<noscript>`. De rand van het glas is één uitgespaarde ring van 1 px (`.nav__glass::after`).
 4. Voorstelscherm (`#over`): Finns banner uit de ATLAZ-fotoshoot (`G:/My Drive/ATLAZ/Brand/SOCIALS/PHOTOS/V2/BANNER.jpg`)
    over de volle breedte, de titel groot ACHTER hem (zelfde truc als de header, uitsnede `banner-fg-*.webp` via
