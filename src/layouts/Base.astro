@@ -2,10 +2,12 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/site.css';
 import { site, type Lang } from '../content/site';
+import SiteScripts from './SiteScripts.astro';
 
 // title/description/paths: voor subpagina's (projecten); intro: false slaat de logo-intro over
-interface Props { lang: Lang; title?: string; description?: string; paths?: { nl: string; en: string }; intro?: boolean }
-const { lang, intro = true } = Astro.props;
+// bare = een losse pagina zonder intro, glas en headerscripts (bv. 404.astro); die brengt zelf haar skiplink en scripts mee
+interface Props { lang: Lang; title?: string; description?: string; paths?: { nl: string; en: string }; intro?: boolean; bare?: boolean }
+const { lang, intro = true, bare = false } = Astro.props;
 const t = site[lang];
 const title = Astro.props.title ?? t.title;
 const description = Astro.props.description ?? t.description;
@@ -17,12 +19,12 @@ const paths = Astro.props.paths ?? { nl: '/nl/', en: '/en/' };
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="alternate" hreflang="nl" href={paths.nl} />
-    <link rel="alternate" hreflang="en" href={paths.en} />
+    {!bare && <meta name="description" content={description} />}
+    {!bare && <link rel="alternate" hreflang="nl" href={paths.nl} />}
+    {!bare && <link rel="alternate" hreflang="en" href={paths.en} />}
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script is:inline>
+    {bare ? <script is:inline>document.documentElement.classList.add('js');</script> : <script is:inline>
       // Intro enkel met scripting aan, zonder "minder beweging", en niet opnieuw na een taalwissel.
       (function () {
         document.documentElement.classList.add('js');
@@ -38,11 +40,13 @@ const paths = Astro.props.paths ?? { nl: '/nl/', en: '/en/' };
           addEventListener('DOMContentLoaded', function () { var h = document.documentElement; h.style.scrollBehavior = 'auto'; scrollTo(0, +swap); h.style.scrollBehavior = ''; });
         }
       })();
-    </script>
+    </script>}
+    <slot name="head" />
   </head>
   <body>
-    <div class="intro-screen" aria-hidden="true" data-intro></div>
+    {!bare && <div class="intro-screen" aria-hidden="true" data-intro></div>}
     <slot />
+    {!bare && <Fragment>
     <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
       <filter id="drop" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
         <feImage id="drop-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"></feImage>
@@ -57,15 +61,7 @@ const paths = Astro.props.paths ?? { nl: '/nl/', en: '/en/' };
         <feGaussianBlur in="rgb" stdDeviation="0.35"></feGaussianBlur>
       </filter>
     </svg>
-    <script>
-      import '../glass/intro.ts';
-      import '../glass/hero.ts';
-      import '../glass/reveal.ts';
-      import '../glass/projects.ts';
-      import '../glass/lang.ts';
-      import '../glass/nav.ts';
-      import '../glass/foot.ts';
-      import '../glass/contact.ts';
-    </script>
+    <SiteScripts />
+    </Fragment>}
   </body>
 </html>
