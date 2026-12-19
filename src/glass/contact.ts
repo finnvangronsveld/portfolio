@@ -58,7 +58,10 @@ if (form) {
 
     setSending(true);
     try {
-      const res = await fetch(form.dataset.endpoint!, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      // na 15 s geven we op: anders blijft de knop eeuwig "bezig" als de dienst niet antwoordt
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 15000);
+      const res = await fetch(form.dataset.endpoint!, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: ctl.signal }).finally(() => clearTimeout(timer));
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || String(res.status));
       form.reset();
