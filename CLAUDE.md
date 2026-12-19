@@ -39,8 +39,9 @@ Proefversie van de landing, een voorstelscherm en een footer:
    het lime lijntje onder de actieve naam is een CSS-animatie (`proj-progress`, 5,5 s) en `animationend` zet het volgende
    project; pauze bij hover op de lijst. Geen hover-effect op de laptop en geen blur-filters in deze sectie (Finn: mag niet laggen). Projecten en teksten uit
    finnvangronsveld.be (`site.ts` > `projects`). Schermbeelden in `public/projects`: sites via `.tmp/shots/shoot.mjs`
-   (playwright-core uit `FlipForward/app` + Chrome); DriverDash = drie schermen uit `PROJECTS/driverdash/mobile/store/screenshots`
-   (demo-gegevens "Sam"), want Finn wou de app zien, niet de landingspagina.
+   (playwright-core uit `FlipForward/app` + Chrome); DriverDash = drie schermen (dashboard, statistieken, leaderboard) uit de
+   Expo-app (`driverdash/native`) in demomodus: `APP_VARIANT=test npx expo export --platform web`, serveren,
+   "Bekijk de demo", 360x640 @3x, naast elkaar op 1440x900 (vernieuwd 19/12). Finn wou de app zien, niet de landingspagina.
 4c. Trackrecord (`#track`, `src/glass/reveal.ts`): de 13 regels van de timeline op finnvangronsveld.be (`site.ts` > `track`),
    één lijn links die meevult met de scrol, knooppunten die vollopen, open ring voor wat gepland is, filter op soort
    (alles/school/werk/persoonlijk) die de rest dimt. De fotosectie is weggehaald (komt later terug).
