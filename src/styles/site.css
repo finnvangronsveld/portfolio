@@ -444,3 +444,46 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
   .hero__social { grid-row: 2; margin-inline: 0; }
   .hero__picker { grid-row: 3; }
 }
+
+/* ---------- contact: formulier met lege, laad-, fout- en bedanktstatus (src/glass/contact.ts) ---------- */
+.contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl) var(--gap-columns); align-items: start; padding-block: var(--space-3xl) var(--space-4xl); }
+.contact__head { display: grid; gap: var(--space-lg); }
+.contact__title { font-size: var(--text-section); font-weight: 900; font-variation-settings: "wdth" 125; text-transform: uppercase; line-height: 1; letter-spacing: var(--tracking-display); }
+.contact__lead { max-width: var(--measure-lead); font-size: var(--text-lead); color: var(--color-ink-2); }
+.contact__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.contact__summary { grid-column: 1 / -1; margin: 0; padding: var(--space-sm) var(--space-md); border-left: var(--stroke-bold) solid var(--color-error); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-sm); }
+.field { display: grid; gap: var(--space-xs); align-content: start; }
+.field--wide { grid-column: 1 / -1; }
+.field__label { color: var(--color-muted); font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.field__input { width: 100%; min-height: var(--size-touch); padding: var(--space-sm) 0; border: 0; border-bottom: var(--rule-hair) solid var(--color-rule); border-radius: 0; background: none; color: var(--color-ink); font-size: var(--text-lg); caret-color: var(--color-accent); transition: border-color 0.2s linear; }
+.field__input--area { min-height: var(--size-field-area); resize: vertical; line-height: 1.5; }
+.field__input:hover { border-bottom-color: var(--color-muted); }
+.field__input:focus { outline: none; border-bottom-color: var(--color-accent); }
+.field__input:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--offset-focus); }
+.field.is-invalid .field__input { border-bottom-color: var(--color-error); }
+.field__err { margin: 0; color: var(--color-error); font-size: var(--text-sm); }
+.contact__trap { display: none; }
+.contact__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.contact__send { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--size-touch); padding-inline: var(--space-lg); border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 0.2s linear, opacity 0.2s linear; }
+.contact__send:hover { background: var(--color-ink); }
+.contact__send:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--offset-focus); }
+.contact__send:disabled { opacity: var(--opacity-disabled); cursor: progress; }
+.contact__send:disabled:hover { background: var(--color-accent); }
+.contact__spin { display: none; width: var(--size-spin); height: var(--size-spin); border: var(--stroke-bold) solid currentColor; border-right-color: transparent; border-radius: var(--radius-pill); }
+.is-sending .contact__spin { display: block; animation: contact-spin 0.8s linear infinite; }
+@keyframes contact-spin { to { transform: rotate(1turn); } }
+.contact__hint { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
+.contact__status { grid-column: 1 / -1; }
+.contact__status:empty { display: none; }
+.contact__status.is-ok, .contact__status.is-fail { padding: var(--space-md); border-left: var(--stroke-bold) solid var(--color-accent); background: var(--color-paper-2); color: var(--color-ink); }
+.contact__status.is-fail { border-left-color: var(--color-error); }
+.contact__status a { color: var(--color-accent); display: inline-flex; align-items: center; min-height: var(--size-touch); }
+.contact__status a:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--offset-focus-tight); }
+:is(.contact__head, .contact__form) { transition: opacity 0.45s var(--ease-out); }
+.lang-out :is(.contact__head, .contact__form) { opacity: 0; transition-duration: 0.24s; }
+@media (max-width: 60rem) {
+  .contact { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-2xl) var(--space-3xl); }
+}
+@media (max-width: 40rem) {
+  .contact__form { grid-template-columns: minmax(0, 1fr); }
+}

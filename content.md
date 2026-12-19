@@ -23,13 +23,14 @@ Ze komen via LinkedIn, Finns cv, een mail of een link in een schoolopdracht, vaa
   #projecten          Projecten          -> /nl/projecten/<id>/  (5 detailpagina's)
   #track              Trackrecord
   #interesses         Interesses
-  footer              Contact
+  #contact            Contactformulier
+  footer              Mailadres, socials
 /nl/projecten/<id>/   driverdash, flipforward, skolio, flavorchef, groundfield
 /en/projects/<id>/    zelfde vijf in het Engels
 ```
 
 **Waarom deze volgorde:** eerst wie (header, over mij), dan het bewijs (projecten), dan de weg ernaartoe (trackrecord),
-dan de persoon achter het werk (interesses), en als laatste de actie (mailen). Projecten staan bewust vóór het
+dan de persoon achter het werk (interesses), en als laatste de actie (een bericht sturen). Projecten staan bewust vóór het
 trackrecord: een recruiter wil eerst werk zien en pas daarna de tijdlijn.
 
 ## Per sectie
@@ -42,14 +43,15 @@ trackrecord: een recruiter wil eerst werk zien en pas daarna de tijdlijn.
 | Projectpagina | Per project: waarom, hoe, wat zijn rol was | recruiter én klant | Wat het probleem was en wat Finn er zelf aan deed |
 | Trackrecord (`#track`) | Tijdlijn van school, werk en persoonlijk, filterbaar | recruiter | Hij werkt al sinds 2023 voor klanten, naast school |
 | Interesses (`#interesses`) | De persoon achter het werk | iedereen | Dj (ATLAZ Records), fotografie, auto's (chauffeur bij Get Driven) |
-| Footer / contact | Contact zonder drempel | iedereen | Mailadres groot, met kopieerknop; socials |
+| Contact (`#contact`) | De hoofdtaak afronden: een bericht sturen zonder mailprogramma | recruiter én klant | Naam, e-mail, bericht; lege, laad-, fout- en bedanktstatus |
+| Footer | Contact zonder drempel | iedereen | Mailadres groot, met kopieerknop; socials |
 
 ## Wat nog ontbreekt (en van wie)
 
 | Wat | Van wie | Waar |
 |---|---|---|
 | Definitieve teksten: `site.ts` noemt alles nog "voorlopige proeftekst" tot na het interview | Finn (interview) | `src/content/site.ts` |
-| Contactformulier met lege, laad- en foutstatus (vereiste van de opdracht) | Finn kiest: formulier of andere interactie; Claude bouwt | footer |
+| Formulier activeren: het eerste bericht via FormSubmit stuurt Finn een activatiemail | Finn (één klik in Gmail) | `#contact` |
 | Wie de banner bij "Over mij" fotografeerde (ATLAZ-shoot), voor de bronvermelding | Finn | `content.md` > Bronnen, footer |
 | Bevestiging van de bezoeker en de hoofdtaak hierboven | Finn | dit bestand |
 | Toestemming van Ground Field om hun site en logo te tonen (klantwerk) | Finn vraagt het aan de klant | projectpagina groundfield |
@@ -68,3 +70,4 @@ trackrecord: een recruiter wil eerst werk zien en pas daarna de tijdlijn.
 - **Schermbeelden van projecten:** zelf gemaakt van de live sites; DriverDash met demogegevens ("Sam").
 - **Lettertype:** Archivo (SIL Open Font License), lokaal via Fontsource.
 - **Logo:** Finns eigen huisstijl.
+- **Contactformulier:** verstuurd via FormSubmit (formsubmit.co) naar Finns Gmail; zonder JS werkt het als gewoon formulier.

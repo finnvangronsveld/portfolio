@@ -72,7 +72,9 @@
   --size-thumb: 3.75rem; --size-thumb-sm: var(--size-touch); --radius-thumb: 6px;
   --stroke-thin: 1.5px; --stroke-bold: 2px; --stroke-thick: 3px; --offset-focus-tight: 2px;
   --shift-xs: 2px; --shift-sm: 3px; --shift-md: 4px; --shift-lg: 8px; --shift-xl: 10px;
-  --opacity-dim: 0.56;                      /* niet-actieve projectnamen: haalt nog 4.5:1 op --color-paper */
+  --opacity-dim: 0.56; --opacity-disabled: 0.6;
+  /* contactformulier */
+  --color-error: oklch(74% 0.15 25); --size-field-area: 9rem; --size-spin: 1rem;                      /* niet-actieve projectnamen: haalt nog 4.5:1 op --color-paper */
   /* navbar en menu */
   --nav-height: 3.75rem; --nav-bar-max: 23rem; --nav-menu-max: 60rem; --nav-edge: 1.5rem; --menu-pad-top: 5.25rem;
   --radius-glass: 1.25rem; --radius-photo: 0.6rem; --blur-glass: 14px; --blur-menu: 26px;

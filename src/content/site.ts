@@ -1,4 +1,4 @@
-// Alle zichtbare tekst, per taal. Voorlopige proeftekst: de echte inhoud komt na het interview met Finn.
+// Alle zichtbare tekst, per taal. Enkel echte feiten (bronnen in content.md); wat nog ontbreekt staat daar ook.
 export type Lang = 'nl' | 'en';
 
 export const site = {
@@ -12,15 +12,12 @@ export const site = {
     aboutTitle: 'De jongen achter de camera.',
     about: [
       'Ik ben Finn, derdejaarsstudent Toegepaste Informatica aan Thomas More in Geel en oprichter van FlipForward, een webbureau van één persoon. In elk schoolproject ben ik de projectleider: degene die tussen de klant en de code staat.',
-      'Daarbuiten zit ik al vijftien jaar bij de scouts, waarvan vier als leider, draai ik hardstyle en gaat mijn Sony a7 III mee op elke reis. Alle foto\'s op deze site zijn van mij.',
+      'Daarbuiten zit ik al vijftien jaar bij de scouts, waarvan vier als leider, draai ik hardstyle en gaat mijn Sony a7 III mee op elke reis. De foto\'s bovenaan deze site maakte ik zelf.',
     ],
     portraitAlt: 'Finn Vangronsveld met gekruiste armen, in een wit T-shirt van ATLAZ, voor een donkerblauwe muur',
     home: 'Finn Vangronsveld, naar boven',
     photos: 'Foto\'s',
     otherLang: 'English',
-    rowTitle: 'Onderweg gemaakt.',
-    rowText: 'Een paar foto\'s om het glas bovenaan iets te geven om te breken. Scrol traag en kijk naar de rand van de balk.',
-    foot: 'Proefversie.',
     menuOpen: 'Menu openen', menuClose: 'Menu sluiten', menuAbout: 'Over mij', menuTop: 'Begin',
     projTitle: 'Projecten', projVisit: 'Bekijk', menuProjects: 'Projecten',
     projects: [
@@ -55,6 +52,19 @@ export const site = {
     ],
     aboutLines: ['De jongen achter', 'de camera.'],
     aboutMeta: ['Finn Vangronsveld', 'Retie, België', 'Student en ondernemer', 'Afstuderen in 2027'],
+    contact: {
+      title: 'Contact',
+      lead: 'Een stage, een project of gewoon een vraag? Stuur me hier een bericht. Ik antwoord via mail.',
+      name: 'Naam', email: 'E-mailadres', message: 'Bericht',
+      hint: 'Alle velden zijn verplicht.',
+      send: 'Verstuur bericht', sending: 'Bezig met versturen…',
+      errName: 'Vul je naam in.', errEmail: 'Vul je e-mailadres in.', errEmailBad: 'Dit e-mailadres klopt niet. Kijk het even na.', errMessage: 'Schrijf een bericht.',
+      errSummary: 'Er ontbreekt nog iets. Kijk de velden met een fout na.',
+      ok: 'Bedankt! Je bericht is verstuurd. Ik antwoord zo snel mogelijk via mail.',
+      fail: 'Versturen lukte niet. Probeer het opnieuw, of mail me rechtstreeks:',
+      subject: 'Nieuw bericht via finnvangronsveld.be',
+    },
+    menuContact: 'Contact',
     footTop: 'Naar boven',
     footLinks: 'Elders',
     footAsk: 'Een vraag, een project of gewoon hallo? Stuur een mail.',
@@ -72,15 +82,12 @@ export const site = {
     aboutTitle: 'The guy behind the camera.',
     about: [
       'I\'m Finn, a third-year Applied Computer Science student at Thomas More in Geel and the founder of FlipForward, a one-person web agency. In every school project I end up as the project manager: the one standing between the client and the code.',
-      'Outside of that I\'ve been a scout for fifteen years, four of them as a leader, I play hardstyle, and my Sony a7 III comes along on every trip. Every photo on this site is mine.',
+      'Outside of that I\'ve been a scout for fifteen years, four of them as a leader, I play hardstyle, and my Sony a7 III comes along on every trip. The photos at the top of this site are my own.',
     ],
     portraitAlt: 'Finn Vangronsveld with his arms crossed, in a white ATLAZ T-shirt, against a dark blue wall',
     home: 'Finn Vangronsveld, back to top',
     photos: 'Photos',
     otherLang: 'Nederlands',
-    rowTitle: 'Taken on the road.',
-    rowText: 'A few photos to give the glass up top something to bend. Scroll slowly and watch the edge of the bar.',
-    foot: 'Trial version.',
     menuOpen: 'Open menu', menuClose: 'Close menu', menuAbout: 'About me', menuTop: 'Start',
     projTitle: 'Projects', projVisit: 'Visit', menuProjects: 'Projects',
     projects: [
@@ -115,6 +122,19 @@ export const site = {
     ],
     aboutLines: ['The guy behind', 'the camera.'],
     aboutMeta: ['Finn Vangronsveld', 'Retie, Belgium', 'Student and founder', 'Graduating in 2027'],
+    contact: {
+      title: 'Contact',
+      lead: 'An internship, a project or just a question? Send me a message here. I reply by email.',
+      name: 'Name', email: 'Email address', message: 'Message',
+      hint: 'All fields are required.',
+      send: 'Send message', sending: 'Sending…',
+      errName: 'Enter your name.', errEmail: 'Enter your email address.', errEmailBad: 'This email address doesn\'t look right. Please check it.', errMessage: 'Write a message.',
+      errSummary: 'Something is missing. Check the fields marked with an error.',
+      ok: 'Thanks! Your message has been sent. I\'ll reply by email as soon as I can.',
+      fail: 'Sending didn\'t work. Please try again, or email me directly:',
+      subject: 'New message via finnvangronsveld.be',
+    },
+    menuContact: 'Contact',
     footTop: 'Back to top',
     footLinks: 'Elsewhere',
     footAsk: 'A question, a project or just hello? Send me an email.',

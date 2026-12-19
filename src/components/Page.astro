@@ -205,6 +205,50 @@ const scenes = [
           </div>
         </div>
       </section>
+
+      <section class="container contact" id="contact" aria-labelledby="contact-title" data-reveal>
+        <div class="contact__head">
+          <h2 class="contact__title rise" id="contact-title" aria-label={t.contact.title}><span aria-hidden="true">{t.contact.title.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c}</span>)}</span></h2>
+          <p class="contact__lead">{t.contact.lead}</p>
+        </div>
+        <form class="contact__form" action="https://formsubmit.co/finnvangronsveld@gmail.com" method="post" novalidate data-contact data-endpoint="https://formsubmit.co/ajax/finnvangronsveld@gmail.com">
+          <p class="contact__summary" role="alert" data-summary hidden>{t.contact.errSummary}</p>
+          <div class="field">
+            <label class="field__label" for="c-name">{t.contact.name}</label>
+            <input class="field__input" id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err" />
+            <p class="field__err" id="c-name-err" data-err hidden></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-email">{t.contact.email}</label>
+            <input class="field__input" id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="c-email-err" />
+            <p class="field__err" id="c-email-err" data-err hidden></p>
+          </div>
+          <div class="field field--wide">
+            <label class="field__label" for="c-message">{t.contact.message}</label>
+            <textarea class="field__input field__input--area" id="c-message" name="message" rows="5" required aria-describedby="c-message-err"></textarea>
+            <p class="field__err" id="c-message-err" data-err hidden></p>
+          </div>
+          <input type="hidden" name="_subject" value={t.contact.subject} />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value={`https://finnvangronsveld.be/${lang}/#contact`} />
+          <div class="contact__trap" aria-hidden="true"><label>Laat leeg <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="contact__foot">
+            <button class="contact__send" type="submit" data-send>
+              <span class="contact__spin" aria-hidden="true"></span>
+              <span data-send-label>{t.contact.send}</span>
+            </button>
+            <p class="contact__hint">{t.contact.hint}</p>
+          </div>
+          <div class="contact__status" role="status" aria-live="polite" data-status></div>
+          <div hidden>
+            <span data-msg="send">{t.contact.send}</span><span data-msg="sending">{t.contact.sending}</span>
+            <span data-msg="errName">{t.contact.errName}</span><span data-msg="errEmail">{t.contact.errEmail}</span>
+            <span data-msg="errEmailBad">{t.contact.errEmailBad}</span><span data-msg="errMessage">{t.contact.errMessage}</span>
+            <span data-msg="ok">{t.contact.ok}</span><span data-msg="fail">{t.contact.fail}</span>
+          </div>
+        </form>
+      </section>
     </main>
 
     <footer class="end" data-reveal data-end>
