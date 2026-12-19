@@ -47,7 +47,7 @@ export const site = {
       { when: 'mrt 2027', what: 'Stage bij VanRoey, Turnhout (gepland)', kind: 'professional', planned: true },
       { when: '2027', what: 'Afstuderen (gepland)', kind: 'education', planned: true },
     ],
-    menuInterests: 'Interesses', intTitle: 'Interesses',
+    menuInterests: 'Interesses', menuCv: 'Cv', intTitle: 'Interesses',
     interests: [
       { id: 'dj', name: 'Dj en producer', word: 'DJ', meta: 'Ik draai sinds september 2023, hardstyle. Sinds februari 2026 loopt dat via ATLAZ Records, mijn eigen zaak.' },
       { id: 'foto', name: 'Fotografie', word: 'FOTO', meta: 'Mijn Sony a7 III gaat mee op elke reis: Marokko, Zuid-Korea, Bali en Java, Zuid-Afrika. Alle foto\'s bovenaan deze site zijn van mij.' },
@@ -107,7 +107,7 @@ export const site = {
       { when: 'Mar 2027', what: 'Internship at VanRoey, Turnhout (planned)', kind: 'professional', planned: true },
       { when: '2027', what: 'Graduation (planned)', kind: 'education', planned: true },
     ],
-    menuInterests: 'Interests', intTitle: 'Interests',
+    menuInterests: 'Interests', menuCv: 'CV', intTitle: 'Interests',
     interests: [
       { id: 'dj', name: 'DJ and producer', word: 'DJ', meta: 'I have been DJing since September 2023, hardstyle. Since February 2026 that runs through ATLAZ Records, my own business.' },
       { id: 'foto', name: 'Photography', word: 'PHOTO', meta: 'My Sony a7 III comes along on every trip: Morocco, South Korea, Bali and Java, South Africa. All photos at the top of this site are mine.' },
