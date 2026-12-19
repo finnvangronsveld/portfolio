@@ -12,7 +12,9 @@ Proefversie van de landing, een voorstelscherm en een footer:
    dezelfde plek; kleurverloop en helderheid verschillen per foto (`--name-<id>-*`, `--dim-<id>` in `tokens.css`;
    `--dim` is een `brightness()` op foto EN uitsnede, zodat de uitsnede niet afsteekt). Wisselen = schuine veeg
    (clip-path, 950 ms, `src/glass/hero.ts`): oude en nieuwe lagen met dezelfde rand, na `decode()`. Keuze in
-   localStorage `hero-scene`. Parallax: scroll-gestuurde CSS-animatie op de compositor waar de browser dat kent (`par-css`, `par-photo`/`par-name`), anders `--sy` via JS rechtstreeks in de scroll-gebeurtenis (een extra rAF deed het haperen). Zodra de naam in de navbar verschijnt, vervaagt de grote naam
+   localStorage `hero-scene`. Loopt zelf door (elke 7 s, klok = lime lijntje `hero-progress` onder de actieve preview,
+   `animationend` zet de volgende); pauzeknop vooraan in de kiezer (`hero-auto` in localStorage), stil buiten beeld, in een
+   verborgen tab, tijdens de intro en bij hover/focus op de previews; bij minder beweging standaard uit. Parallax: scroll-gestuurde CSS-animatie op de compositor waar de browser dat kent (`par-css`, `par-photo`/`par-name`), anders `--sy` via JS rechtstreeks in de scroll-gebeurtenis (een extra rAF deed het haperen). Zodra de naam in de navbar verschijnt, vervaagt de grote naam
    (klasse `name-gone` op `<html>`, gezet in `nav.ts`).
    Finn wil ENKEL foto's met een echt propere uitsnede. Afgevallen: kat, leeuw, kale boom, aap, groep op de rots,
    olifanten, poes, en de eerste (zijdelingse) autofoto.
