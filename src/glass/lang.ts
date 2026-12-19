@@ -37,10 +37,16 @@ async function swap(href: string, push: boolean) {
   busy = false;
 }
 
+// Gekozen taal onthouden: `/` stuurt daarna naar die taal in plaats van naar de taal van de browser (server.mjs).
+function remember(lang: string) {
+  if (lang === 'nl' || lang === 'en') document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`;
+}
+
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[data-lang-switch]');
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
   e.preventDefault();
+  remember(a.hreflang);
   void swap(a.href, true);
 });
 addEventListener('popstate', () => void swap(location.href, false));

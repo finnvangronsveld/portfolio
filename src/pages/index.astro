@@ -1,3 +1,25 @@
 ---
-return Astro.redirect("/nl/");
+// Live doet server.mjs dit met een echte 302 (cookie `lang`, anders Accept-Language, anders Engels).
+// Deze pagina is enkel voor `astro dev` en `npx serve dist`: dezelfde keuze in de browser.
 ---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Finn Vangronsveld</title>
+    <meta name="robots" content="noindex" />
+    <script is:inline>
+      (function () {
+        var m = /(?:^|;\s*)lang=(nl|en)\b/.exec(document.cookie);
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        var pick = m ? m[1] : 'en';
+        if (!m) for (var i = 0; i < langs.length; i++) { var l = String(langs[i]).toLowerCase().split('-')[0]; if (l === 'nl' || l === 'en') { pick = l; break; } }
+        location.replace('/' + pick + '/' + location.search + location.hash);
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <link rel="alternate" hreflang="nl" href="/nl/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+  </head>
+  <body><a href="/nl/">Nederlands</a> · <a href="/en/">English</a></body>
+</html>
