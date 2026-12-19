@@ -152,7 +152,63 @@ if (toggle && menu) {
   menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); toggle.focus(); } });
   addEventListener('scroll', () => { if (root.classList.contains('menu-open') && Math.abs(window.scrollY - openedAt) > 120) set(false); }, { passive: true });
+  toggle.addEventListener('click', () => { if (root.classList.contains('menu-open')) shots.reset(); });
 }
+
+// Het beeld naast de menulinks. Vroeger deed CSS dit met :hover per beeld: bij snel heen en weer ging een beeld dat
+// onder een ander lag terug dicht terwijl het volgende nog open moest, en links zonder beeld vielen terug op de giraf.
+// Nu heeft elke link een beeld, en het laatst gekozen beeld ligt altijd bovenaan: het veegt van onder open over wat er
+// stond, en pas als het er helemaal staat worden de andere verborgen. Tussen twee links (of naast de lijst) blijft het
+// laatste beeld gewoon staan.
+const shots = (() => {
+  const box = menu?.querySelector<HTMLElement>('[data-menu-photo]');
+  const no = box?.querySelector<HTMLElement>('[data-menu-no]');
+  const links = Array.from(menu?.querySelectorAll<HTMLAnchorElement>('.menu__links a[data-k]') ?? []);
+  const imgs = new Map(Array.from(box?.querySelectorAll<HTMLImageElement>('img[data-k]') ?? []).map((i) => [i.dataset.k!, i]));
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let cur = 'top';
+  let z = 1;
+
+  const only = (img: HTMLImageElement) => {
+    imgs.forEach((i) => { i.classList.toggle('is-on', i === img); i.classList.toggle('is-off', i !== img); i.style.zIndex = ''; });
+    z = 1;
+  };
+  const show = (k: string) => {
+    const img = imgs.get(k);
+    if (!img || k === cur) return;
+    cur = k;
+    if (no) no.textContent = String(links.findIndex((a) => a.dataset.k === k) + 1).padStart(2, '0');
+    img.decode().catch(() => {}).then(() => {
+      if (cur !== k) return;                            // intussen al naar een andere link
+      if (still.matches) { only(img); return; }
+      img.style.zIndex = String(++z);
+      img.classList.add('is-on');
+      img.animate(
+        [{ clipPath: 'inset(100% 0 0 0)', transform: 'scale(1.12)' }, { clipPath: 'inset(0 0 0 0)', transform: 'scale(1)' }],
+        { duration: 650, easing: 'cubic-bezier(0.77, 0, 0.18, 1)' },
+      ).finished.then(() => { if (cur === k) only(img); }, () => {});
+    });
+  };
+  links.forEach((a) => {
+    a.addEventListener('pointerenter', () => show(a.dataset.k!));
+    a.addEventListener('focus', () => show(a.dataset.k!));
+  });
+
+  return {
+    // bij elke opening: terug naar Begin, met de headerfoto die nu gekozen is
+    reset() {
+      const top = imgs.get('top');
+      if (!top) return;
+      const scene = document.querySelector<HTMLElement>('[data-hero]')?.dataset.scene;
+      if (scene) { const src = `/photos/${scene}-960.webp`; if (!top.src.endsWith(src)) top.src = src; }
+      imgs.forEach((i) => i.getAnimations().forEach((an) => an.cancel()));
+      cur = 'top';
+      if (no) no.textContent = '01';
+      only(top);
+      imgs.forEach((i) => { i.loading = 'eager'; });  // nu laden, zodat de eerste hover niet op een leeg beeld veegt
+    },
+  };
+})();
 
 if (nav && glass) {
   // Chromium: lensbreking op de achtergrond. Firefox (Zen) en Safari: mat glas via een gewone backdrop-blur. De

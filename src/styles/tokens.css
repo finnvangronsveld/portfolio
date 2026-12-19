@@ -21,7 +21,7 @@
   --name-kust-2: oklch(98% 0.02 140); --name-kust-3: oklch(95% 0.045 140); --dim-kust: 0.84;
   /* overgang van de foto naar de pagina en de omtrek van de naam in de footer */
   --color-fade: oklch(15% 0.028 268 / 0);
-  --color-panel: oklch(17% 0.03 268 / 0.72); --color-veil: oklch(12% 0.03 268 / 0.45);
+  --color-panel: oklch(17% 0.03 268 / 0.72); --color-panel-deep: oklch(13% 0.03 268 / 0.6); --color-veil: oklch(12% 0.03 268 / 0.45);
   --color-scroll: oklch(100% 0 0 / 0.22); --color-scroll-hover: oklch(100% 0 0 / 0.4);
   --color-laptop: oklch(36% 0.012 265); --color-laptop-hi: oklch(56% 0.012 265); --color-laptop-lo: oklch(25% 0.012 265); --color-laptop-key: oklch(11% 0.008 265); --color-laptop-cap: oklch(17% 0.008 265);
   --color-screen-glow: oklch(80% 0.06 250 / 0.16); --color-floor: oklch(0% 0 0 / 0.55);
@@ -88,7 +88,7 @@
   --radius-glass: 1.25rem; --radius-photo: 0.6rem; --blur-glass: 14px; --blur-menu: 26px;
   --glass-shadow-y: 14px; --glass-shadow-blur: 32px;
   --burger-line-w: 22px; --burger-line-h: 2px; --burger-gap: 6px;
-  --text-nav-name: 0.8rem; --text-nav-name-sm: 0.7rem; --text-menu: clamp(1.6rem, 1.2vw + 1.2rem, 2.1rem);
+  --text-nav-name: 0.8rem; --text-nav-name-sm: 0.7rem; --text-menu: clamp(1.6rem, 1.2vw + 1.2rem, 2.1rem); --menu-photo-min: 16rem;
   --color-mask: #000;                       /* enkel als masker (uitgespaarde rand), nooit zichtbaar */
   /* header en voorstelscherm */
   --hero-name-w: min(52vw, 50rem); --parallax-photo: 0.3px; --parallax-name: 0.62px;
