@@ -73,10 +73,9 @@ Proefversie van de landing, een voorstelscherm en een footer:
    Finn wil op het cv: GEEN geplande stage, GEEN reizen, GEEN interesses (enkel professioneel + opleiding), GEEN dj ("niet professioneel"; ATLAZ Records heet daar gewoon "eigen
    eenmanszaak"), FlipForward bij projecten, geen Skolio of FlavorChef. Profielfoto = foto in pak die Finn zelf aanleverde.
 5c. Contact (`#contact`, tussen interesses en footer, `src/glass/contact.ts`, tekst `site.ts` > `contact`): formulier naam,
-   e-mail, bericht. Verstuurt via FormSubmit (`https://formsubmit.co/ajax/finnvangronsveld@gmail.com`; zonder JS gewone POST
-   met `_next` terug naar `#contact`). Statussen: leeg (hint "alle velden verplicht"), fout per veld + samenvatting (focus
+   e-mail, bericht. Verstuurt via Web3Forms (`https://api.web3forms.com/submit`, publieke `access_key` op finnvangronsveld@gmail.com;
+   zonder JS gewone POST met `redirect` terug naar `#contact`). FormSubmit gaf 500/hing op 19/12 en is vervangen. Statussen: leeg (hint "alle velden verplicht"), fout per veld + samenvatting (focus
    op het eerste foute veld), laden (knop uitgeschakeld, spinner, "Bezig met versturen…"), bedankt, en fout met mailto.
-   Het eerste echte bericht stuurt Finn een activatiemail van FormSubmit: pas na die klik komen berichten door.
    Meldingen staan in verborgen `[data-msg]`-spans zodat de taalwissel ze meeneemt. Link "Contact" in het menu.
 6. Kleur: donkerblauw uit Finns huisstijl als basis, lime als accent (het bruin van eerst vond hij lelijk).
 

@@ -211,7 +211,7 @@ const scenes = [
           <h2 class="contact__title rise" id="contact-title" aria-label={t.contact.title}><span aria-hidden="true">{t.contact.title.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c}</span>)}</span></h2>
           <p class="contact__lead">{t.contact.lead}</p>
         </div>
-        <form class="contact__form" action="https://formsubmit.co/finnvangronsveld@gmail.com" method="post" novalidate data-contact data-endpoint="https://formsubmit.co/ajax/finnvangronsveld@gmail.com">
+        <form class="contact__form" action="https://api.web3forms.com/submit" method="post" novalidate data-contact data-endpoint="https://api.web3forms.com/submit">
           <p class="contact__summary" role="alert" data-summary hidden>{t.contact.errSummary}</p>
           <div class="field">
             <label class="field__label" for="c-name">{t.contact.name}</label>
@@ -228,11 +228,11 @@ const scenes = [
             <textarea class="field__input field__input--area" id="c-message" name="message" rows="5" required aria-describedby="c-message-err"></textarea>
             <p class="field__err" id="c-message-err" data-err hidden></p>
           </div>
-          <input type="hidden" name="_subject" value={t.contact.subject} />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value={`https://finnvangronsveld.be/${lang}/#contact`} />
-          <div class="contact__trap" aria-hidden="true"><label>Laat leeg <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+          <input type="hidden" name="access_key" value="aa355bfd-b9bf-415b-ba33-da38453d8a72" />
+          <input type="hidden" name="subject" value={t.contact.subject} />
+          <input type="hidden" name="from_name" value="finnvangronsveld.be" />
+          <input type="hidden" name="redirect" value={`https://finnvangronsveld.be/${lang}/#contact`} />
+          <div class="contact__trap" aria-hidden="true"><label>Laat leeg <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
           <div class="contact__foot">
             <button class="contact__send" type="submit" data-send>
               <span class="contact__spin" aria-hidden="true"></span>

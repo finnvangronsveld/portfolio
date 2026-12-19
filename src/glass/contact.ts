@@ -1,4 +1,4 @@
-// Contactformulier (#contact). Zonder JS post het formulier gewoon naar FormSubmit; met JS blijft alles op de pagina:
+// Contactformulier (#contact). Zonder JS post het formulier gewoon naar Web3Forms; met JS blijft alles op de pagina:
 // controleren per veld, een laadstatus (knop uitgeschakeld), en een bedankt- of foutmelding. Teksten staan in verborgen
 // [data-msg]-spans, zodat de taalwissel (lang.ts) ze mee vertaalt.
 const form = document.querySelector<HTMLFormElement>('[data-contact]');
@@ -63,7 +63,7 @@ if (form) {
       const timer = setTimeout(() => ctl.abort(), 15000);
       const res = await fetch(form.dataset.endpoint!, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: ctl.signal }).finally(() => clearTimeout(timer));
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || String(res.status));
+      if (!res.ok || data.success !== true) throw new Error(data.message || String(res.status));
       form.reset();
       setStatus('ok');
     } catch {

@@ -51,7 +51,6 @@ trackrecord: een recruiter wil eerst werk zien en pas daarna de tijdlijn.
 | Wat | Van wie | Waar |
 |---|---|---|
 | Definitieve teksten: `site.ts` noemt alles nog "voorlopige proeftekst" tot na het interview | Finn (interview) | `src/content/site.ts` |
-| Formulier activeren: het eerste bericht via FormSubmit stuurt Finn een activatiemail | Finn (één klik in Gmail) | `#contact` |
 | Wie de banner bij "Over mij" fotografeerde (ATLAZ-shoot), voor de bronvermelding | Finn | `content.md` > Bronnen, footer |
 | Bevestiging van de bezoeker en de hoofdtaak hierboven | Finn | dit bestand |
 | Toestemming van Ground Field om hun site en logo te tonen (klantwerk) | Finn vraagt het aan de klant | projectpagina groundfield |
@@ -70,4 +69,4 @@ trackrecord: een recruiter wil eerst werk zien en pas daarna de tijdlijn.
 - **Schermbeelden van projecten:** zelf gemaakt van de live sites; DriverDash met demogegevens ("Sam").
 - **Lettertype:** Archivo (SIL Open Font License), lokaal via Fontsource.
 - **Logo:** Finns eigen huisstijl.
-- **Contactformulier:** verstuurd via FormSubmit (formsubmit.co) naar Finns Gmail; zonder JS werkt het als gewoon formulier.
+- **Contactformulier:** verstuurd via Web3Forms (web3forms.com) naar Finns Gmail; zonder JS werkt het als gewoon formulier.
