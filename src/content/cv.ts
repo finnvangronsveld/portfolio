@@ -32,7 +32,7 @@ export const cv = {
     },
     profile: 'Derdejaarsstudent Toegepaste Informatica aan Thomas More Geel, afstuderen in 2027. Ik bouw websites en webapps van idee tot live: voor klanten met mijn webbureau FlipForward, en met DriverDash voor chauffeurs. In groepsprojecten neem ik de projectleiding op, als schakel tussen de klant en de code.',
     experience: [
-      { role: 'Zelfstandige', org: 'Eigen eenmanszaak', when: 'feb 2026 – nu', kind: 'Eigen zaak', text: 'Richtte mijn eenmanszaak op. Sinds oktober 2026 loopt mijn webbureau FlipForward via deze zaak.' },
+      { role: 'Zelfstandige', org: 'ATLAZ Records', when: 'feb 2026 – nu', kind: 'Eigen zaak', text: 'Richtte als dj mijn eenmanszaak ATLAZ Records op. Sinds oktober 2026 loopt mijn webbureau FlipForward via deze zaak.' },
       { role: 'Privéchauffeur', org: 'Get Driven', when: 'nov 2025 – nu', kind: 'Studentenjob', text: 'Rij klanten als privéchauffeur. Bouwde DriverDash om mijn ritten en loon zelf na te rekenen.' },
     ] as Entry[],
     education: [
@@ -40,7 +40,7 @@ export const cv = {
       { role: 'ASO STEM', org: 'Sint-Claracollege', when: '2017 – 2024', where: 'Arendonk', text: '' },
     ] as Entry[],
     projects: [
-      { role: 'FlipForward', org: 'flipforward.be', href: 'https://flipforward.be', when: 'feb 2023 – nu · oprichter', text: 'Ontwerp, bouw en onderhoud websites voor vakmannen en kmo\'s in de Kempen, van eerste gesprek tot hosting. Lever een site op in twee tot zes weken. Klanten onder meer Bavago en Ground Field.' },
+      { role: 'FlipForward', org: 'flipforward.be', href: 'https://flipforward.be', when: 'okt 2026 – nu · oprichter', text: 'Ontwerp, bouw en onderhoud websites voor vakmannen en kmo\'s in de Kempen, van eerste gesprek tot hosting. Lever een site op in twee tot zes weken. Klanten onder meer Bavago en Ground Field.' },
       { role: 'DriverDash', org: 'driverdash.be', href: 'https://driverdash.be', when: 'Eigen project', text: 'Bedacht, ontwierp en bouwde een webapp die ritten omrekent naar loon: overuren, nachttoeslag en kilometers. Live en gebruikt door andere chauffeurs; Android-app in test in de Play Store.' },
     ] as Entry[],
     volunteer: [
@@ -78,7 +78,7 @@ export const cv = {
     },
     profile: 'Third-year Applied Computer Science student at Thomas More Geel, graduating in 2027. I build websites and web apps from idea to launch: for clients with my web agency FlipForward, and with DriverDash for chauffeurs. In group projects I take on the project lead, as the link between the client and the code.',
     experience: [
-      { role: 'Self-employed', org: 'Own sole proprietorship', when: 'Feb 2026 – now', kind: 'Own business', text: 'Founded my sole proprietorship. Since October 2026 my web agency FlipForward runs through it.' },
+      { role: 'Self-employed', org: 'ATLAZ Records', when: 'Feb 2026 – now', kind: 'Own business', text: 'Founded my sole proprietorship ATLAZ Records as a DJ. Since October 2026 my web agency FlipForward runs through it.' },
       { role: 'Private chauffeur', org: 'Get Driven', when: 'Nov 2025 – now', kind: 'Student job', text: 'Drive clients as a private chauffeur. Built DriverDash to check my own rides and pay.' },
     ] as Entry[],
     education: [
@@ -86,7 +86,7 @@ export const cv = {
       { role: 'Secondary school, STEM', org: 'Sint-Clara College', when: '2017 – 2024', where: 'Arendonk', text: '' },
     ] as Entry[],
     projects: [
-      { role: 'FlipForward', org: 'flipforward.be', href: 'https://flipforward.be', when: 'Feb 2023 – now · founder', text: 'Design, build and maintain websites for tradespeople and small businesses in the Kempen, from first meeting to hosting. Deliver a site in two to six weeks. Clients include Bavago and Ground Field.' },
+      { role: 'FlipForward', org: 'flipforward.be', href: 'https://flipforward.be', when: 'Oct 2026 – now · founder', text: 'Design, build and maintain websites for tradespeople and small businesses in the Kempen, from first meeting to hosting. Deliver a site in two to six weeks. Clients include Bavago and Ground Field.' },
       { role: 'DriverDash', org: 'driverdash.be', href: 'https://driverdash.be', when: 'Own project', text: 'Conceived, designed and built a web app that turns rides into pay: overtime, night premium and mileage. Live and used by other drivers; Android app in testing on the Play Store.' },
     ] as Entry[],
     volunteer: [
