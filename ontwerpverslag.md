@@ -1,0 +1,96 @@
+# Ontwerpverslag: finnvangronsveld.be
+
+Individuele opdracht UI/UX, Thomas More 2026-2027. Live: https://finnvangronsveld.be · Repo: https://github.com/finnvangronsveld/portfolio
+Inhoudsplan: [`content.md`](content.md) · Werkafspraken: [`AGENTS.md`](AGENTS.md) · Design system: [`src/styles/tokens.css`](src/styles/tokens.css)
+
+---
+
+## 1. Voor wie, en wat moet die kunnen?
+
+**Bezoeker:** iemand die beslist of hij met mij wil samenwerken. Dat is een recruiter of stagebegeleider bij een IT-bedrijf
+(stage in maart 2027, eerste job na mijn afstuderen), of een kleine ondernemer die een website zoekt bij FlipForward.
+Ze komen via LinkedIn, mijn cv of een mail, vaak op hun gsm.
+
+**Wat moet die kunnen:** binnen twee minuten weten wie ik ben, zien wat ik al gebouwd heb, en me een bericht sturen.
+
+**Hoofdtaak:** *"Zoek een project dat Finn zelf gebouwd heeft, bekijk het, en stuur hem daarna een bericht."*
+
+![Het voorstelscherm: wie ik ben, in twee alinea's en een feitenrij](docs/ontwerpverslag/04-voorstelscherm.jpg)
+
+## 2. Welke richtingen heb ik verkend, en waarom deze?
+
+Vier versies, elk vanuit een ander idee. Allemaal gebouwd met AI (zie onderaan), elk in een eigen repo.
+
+![Vier richtingen naast elkaar, desktop boven en gsm onder](docs/ontwerpverslag/01-richtingen.jpg)
+
+| # | Idee | Wanneer | Waarom niet / waarom wel |
+|---|---|---|---|
+| 1 | **Planet board**: de aarde vanuit de ruimte, menu links, "Hi, I'm Finn" | mrt – okt 2026 | Mijn vertrekpunt. Zag eruit als een sjabloon, en de ruimte had niets met mij te maken. |
+| 2 | **Launch from Retie**: mijn leven als 3D-vlucht door het zonnestelsel, elke planeet een thema | okt 2026 | Spectaculair, maar zwaar: op gsm traag (veel JavaScript voor three.js), en een recruiter moet eerst een intro uitzitten voor hij iets leest. |
+| 3 | **Choose your character**: startscherm als een game (Personal, Education, Professional) | nov – dec 2026 | Speels en eigen, maar de bezoeker moet eerst kiezen voor hij iets ziet. Dat is een drempel voor iemand met twee minuten. |
+| 4 | **Stil en fotografisch**: mijn eigen foto schermvullend, mijn naam achter het onderwerp, glas als materiaal | sinds dec 2026 | **Gekozen.** Je ziet meteen wie ik ben en wat ik doe, zonder intro of keuze. De foto's zijn van mij, dus het voelt als mijn site en niet als een thema. |
+
+Wat ik uit de vorige richtingen meenam: de eerlijke feiten (tijdlijn, projecten) en het idee dat de site pas beweegt als jij iets doet.
+
+## 3. Welke keuzes maakte ik zelf? Waar schoot AI tekort?
+
+AI maakte snel veel voorstellen. De keuzes hieronder heb ik zelf gemaakt, vaak tegen het eerste voorstel in.
+
+- **Kleur:** AI kwam eerst met zand- en bruintinten en losse "afdrukken". Ik vond dat lelijk. Nu is het donkerblauw uit mijn
+  eigen huisstijl, met lime als enige accent.
+- **Lettertype:** het eerste voorstel was Bricolage Grotesque. Dat zie je overal. Nu is het Archivo, breed en zwaar, zoals mijn woordmerk.
+- **Intro:** een trage intro met een laadlijn en een cirkel, en een overgang waarbij je door het logo de site in zoomt.
+  Allebei geschrapt. De intro is nu kort: het logo tekent zich en vliegt naar de navbar.
+- **Foto's:** AI stelde foto's voor met een slordige uitsnede (kat, leeuw, olifanten). Ik hield enkel foto's waar de naam
+  echt mooi achter het onderwerp valt (de giraf, de schoenen, de auto, de kust).
+- **Beweging:** geen scroll-lock bij de laptop met projecten, geen lichtvlek die de cursor volgt, geen blur in die sectie.
+  Het moet vlot blijven, ook op een gewone laptop.
+- **Toegankelijkheid en design system:** een automatische controle vond nog fouten die er bij het bouwen in sloten.
+  Ik liet die oplossen zonder dat het ontwerp veranderde:
+
+![Voor en na op 320 px: het mail-icoon en de laatste foto vielen van het scherm](docs/ontwerpverslag/02-320px-voor-na.jpg)
+
+  - op 320 px vielen het mail-icoon en de laatste foto van het scherm (zie hierboven: links voor, rechts na);
+  - de fotokiezer, de scrolpijl en de filterknoppen waren kleiner dan 44 px;
+  - niet-actieve projectnamen haalden maar 3,3:1 contrast, nu boven 4,5:1;
+  - zo'n 170 losse `px`- en `rem`-waarden staan nu als tokens met een naam in `tokens.css`.
+
+## 4. Wat liep mis, en hoe loste ik het op?
+
+**Tijdens het bouwen**
+- **Het contactformulier verstuurde niets.** De eerste dienst (FormSubmit) gaf een serverfout of antwoordde niet, en de knop
+  bleef "bezig". Opgelost: overgestapt naar Web3Forms, en na 15 seconden verschijnt er een foutmelding met mijn mailadres.
+- **De parallax werkte lokaal, maar niet live.** De minifier plakte `animation-timeline` in de `animation`-regel. Die staat
+  nu apart, en ik test altijd de gebouwde site, niet enkel de dev-server.
+- **Het glas haperde in Firefox.** De lens met brekend licht werkt enkel in Chrome. Firefox en Safari krijgen nu mat glas.
+
+![Het contactformulier in al zijn statussen: leeg, fout per veld, ongeldig mailadres, laden, verstuurd, mislukt](docs/ontwerpverslag/03-formulier-statussen.jpg)
+
+**Gebruikerstest**
+
+> **NOG IN TE VULLEN DOOR FINN.** Laat 1 à 2 mensen de hoofdtaak doen en kijk toe zonder te helpen.
+
+| | Persoon 1 | Persoon 2 |
+|---|---|---|
+| Wie (rol, geen naam) | … | … |
+| Toestel | … | … |
+| Vond een project en opende het? | … | … |
+| Stuurde een bericht? | … | … |
+| Waar twijfelde of zocht die? | … | … |
+| Wat zei die letterlijk? | … | … |
+| Wat pas ik aan? | … | … |
+
+*Na de test: wat ik aanpaste, met een screenshot voor en na.* …
+
+---
+
+## Tools en modellen
+
+- **Claude** (Anthropic), via Claude Code: richtingen 2, 3 en 4 bouwen, teksten nakijken, toegankelijkheidscontrole, design tokens, contactformulier.
+- **Cursor**, met Claude: richting 1.
+- **Codex** (OpenAI): mockups voor richting 2.
+- **Google Gemini**: de beelden bij Interesses (draaitafels, camera, auto). Vermeld onderaan de site.
+- **axe-core** en **Playwright**: automatische controle van contrast, klikzones en breedtes (320, 390 en 1440 px).
+- **Web3Forms**: verstuurt het contactformulier.
+
+Geen persoonsgegevens van testers in AI-tools. Alle foto's bovenaan de site zijn eigen werk (Zuid-Afrika, 2026).
