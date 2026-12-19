@@ -77,6 +77,18 @@ Proefversie van de landing, een voorstelscherm en een footer:
    zonder JS gewone POST met `redirect` terug naar `#contact`). FormSubmit gaf 500/hing op 19/12 en is vervangen. Statussen: leeg (hint "alle velden verplicht"), fout per veld + samenvatting (focus
    op het eerste foute veld), laden (knop uitgeschakeld, spinner, "Bezig met versturen…"), bedankt, en fout met mailto.
    Meldingen staan in verborgen `[data-msg]`-spans zodat de taalwissel ze meeneemt. Link "Contact" in het menu.
+5b. 404 (`src/pages/404.astro`, `serve` geeft `dist/404.html` met status 404 voor elk onbekend adres): de vuurtoren van
+   Cape Point in de mist met de wegwijzer (South Pole, Sydney, ...), uit Finns album "ZUID AFRIKA FINN", id `vuurtoren`
+   (bron `/home/user/work/vuurtoren.png`, 2400x1600). "404" groot in nachtblauw ACHTER de toren (uitsnede
+   `vuurtoren-fg-*.webp` met `cutout_ai.py ... ai`; `sky` werkte niet: de toren is wit, even licht als de mist; drie
+   stofvlekken weg met `despot.py`). De foto ligt in een vak dat zelf "cover" doet (container-eenheden), zodat het cijfer
+   bij elke schermverhouding op dezelfde plek in de foto staat (`--err-*`, `--name-vuurtoren-*`, `--dim-vuurtoren` in
+   `tokens.css`). Eronder: "Fout 404", de titel, uitleg, het gevraagde adres (enkel met JS, als tekst), de lime knop
+   "Ga terug naar de startpagina" en een wegwijzer (paal met borden om en om naar links en rechts, clip-path op `::before`
+   zodat de focusring heel blijft) naar projecten, trackrecord, interesses en contact. Beide talen staan in de ene
+   pagina: een inline script in de head zet `l-en` als het adres met /en begint; de taalknop wisselt de blokken zonder
+   herladen (geen `lang.ts`). Zonder JS: NL met een gewone link naar `/en/`. `Base.astro` heeft daarvoor `bare` (geen
+   intro, glas, skiplink of scripts; de scripts van de hoofdpagina staan nu in `src/layouts/SiteScripts.astro`).
 6. Kleur: donkerblauw uit Finns huisstijl als basis, lime als accent (het bruin van eerst vond hij lelijk).
 
 Wat Finn afkeurde (niet opnieuw doen): de zandkleurige layout met losse afdrukken ("lelijk"), een trage intro met

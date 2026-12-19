@@ -1,0 +1,103 @@
+---
+// 404: de vuurtoren van Cape Point in de mist, "404" staat ACHTER de toren (zelfde truc als de header: een
+// uitgesneden voorgrondlaag ligt bovenop de cijfers). `serve` geeft dist/404.html voor elk onbekend adres, dus deze ene
+// pagina bevat beide talen: NL standaard, EN als het adres met /en begint (inline script in de head, voor het tekenen).
+// Zonder JS: NL, met een gewone link naar de Engelse startpagina.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { site, type Lang } from '../content/site';
+
+const langs: Lang[] = ['nl', 'en'];
+const id = 'vuurtoren';
+const widths = [480, 960, 1600, 2400];
+const fgWidths = [960, 1600, 2400];
+const srcset = (fg: boolean) => (fg ? fgWidths : widths).map((w) => `/photos/${id}${fg ? '-fg' : ''}-${w}.webp ${w}w`).join(', ');
+// de wegwijzers: bestaande ankers op de startpagina, om en om naar links en naar rechts zoals op de foto
+const signs = [
+  { href: '#projecten', key: 'menuProjects' },
+  { href: '#track', key: 'menuTrack' },
+  { href: '#interesses', key: 'menuInterests' },
+  { href: '#contact', key: 'menuContact' },
+] as const;
+const titles = { nl: site.nl.notFound.title, en: site.en.notFound.title };
+const head = `(function(){var h=document.documentElement;if(/^\\/en(\\/|$)/i.test(location.pathname)){h.classList.add('l-en');h.lang='en';document.title=${JSON.stringify(titles.en)};}})();`;
+---
+<Base lang="nl" title={titles.nl} bare>
+  <script is:inline slot="head" set:html={head}></script>
+  <div class="err">
+    <div class="err__scene" aria-hidden="true">
+      <div class="err__frame">
+        <img class="err__img" src={`/photos/${id}-1600.webp`} srcset={srcset(false)} sizes="(max-width: 40rem) 300vw, 100vw" width="2400" height="1600" alt="" fetchpriority="high" decoding="async" />
+        <span class="err__num">404</span>
+        <img class="err__img" src={`/photos/${id}-fg-1600.webp`} srcset={srcset(true)} sizes="(max-width: 40rem) 300vw, 100vw" width="2400" height="1600" alt="" decoding="async" />
+      </div>
+    </div>
+
+    {langs.map((l) => {
+      const t = site[l];
+      const n = t.notFound;
+      const o: Lang = l === 'nl' ? 'en' : 'nl';
+      return (
+        <div class="err__lang" data-l={l} data-title={n.title} lang={l} hidden={l !== 'nl'}>
+          <a class="skip" href={`#fout-${l}`}>{t.skip}</a>
+          <header class="err__bar">
+            <a class="nav__mark err__mark" href={`/${l}/`} aria-label={n.home}><Logo class="err__logo" /></a>
+            <a class="lang hero__lang" href={`/${o}/`} hreflang={o} lang={o} data-err-lang={o}><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"></path></svg>{t.otherLang}</a>
+          </header>
+          <main class="err__main" id={`fout-${l}`} tabindex="-1">
+            <div class="container err__grid">
+              <div class="err__copy">
+                <p class="err__code">{n.code}</p>
+                <h1 class="err__title">{n.heading}</h1>
+                <p class="err__text">{n.text}</p>
+                <p class="err__asked" data-err-asked hidden>{n.asked} <code class="err__path" data-err-path></code></p>
+                <a class="btn err__back" href={`/${l}/`}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+                  {n.back}
+                </a>
+              </div>
+              <nav class="err__signs" aria-labelledby={`afslag-${l}`}>
+                <h2 class="err__signs-title" id={`afslag-${l}`}>{n.signs}</h2>
+                <ul class="post">
+                  {signs.map((s, i) => (
+                    <li class:list={['post__item', i % 2 ? 'post__item--left' : 'post__item--right']} style={`grid-row: ${i + 1}`}>
+                      <a class="sign" href={`/${l}/${s.href}`}>{t[s.key]}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+            <p class="container err__caption">{n.caption}</p>
+          </main>
+        </div>
+      );
+    })}
+  </div>
+  <script is:inline>
+    // Taal: blokken gelijkzetten met wat de head koos, de knop wisselt zonder te herladen (het adres blijft het foute).
+    // Het gevraagde adres komt er als gewone tekst bij (textContent, dus nooit als HTML).
+    (function () {
+      var h = document.documentElement;
+      var blocks = document.querySelectorAll('[data-l]');
+      var path = location.pathname;
+      try { path = decodeURI(path); } catch (e) {}
+      document.querySelectorAll('[data-err-path]').forEach(function (el) { el.textContent = path; });
+      document.querySelectorAll('[data-err-asked]').forEach(function (el) { el.hidden = false; });
+      function show(l, focus) {
+        h.classList.toggle('l-en', l === 'en');
+        h.lang = l;
+        blocks.forEach(function (b) { b.hidden = b.getAttribute('data-l') !== l; });
+        var t = document.querySelector('[data-l="' + l + '"]');
+        if (t) document.title = t.getAttribute('data-title');
+        if (focus) { var sw = document.querySelector('[data-l="' + l + '"] [data-err-lang]'); if (sw) sw.focus(); }
+      }
+      show(h.classList.contains('l-en') ? 'en' : 'nl', false);
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-err-lang]');
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        show(a.getAttribute('data-err-lang'), true);
+      });
+    })();
+  </script>
+</Base>

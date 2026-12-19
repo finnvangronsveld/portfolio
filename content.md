@@ -45,6 +45,7 @@ trackrecord: een recruiter wil eerst werk zien en pas daarna de tijdlijn.
 | Interesses (`#interesses`) | De persoon achter het werk | iedereen | Dj (ATLAZ Records), fotografie, auto's (chauffeur bij Get Driven) |
 | Contact (`#contact`) | De hoofdtaak afronden: een bericht sturen zonder mailprogramma | recruiter én klant | Naam, e-mail, bericht; lege, laad-, fout- en bedanktstatus |
 | Footer | Contact zonder drempel | iedereen | Mailadres groot, met kopieerknop; socials |
+| 404 (elk onbekend adres) | Een foutmelding met een weg terug | iedereen die verdwaalt | De pagina bestaat niet; grote knop naar de startpagina en wegwijzers naar projecten, trackrecord, interesses en contact; NL, of EN als het adres met /en begint |
 
 ## Wat nog ontbreekt (en van wie)
 
