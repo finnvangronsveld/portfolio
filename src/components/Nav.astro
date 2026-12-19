@@ -19,6 +19,17 @@ const menuLinks = [
   { k: 'cv', href: `/${lang}/cv/`, label: t.menuCv },
   { k: 'ff', href: 'https://flipforward.be', label: 'FlipForward' },
 ];
+// Per link een beeld rechts in het menu. Begin volgt de gekozen headerfoto (nav.ts zet de bron bij het openen).
+const menuShots = [
+  { k: 'top', src: '/photos/giraf-960.webp', w: 960, h: 640 },
+  { k: 'over', src: '/me/banner-1200.webp', w: 1200, h: 514, pos: '50% 30%' },
+  { k: 'proj', src: '/projects/driverdash-720.webp', w: 720, h: 450, pos: '0% 50%' },
+  { k: 'track', src: '/photos/schoenen-960.webp', w: 960, h: 640, pos: '60% 50%' },
+  { k: 'int', src: '/interests/dj-800.webp', w: 800, h: 421, cut: true },
+  { k: 'contact', src: '/photos/zon-960.webp', w: 960, h: 640, pos: '45% 50%' },
+  { k: 'cv', src: '/me/avatar-480.webp', w: 480, h: 480, pos: '50% 20%' },
+  { k: 'ff', src: '/projects/flipforward-720.webp', w: 720, h: 450, pos: '0% 0%' },
+];
 ---
 <header class="nav" data-nav>
   <div class="nav__glass" aria-hidden="true"></div>
@@ -40,8 +51,9 @@ const menuLinks = [
 <div class="scrim" data-menu-scrim aria-hidden="true"></div>
 <nav class="menu" id="menu" data-menu inert aria-label="Menu">
   <ul class="menu__links">
-    {menuLinks.map((m) => (
+    {menuLinks.map((m, i) => (
       <li><a href={m.href} data-k={m.k} aria-label={m.label} rel={m.href.startsWith('http') ? 'noopener' : undefined}>
+        <span class="menu__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
         <span class="roll" aria-hidden="true">
           <span class="roll__a">{m.label.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c}</span>)}</span>
           <span class="roll__b">{m.label.split('').map((c, i) => <span class="l" style={`--i: ${i}`}>{c}</span>)}</span>
@@ -49,11 +61,11 @@ const menuLinks = [
       </a></li>
     ))}
   </ul>
-  <figure class="menu__photo">
-    <img data-k="top" src="/photos/giraf-960.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
-    <img data-k="over" src="/me/banner-1200.webp" width="1200" height="514" alt="" loading="lazy" decoding="async" />
-    <img data-k="cv" src="/me/avatar-480.webp" width="480" height="480" alt="" loading="lazy" decoding="async" />
-    <img data-k="proj" src="/projects/driverdash-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />
+  <figure class="menu__photo" data-menu-photo aria-hidden="true">
+    {menuShots.map((p) => (
+      <img data-k={p.k} class={p.cut ? 'is-cut' : undefined} src={p.src} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" style={p.pos ? `--pos: ${p.pos}` : undefined} />
+    ))}
+    <figcaption class="menu__count"><span data-menu-no>01</span> / {String(menuLinks.length).padStart(2, '0')}</figcaption>
   </figure>
   <p class="menu__foot">
     <span>{t.slogan}</span>

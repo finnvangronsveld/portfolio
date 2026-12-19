@@ -66,25 +66,29 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 .menu::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: var(--rule-hair); background: linear-gradient(to bottom, var(--color-glass-top), var(--color-glass-rim) 30%, var(--color-glass-rim)); -webkit-mask: linear-gradient(var(--color-mask) 0 0) content-box exclude, linear-gradient(var(--color-mask) 0 0); mask: linear-gradient(var(--color-mask) 0 0) content-box exclude, linear-gradient(var(--color-mask) 0 0); pointer-events: none; }
 .menu > * { opacity: 0; transform: translateY(var(--shift-xl)); transition: opacity 0.14s linear, transform 0.14s linear; }
 .menu-open .menu > * { opacity: 1; transform: none; transition: opacity 0.4s var(--ease-out) 0.22s, transform 0.5s var(--ease-out) 0.22s; }
-.menu__links { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: var(--space-2xs); }
-/* hover: de letters rollen één voor één omhoog en komen in lime van onder terug; de andere links zakken weg en de foto rechts wisselt mee */
-.menu__links a { display: inline-block; padding-block: var(--space-2xs); font-size: var(--text-menu); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: inherit; text-decoration: none; transition: opacity 0.25s linear, transform 0.45s var(--ease-out); }
-.roll { position: relative; display: inline-block; overflow: clip; vertical-align: top; }
+.menu__links { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
+/* hover: de link zelf blijft staan (anders schoof hij onder de cursor weg en flikkerde hij), enkel de inhoud schuift.
+   Geen gaten tussen de links, zodat de andere niet even oplichten als je van de ene naar de andere gaat. */
+.menu__links a { display: flex; align-items: baseline; gap: var(--space-sm); padding-block: var(--space-2xs); font-size: var(--text-menu); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: inherit; text-decoration: none; transition: opacity 0.3s linear; }
+.menu__no { font-size: var(--text-xs); font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--color-muted); transition: color 0.3s linear, transform 0.5s var(--ease-out); }
+.roll { position: relative; display: inline-block; overflow: clip; vertical-align: top; transition: transform 0.5s var(--ease-out); }
 .roll__a, .roll__b { display: block; white-space: pre; }
 .roll__b { position: absolute; inset: 0; color: var(--color-accent); }
 .roll .l { display: inline-block; transition: transform 0.5s var(--ease-swipe) calc(var(--i) * 16ms); }
 .roll__b .l { transform: translateY(110%); }
-.menu__links a:hover .roll__a .l, .menu__links a:focus-visible .roll__a .l { transform: translateY(-110%); }
-.menu__links a:hover .roll__b .l, .menu__links a:focus-visible .roll__b .l { transform: none; }
-.menu__links a:hover { transform: translateX(var(--shift-xl)); }
-.menu__links:hover a:not(:hover) { opacity: 0.35; }
+.menu__links a:is(:hover, :focus-visible) .roll__a .l { transform: translateY(-110%); }
+.menu__links a:is(:hover, :focus-visible) .roll__b .l { transform: none; }
+.menu__links a:is(:hover, :focus-visible) .roll { transform: translateX(var(--shift-lg)); }
+.menu__links a:is(:hover, :focus-visible) .menu__no { color: var(--color-accent); transform: translateX(var(--shift-md)); }
+.menu__links:has(a:hover) a:not(:hover), .menu__links:has(a:focus-visible):not(:has(a:hover)) a:not(:focus-visible) { opacity: 0.35; }
 .menu a:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--offset-focus); }
-.menu__photo { position: relative; margin: 0; border-radius: var(--radius-photo); overflow: hidden; aspect-ratio: 16 / 9; }
-.menu__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; clip-path: inset(0 0 100% 0); transition: clip-path 0.55s var(--ease-swipe), transform 0.8s var(--ease-out); transform: scale(1.08); }
-.menu__photo img[data-k="top"] { clip-path: none; transform: none; }
-.menu__photo img[data-k="over"] { object-position: 50% 20%; }
-.menu__photo img[data-k="cv"] { object-position: 50% 30%; }
-.menu:has(a[data-k="over"]:hover) .menu__photo img[data-k="over"], .menu:has(a[data-k="proj"]:hover) .menu__photo img[data-k="proj"], .menu:has(a[data-k="cv"]:hover) .menu__photo img[data-k="cv"] { clip-path: inset(0); transform: none; }
+/* het beeld rechts: elke link heeft er een. Het nieuwe beeld veegt van onder over het vorige (nav.ts legt het bovenop,
+   zodat snel heen en weer gaan nooit een half beeld achterlaat); de andere worden pas verborgen als het er helemaal staat. */
+.menu__photo { position: relative; align-self: stretch; min-height: var(--menu-photo-min); margin: 0; border-radius: var(--radius-photo); overflow: hidden; background: var(--color-panel-deep); isolation: isolate; }
+.menu__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); visibility: hidden; }
+.menu__photo img.is-on, .menu__photo img[data-k="top"]:not(.is-off) { visibility: visible; }
+.menu__photo img.is-cut { object-fit: contain; padding: var(--space-lg); }
+.menu__count { position: absolute; z-index: 50; inset-inline-start: var(--space-sm); inset-block-end: var(--space-sm); padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-pill); font-size: var(--text-xs); font-variant-numeric: tabular-nums; color: var(--color-ink); background: var(--color-veil); }
 .lang { display: inline-flex; align-items: center; gap: 0.4em; }
 .lang .globe { transition: transform 0.6s var(--ease-out); }
 .lang:hover .globe { transform: rotate(180deg); }
