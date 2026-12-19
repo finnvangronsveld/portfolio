@@ -43,10 +43,12 @@ Proefversie van de landing, een voorstelscherm en een footer:
    één lijn links die meevult met de scrol, knooppunten die vollopen, open ring voor wat gepland is, filter op soort
    (alles/school/werk/persoonlijk) die de rest dimt. De fotosectie is weggehaald (komt later terug).
 4c2. Galerij (`#galerij`, onder het trackrecord, verving op 19/12 de interesses die Finn "best boring" vond): naar de
-   3D-marquee van Aceternity. Finns eigen foto's (`src/data/photos.json`, 10 stuks) in 8 schuine kolommen (rotateX + rotateZ)
-   die eindeloos op en neer schuiven, enkel CSS (`gal-run`, elke kolom zijn reeks twee keer, -50%). Stil tot `is-in`, stil
-   onder de cursor (andere foto's dimmen, de aangewezen vergroot), geen beweging bij "minder beweging". Waarden `--gal-*` in
-   `tokens.css`. Enkel de eerste kolom draagt alt-teksten, de rest is `aria-hidden`. De Gemini-beelden zijn weg.
+   3D-marquee van Aceternity. 42 foto's uit het Google Photos-album "ZUID AFRIKA FINN" (`public/gallery/za-<albumpositie>-{480,960}.webp`,
+   lijst en alt-teksten in `src/data/gallery.json`), gekozen volgens Finns regels: geen dubbels, de beste uit elke reeks
+   bijna-dezelfde foto's, nooit herkenbare gezichten in het onderwerp. 8 schuine kolommen (rotateX + rotateZ) van 10 foto's,
+   elke kolom 10 verder in de lijst; enkel CSS (`gal-run`, reeks twee keer, -50%). Stil tot `is-in`, stil onder de cursor
+   (rest dimt, aangewezen foto vergroot), geen beweging bij "minder beweging". Waarden `--gal-*` in `tokens.css`. Enkel de
+   eerste keer dat een foto voorkomt draagt hij een alt-tekst; de tweede reeks per kolom is `aria-hidden`.
 4d. Opkomen: `[data-reveal]` krijgt `is-in` (reveal.ts); `.rise .l` = letters die omhoog komen, `.rv` = blokken die opkomen.
    Klasse `js` op `<html>` komt van het inline script in `Base.astro`; zonder JS staat alles er gewoon.
 4e. Taal: knop met wereldbol rechtsboven in de header (scrolt mee weg), in het menu en in de footer. De wissel laadt de

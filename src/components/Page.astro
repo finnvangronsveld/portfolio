@@ -12,10 +12,16 @@ const { lang } = Astro.props;
 const t = site[lang];
 const other = lang === 'nl' ? 'en' : 'nl';
 const fgWidths = [960, 1600, 2400];
-// galerij: eigen foto's in schuine kolommen die eindeloos op en neer schuiven (enkel CSS). Elke kolom is een andere
-// volgorde van dezelfde tien foto's; de eerste kolom toont elke foto één keer en draagt de alt-teksten, de rest is herhaling.
-import photos from '../data/photos.json';
-const galCols = [0, 5, 3, 8, 6, 1, 4, 9].map((start, c) => Array.from({ length: photos.length }, (_, k) => photos[(start + k * (c % 2 ? 3 : 1)) % photos.length]));
+// galerij: eigen foto's uit het Zuid-Afrika-album (42 stuks, beste per reeks, geen herkenbare gezichten) in schuine kolommen
+// die eindeloos op en neer schuiven (enkel CSS). Elke kolom neemt 10 foto's verder in de lijst, dus elke foto staat
+// hooguit twee keer, in kolommen ver uit elkaar. Enkel de eerste keer dat een foto voorkomt draagt hij een alt-tekst.
+import gallery from '../data/gallery.json';
+const galSeen = new Set<string>();
+const galCols = Array.from({ length: 8 }, (_, c) => Array.from({ length: 10 }, (_, k) => {
+  const p = gallery[(c * 10 + k) % gallery.length];
+  const first = !galSeen.has(p.id); galSeen.add(p.id);
+  return { ...p, first };
+}));
 // toetsenbord van de laptop in de projectensectie: echte rijen met brede toetsen en een spatiebalk
 const kbRows = [Array(14).fill(14.6 / 14), [...Array(13).fill(1), 1.6], [1.6, ...Array(13).fill(1)], [1.9, ...Array(11).fill(1), 1.7], [2.4, ...Array(10).fill(1), 2.2], [1, 1, 1, 1.3, 5, 1.3, 1, 1, 1, 1]];
 const kbH = [9, 16, 16, 16, 16, 16];
@@ -187,10 +193,10 @@ const scenes = [
             {galCols.map((col, c) => (
               <div class="gal__col" style={`--c: ${c}`}>
                 {[0, 1].map((copy) => (
-                  <ul class="gal__set" aria-hidden={copy === 1 || c > 0 ? 'true' : undefined}>
+                  <ul class="gal__set" aria-hidden={copy === 1 ? 'true' : undefined}>
                     {col.map((p) => (
                       <li class="gal__card">
-                        <img src={`/photos/${p.id}-960.webp`} srcset={`/photos/${p.id}-480.webp 480w, /photos/${p.id}-960.webp 960w`} sizes="(max-width: 40rem) 45vw, 20rem" width="960" height={Math.round(960 / p.ratio)} alt={copy === 0 && c === 0 ? p.alt[lang] : ''} fetchpriority="low" decoding="async" />
+                        <img src={`/gallery/${p.id}-960.webp`} srcset={`/gallery/${p.id}-480.webp 480w, /gallery/${p.id}-960.webp 960w`} sizes="(max-width: 40rem) 11rem, 20rem" width="960" height={Math.round(960 / p.ratio)} alt={copy === 0 && p.first ? p.alt[lang] : ''} loading="lazy" decoding="async" />
                       </li>
                     ))}
                   </ul>
