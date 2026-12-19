@@ -92,3 +92,17 @@
   --chip-pad-y: 0.5rem; --chip-pad-x: 0.95rem; --text-track: clamp(1.15rem, 0.7vw + 1rem, 1.6rem);
   --track-indent: 2.25rem; --track-indent-sm: 1.75rem; --track-line-x: 0.3rem; --track-line-inset: 0.9rem; --track-node: 0.7rem; --track-when-w: 9.5rem;
 }
+/* cv (src/styles/cv.css): enkel hier losse waarden */
+:root {
+  --size-cv: 72rem; --radius-cv: 1.25rem; --rule-cv-ring: 1.5px; --size-avatar-s: 5.75rem; --size-cv-logo-s: 1.1rem; --size-cv-side: 17rem;
+  --size-avatar: clamp(6.5rem, 13vw, 10.5rem); --rule-avatar: 4px;
+  --ratio-cv-banner: 4 / 1; --ratio-cv-banner-s: 5 / 2;
+  /* de naam in de banner: zelfde verhoudingen als de LinkedIn-banner (scripts/linkedin-banner.mjs), in cqi van de banner */
+  --text-cv-first: 11.98cqi; --text-cv-last: 3.43cqi; --size-cv-logo: 2.6cqi; --space-cv-logo: 4cqi;
+  --text-cv-first-s: 15.8cqi; --text-cv-last-s: 4.52cqi;
+  --text-cv-name: clamp(1.75rem, 1.6vw + 1.1rem, 2.6rem);
+  --size-cv-dot: 0.65rem; --space-cv-indent: 1.6rem;
+  --color-cv-card: var(--color-paper-2);
+  /* afdruk en pdf: één A4 */
+  --print-root: 8.8pt; --print-gap: 4.5mm; --print-pad: 9mm; --ratio-cv-banner-print: 5 / 1; --size-cv-side-print: 15rem; --size-avatar-print: 7rem; --text-cv-first-print: 9cqi; --text-cv-last-print: 2.58cqi;
+}
