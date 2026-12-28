@@ -49,11 +49,11 @@ trackrecord: een recruiter wil eerst werk zien en pas daarna de tijdlijn.
 
 ## Wat nog ontbreekt (en van wie)
 
-| Wat | Van wie | Waar |
-|---|---|---|
-| Wie de banner bij "Over mij" fotografeerde (ATLAZ-shoot), voor de bronvermelding | Finn | `content.md` > Bronnen, footer |
-| Toestemming van Ground Field om hun site en logo te tonen (klantwerk) | Finn vraagt het aan de klant | projectpagina groundfield |
-| Toestemming van de drie medeoprichters van Skolio | Finn | projectpagina skolio |
+Niets meer (28/12/2026). Wat eerder openstond is afgehandeld:
+
+- De banner bij "Over mij" is Finns eigen foto (ATLAZ-shoot, genomen met een afstandsontspanner).
+- Ground Field en de medeoprichters van Skolio gaven toestemming om hun site en logo te tonen.
+- De gebruikerstest (`gebruikerstest.md`) doet Finn zelf; de resultaten komen in het ontwerpverslag.
 
 ## Bronnen
 
@@ -61,9 +61,10 @@ trackrecord: een recruiter wil eerst werk zien en pas daarna de tijdlijn.
 - **Projectteksten:** de projectsites zelf (driverdash.be, flipforward.be, skolio.be, flavorchef.finnvangronsveld.be,
   ground-field.be), gelezen op 11/12/2026 (Ground Field opnieuw op 28/12/2026).
 - **Foto's in de header:** eigen werk van Finn, Zuid-Afrika 2026 (album "ZUID AFRIKA FINN"). Geen herkenbare gezichten van anderen.
-- **Banner "Over mij":** ATLAZ-fotoshoot (fotograaf nog aan te vullen).
+- **Banner "Over mij":** eigen foto van Finn uit de ATLAZ-fotoshoot, zelf genomen met een afstandsontspanner.
 - **Galerij:** 42 eigen foto's van Finn uit hetzelfde album: geen dubbels, de beste uit elke reeks, geen herkenbare gezichten.
   (De eerdere sectie Interesses met door Gemini gemaakte beelden is op 19/12/2026 vervangen door deze galerij.)
+- **Toestemming klanten:** Ground Field en de medeoprichters van Skolio gaven toestemming om hun site en logo te tonen (dec. 2026).
 - **Schermbeelden van projecten:** zelf gemaakt van de live sites; DriverDash met demogegevens ("Sam").
 - **Lettertype:** Archivo (SIL Open Font License), lokaal via Fontsource.
 - **Logo:** Finns eigen huisstijl.
