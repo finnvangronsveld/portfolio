@@ -13,7 +13,7 @@ Ze komen via LinkedIn, mijn cv of een mail, vaak op hun gsm.
 
 **Wat moet die kunnen:** binnen twee minuten weten wie ik ben, zien wat ik al gebouwd heb, en me een bericht sturen.
 
-**Hoofdtaak:** *"Zoek een project dat Finn zelf gebouwd heeft, bekijk het, en stuur hem daarna een bericht."*
+**Hoofdtaak:** *"Kies een project van Finn dat je leuk vindt en open de website ervan. Ga daarna terug en stuur hem via het contactformulier een vraag over dat project."*
 
 ![Het voorstelscherm: wie ik ben, in twee alinea's en een feitenrij](docs/ontwerpverslag/04-voorstelscherm.jpg)
 
@@ -43,6 +43,9 @@ AI maakte snel veel voorstellen. De keuzes hieronder heb ik zelf gemaakt, vaak t
   Allebei geschrapt. De intro is nu kort: het logo tekent zich en vliegt naar de navbar.
 - **Foto's:** AI stelde foto's voor met een slordige uitsnede (kat, leeuw, olifanten). Ik hield enkel foto's waar de naam
   echt mooi achter het onderwerp valt (de giraf, de schoenen, de auto, de kust).
+- **Interesses werd een galerij:** de sectie met dj, fotografie en auto's had beelden die AI (Gemini) maakte. Ik vond ze
+  saai en niet van mij. Nu staat er een galerij met 42 van mijn eigen foto's uit Zuid-Afrika, gekozen zonder dubbels en
+  zonder herkenbare gezichten.
 - **Beweging:** geen scroll-lock bij de laptop met projecten, geen lichtvlek die de cursor volgt, geen blur in die sectie.
   Het moet vlot blijven, ook op een gewone laptop.
 - **Toegankelijkheid en design system:** een automatische controle vond nog fouten die er bij het bouwen in sloten.
@@ -62,13 +65,16 @@ AI maakte snel veel voorstellen. De keuzes hieronder heb ik zelf gemaakt, vaak t
   bleef "bezig". Opgelost: overgestapt naar Web3Forms, en na 15 seconden verschijnt er een foutmelding met mijn mailadres.
 - **De parallax werkte lokaal, maar niet live.** De minifier plakte `animation-timeline` in de `animation`-regel. Die staat
   nu apart, en ik test altijd de gebouwde site, niet enkel de dev-server.
+- **Een wegwijzer op de 404-pagina liep dood.** Na het vervangen van Interesses door de galerij wees hij nog naar een
+  sectie die niet meer bestond, zonder tekst. Hij wijst nu naar de galerij. Een tweede controle vond ook dat het logo daar
+  maar 26 px breed was; nu is dat 44 px.
 - **Het glas haperde in Firefox.** De lens met brekend licht werkt enkel in Chrome. Firefox en Safari krijgen nu mat glas.
 
 ![Het contactformulier in al zijn statussen: leeg, fout per veld, ongeldig mailadres, laden, verstuurd, mislukt](docs/ontwerpverslag/03-formulier-statussen.jpg)
 
 **Gebruikerstest**
 
-> **NOG IN TE VULLEN DOOR FINN.** Laat 1 à 2 mensen de hoofdtaak doen en kijk toe zonder te helpen.
+> **NOG IN TE VULLEN DOOR FINN.** Laat 1 à 2 mensen de hoofdtaak doen en kijk toe zonder te helpen. Draaiboek: [`gebruikerstest.md`](gebruikerstest.md).
 
 | | Persoon 1 | Persoon 2 |
 |---|---|---|
@@ -86,10 +92,10 @@ AI maakte snel veel voorstellen. De keuzes hieronder heb ik zelf gemaakt, vaak t
 
 ## Tools en modellen
 
-- **Claude** (Anthropic), via Claude Code: richtingen 2, 3 en 4 bouwen, teksten nakijken, toegankelijkheidscontrole, design tokens, contactformulier.
+- **Claude** (Anthropic), via Claude Code: richtingen 2, 3 en 4 bouwen, WebMCP-velden op het formulier (zodat AI-agents het kunnen gebruiken), teksten nakijken, toegankelijkheidscontrole, design tokens, contactformulier.
 - **Cursor**, met Claude: richting 1.
 - **Codex** (OpenAI): mockups voor richting 2.
-- **Google Gemini**: de beelden bij Interesses (draaitafels, camera, auto). Vermeld onderaan de site.
+- **Google Gemini**: de beelden bij de vroegere sectie Interesses (draaitafels, camera, auto). Niet meer op de site: vervangen door eigen foto's.
 - **axe-core** en **Playwright**: automatische controle van contrast, klikzones en breedtes (320, 390 en 1440 px).
 - **Web3Forms**: verstuurt het contactformulier.
 

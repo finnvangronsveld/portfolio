@@ -16,7 +16,7 @@ const srcset = (fg: boolean) => (fg ? fgWidths : widths).map((w) => `/photos/${i
 const signs = [
   { href: '#projecten', key: 'menuProjects' },
   { href: '#track', key: 'menuTrack' },
-  { href: '#interesses', key: 'menuInterests' },
+  { href: '#galerij', key: 'menuGallery' },
   { href: '#contact', key: 'menuContact' },
 ] as const;
 const titles = { nl: site.nl.notFound.title, en: site.en.notFound.title };
@@ -39,8 +39,8 @@ const head = `(function(){var h=document.documentElement;if(/^\\/en(\\/|$)/i.tes
       const o: Lang = l === 'nl' ? 'en' : 'nl';
       return (
         <div class="err__lang" data-l={l} data-title={n.title} lang={l} hidden={l !== 'nl'}>
-          <a class="skip" href={`#fout-${l}`}>{t.skip}</a>
           <header class="err__bar">
+            <a class="skip" href={`#fout-${l}`}>{t.skip}</a>
             <a class="nav__mark err__mark" href={`/${l}/`} aria-label={n.home}><Logo class="err__logo" /></a>
             <a class="lang hero__lang" href={`/${o}/`} hreflang={o} lang={o} data-err-lang={o}><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"></path></svg>{t.otherLang}</a>
           </header>

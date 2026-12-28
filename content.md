@@ -11,7 +11,7 @@ Ze komen via LinkedIn, Finns cv, een mail of een link in een schoolopdracht, vaa
 
 **Wat moet die kunnen:** binnen twee minuten weten wie Finn is, zien wat hij al gebouwd heeft, en hem contacteren.
 
-**Hoofdtaak (voor de gebruikerstest):** "Zoek een project dat Finn zelf gebouwd heeft, bekijk het, en stuur hem daarna een mail."
+**Hoofdtaak (voor de gebruikerstest, zie `gebruikerstest.md`):** "Kies een project van Finn dat je leuk vindt en open de website ervan. Ga daarna terug en stuur hem via het contactformulier een vraag over dat project."
 
 ## Sitemap en volgorde
 
@@ -22,7 +22,7 @@ Ze komen via LinkedIn, Finns cv, een mail of een link in een schoolopdracht, vaa
   #over               Over mij
   #projecten          Projecten          -> /nl/projecten/<id>/  (5 detailpagina's)
   #track              Trackrecord
-  #interesses         Interesses
+  #galerij            Galerij (foto's)
   #contact            Contactformulier
   footer              Mailadres, socials
 /nl/projecten/<id>/   driverdash, flipforward, skolio, flavorchef, groundfield
@@ -30,7 +30,7 @@ Ze komen via LinkedIn, Finns cv, een mail of een link in een schoolopdracht, vaa
 ```
 
 **Waarom deze volgorde:** eerst wie (header, over mij), dan het bewijs (projecten), dan de weg ernaartoe (trackrecord),
-dan de persoon achter het werk (interesses), en als laatste de actie (een bericht sturen). Projecten staan bewust vóór het
+dan de persoon achter het werk (galerij met eigen foto's), en als laatste de actie (een bericht sturen). Projecten staan bewust vóór het
 trackrecord: een recruiter wil eerst werk zien en pas daarna de tijdlijn.
 
 ## Per sectie
@@ -42,31 +42,28 @@ trackrecord: een recruiter wil eerst werk zien en pas daarna de tijdlijn.
 | Projecten (`#projecten`) | Bewijs van wat hij kan, met link naar het echte werk | recruiter én klant | Vijf echte projecten, elk live te bekijken, met een eigen detailpagina |
 | Projectpagina | Per project: waarom, hoe, wat zijn rol was | recruiter én klant | Wat het probleem was en wat Finn er zelf aan deed |
 | Trackrecord (`#track`) | Tijdlijn van school, werk en persoonlijk, filterbaar | recruiter | Hij werkt al sinds 2023 voor klanten, naast school |
-| Interesses (`#interesses`) | De persoon achter het werk | iedereen | Dj (ATLAZ Records), fotografie, auto's (chauffeur bij Get Driven) |
+| Galerij (`#galerij`) | De persoon achter het werk: wat hij ziet als hij reist en fotografeert | iedereen | 42 eigen foto's uit Zuid-Afrika (2026), in schuine kolommen die langzaam schuiven en stilvallen onder de cursor |
 | Contact (`#contact`) | De hoofdtaak afronden: een bericht sturen zonder mailprogramma | recruiter én klant | Naam, e-mail, bericht; lege, laad-, fout- en bedanktstatus |
 | Footer | Contact zonder drempel | iedereen | Mailadres groot, met kopieerknop; socials |
-| 404 (elk onbekend adres) | Een foutmelding met een weg terug | iedereen die verdwaalt | De pagina bestaat niet; grote knop naar de startpagina en wegwijzers naar projecten, trackrecord, interesses en contact; NL, of EN als het adres met /en begint |
+| 404 (elk onbekend adres) | Een foutmelding met een weg terug | iedereen die verdwaalt | De pagina bestaat niet; grote knop naar de startpagina en wegwijzers naar projecten, trackrecord, galerij en contact; NL, of EN als het adres met /en begint |
 
 ## Wat nog ontbreekt (en van wie)
 
 | Wat | Van wie | Waar |
 |---|---|---|
-| Definitieve teksten: `site.ts` noemt alles nog "voorlopige proeftekst" tot na het interview | Finn (interview) | `src/content/site.ts` |
 | Wie de banner bij "Over mij" fotografeerde (ATLAZ-shoot), voor de bronvermelding | Finn | `content.md` > Bronnen, footer |
-| Bevestiging van de bezoeker en de hoofdtaak hierboven | Finn | dit bestand |
 | Toestemming van Ground Field om hun site en logo te tonen (klantwerk) | Finn vraagt het aan de klant | projectpagina groundfield |
 | Toestemming van de drie medeoprichters van Skolio | Finn | projectpagina skolio |
-| Echte foto's bij interesses (nu gemaakt met Gemini), of zo laten met vermelding | Finn | `public/interests/` |
 
 ## Bronnen
 
 - **Feiten over Finn:** de vorige versie van finnvangronsveld.be en Finn zelf (dec. 2026).
 - **Projectteksten:** de projectsites zelf (driverdash.be, flipforward.be, skolio.be, flavorchef.finnvangronsveld.be,
-  groundfield.flipforward.be), gelezen op 11/12/2026.
+  ground-field.be), gelezen op 11/12/2026 (Ground Field opnieuw op 28/12/2026).
 - **Foto's in de header:** eigen werk van Finn, Zuid-Afrika 2026 (album "ZUID AFRIKA FINN"). Geen herkenbare gezichten van anderen.
 - **Banner "Over mij":** ATLAZ-fotoshoot (fotograaf nog aan te vullen).
-- **Beelden bij interesses:** gegenereerd met Google Gemini op vraag van Finn (draaitafels, Sony a7 III, Porsche 911 Turbo S).
-  Vermeld in de footer.
+- **Galerij:** 42 eigen foto's van Finn uit hetzelfde album: geen dubbels, de beste uit elke reeks, geen herkenbare gezichten.
+  (De eerdere sectie Interesses met door Gemini gemaakte beelden is op 19/12/2026 vervangen door deze galerij.)
 - **Schermbeelden van projecten:** zelf gemaakt van de live sites; DriverDash met demogegevens ("Sam").
 - **Lettertype:** Archivo (SIL Open Font License), lokaal via Fontsource.
 - **Logo:** Finns eigen huisstijl.

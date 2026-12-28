@@ -87,7 +87,7 @@ export const cv = {
     ] as Entry[],
     projects: [
       { role: 'FlipForward', org: 'flipforward.be', href: 'https://flipforward.be', when: 'Oct 2026 – now · founder', text: 'Design, build and maintain websites for tradespeople and small businesses in the Kempen, from first meeting to hosting. Deliver a site in two to six weeks. Clients include Bavago and Ground Field.' },
-      { role: 'DriverDash', org: 'driverdash.be', href: 'https://driverdash.be', when: 'Own project', text: 'Conceived, designed and built a web app that turns rides into pay: overtime, night premium and mileage. Live and used by other drivers; Android app in testing on the Play Store.' },
+      { role: 'DriverDash', org: 'driverdash.be', href: 'https://driverdash.be', when: 'Own project', text: 'Conceived, designed and built a web app that turns rides into pay: overtime, night bonus and mileage. Live and used by other drivers; Android app in testing on the Play Store.' },
     ] as Entry[],
     volunteer: [
       { role: 'Leader', org: 'Scouts', when: '15 years, 4 as a leader', text: 'Lead scout activities, now in my fourth year as a leader after eleven years as a member. Took part in the 2023 World Scout Jamboree in South Korea.' },
