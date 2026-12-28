@@ -74,19 +74,40 @@ AI maakte snel veel voorstellen. De keuzes hieronder heb ik zelf gemaakt, vaak t
 
 **Gebruikerstest**
 
-> **NOG IN TE VULLEN DOOR FINN.** Laat 1 à 2 mensen de hoofdtaak doen en kijk toe zonder te helpen. Draaiboek: [`gebruikerstest.md`](gebruikerstest.md).
+Op 28/12/2026 deed één persoon de hoofdtaak terwijl ik toekeek zonder te helpen. Draaiboek: [`gebruikerstest.md`](gebruikerstest.md).
 
-| | Persoon 1 | Persoon 2 |
-|---|---|---|
-| Wie (rol, geen naam) | … | … |
-| Toestel | … | … |
-| Vond een project en opende het? | … | … |
-| Stuurde een bericht? | … | … |
-| Waar twijfelde of zocht die? | … | … |
-| Wat zei die letterlijk? | … | … |
-| Wat pas ik aan? | … | … |
+| | Tester |
+|---|---|
+| Wie | mijn mama, geen IT-achtergrond |
+| Toestel | haar laptop, in de browser |
+| Site gevonden? | ja, heel snel |
+| Project gevonden en geopend? | ja, Skolio, maar niet meteen (zie hieronder) |
+| Bericht gestuurd? | ja, het formulier in één keer juist ingevuld en verstuurd |
 
-*Na de test: wat ik aanpaste, met een screenshot voor en na.* …
+**Wat ik zag**
+1. Ze klikte eerst op het logo bovenaan, omdat ze dacht dat dat het menu was. Bovenaan de pagina is er geen menuknop: de
+   hamburger verschijnt pas als je scrolt.
+2. Ze scrolde, vond Projecten en klikte op Skolio. Er leek niets te gebeuren: enkel het beeld op de laptop wisselde.
+3. Daarna zag ze de link naar de site, maar die stond helemaal onderaan, los van de naam. Ze vond dat wat vergezocht.
+4. Om terug te gaan en contact op te nemen, gebruikte ze de hamburger en daarna Contact. Het formulier liep zonder fouten.
+
+**Wat ik aanpaste**
+- **Menuknop bovenaan.** Naast de taalknop rechtsboven staat nu een hamburger die hetzelfde menu opent. Zo is het menu
+  bereikbaar van bij het eerste scherm. Op een smalle gsm toont de taalknop enkel de wereldbol, zodat alles naast het
+  logo past. (Bij het nakijken bleek ook dat de lege balk bovenaan klikken op de taalknop tegenhield op een gsm. Dat is
+  mee opgelost.)
+
+![Voor en na: rechtsboven staat nu een menuknop naast de taalknop](docs/ontwerpverslag/05-menuknop-voor-na.jpg)
+
+- **Het gekozen project klapt open.** Klik je op een project, dan opent het onder zijn naam: een korte uitleg, een lime
+  knop "Bekijk de site" en de link naar de projectpagina. De andere namen schuiven vloeiend mee. Kies je zelf een project,
+  dan stopt het automatisch doorlopen, zodat wat je koos open blijft.
+
+![Voor en na: de link stond onderaan, nu klapt het gekozen project open met een knop naar de site](docs/ontwerpverslag/06-projecten-voor-na.jpg)
+
+Daarna opnieuw nagekeken op 320, 390 en 1440 px: geen horizontale scrolbalk, geen klikzones onder 44 px en geen fouten in axe.
+Met het toetsenbord: Tab naar een project, Enter opent het, de volgende Tab gaat naar "Bekijk de site". Esc sluit het
+menu en zet de focus terug op de knop waarmee je het opende.
 
 ---
 

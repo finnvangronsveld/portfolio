@@ -71,7 +71,12 @@ const scenes = [
             </div>
           ))}
         </div>
-        <a class="lang hero__lang" href={`/${other}/`} hreflang={other} lang={other} data-lang-switch><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"></path></svg>{t.otherLang}</a>
+        <div class="hero__tools">
+          <a class="lang hero__lang" href={`/${other}/`} hreflang={other} lang={other} data-lang-switch><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"></path></svg><span class="hero__lang-text">{t.otherLang}</span></a>
+          <button class="hero__menu" type="button" data-menu-extra aria-controls="menu" aria-expanded="false" aria-label={t.menuOpen}>
+            <span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
+        </div>
         <div class="container hero__foot">
           <ul class="hero__social">
             <li><a href="https://www.instagram.com/finnvangronsveld/" rel="noopener me" aria-label="Instagram">
@@ -132,20 +137,18 @@ const scenes = [
             </div>
             <ul class="proj__list">
               {t.projects.map((p, i) => (
-                <li class="rv" style={`--i: ${i}`}><button type="button" class:list={['proj__pick', { 'is-active': i === 0 }]} data-item={p.id} aria-pressed={i === 0 ? 'true' : 'false'}><span class="proj__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{p.name}</button></li>
+                <li class:list={['proj__item rv', { 'is-active': i === 0 }]} style={`--i: ${i}`}>
+                  <button type="button" class:list={['proj__pick', { 'is-active': i === 0 }]} data-item={p.id} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`proj-${p.id}`}><span class="proj__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{p.name}</button>
+                  <div class:list={['proj__info', { 'is-active': i === 0 }]} id={`proj-${p.id}`}>
+                    <p>{p.meta}</p>
+                    <div class="proj__links">
+                      <a class="proj__visit" href={`https://${p.host}`} rel="noopener">{projectUi[lang].visit}{' '}<span class="proj__host">{p.host}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+                      <a class="proj__more" href={projectPath(lang, p.id)}>{projectUi[lang].more}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                    </div>
+                  </div>
+                </li>
               ))}
             </ul>
-            <div class="proj__infos rv" style="--i: 6">
-              {t.projects.map((p, i) => (
-                <div class:list={['proj__info', { 'is-active': i === 0 }]}>
-                  <p>{p.meta}</p>
-                  <div class="proj__links">
-                    <a class="proj__more" href={projectPath(lang, p.id)}>{projectUi[lang].more}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-                    <a href={`https://${p.host}`} rel="noopener">{p.host}</a>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
           <div class="laptop" data-visual aria-hidden="true">
             <div class="laptop__scene">

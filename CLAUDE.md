@@ -30,7 +30,7 @@ Proefversie van de landing, een voorstelscherm en een footer:
    de rest van de pagina. In het paneel: genummerde links (de link zelf schuift niet, enkel de inhoud: anders flikkerde
    de hover) en rechts per link een eigen beeld (`menuShots` in `Nav.astro`; Begin = gekozen headerfoto) dat via JS
    (`shots` in `nav.ts`) van onder over het vorige veegt; het laatste blijft staan tussen links. Sluiten: kruis, klik ernaast, Esc, een link of 120 px scrollen. Zonder JS staan er gewone
-   links in een `<noscript>`. De rand van het glas is één uitgespaarde ring van 1 px (`.nav__glass::after`).
+   links in een `<noscript>`. De rand van het glas is één uitgespaarde ring van 1 px (`.nav__glass::after`). Bovenaan staat rechts naast de taalknop een eigen menuknop (`.hero__tools` > `.hero__menu`, `data-menu-extra` in `nav.ts`), want de hamburger in de balk komt pas bij het scrollen (gebruikerstest 28/12). Zolang de balk geen glas heeft, laat `.nav` klikken door (`pointer-events`), behalve op het logo.
 4. Voorstelscherm (`#over`): Finns banner uit de ATLAZ-fotoshoot (`G:/My Drive/ATLAZ/Brand/SOCIALS/PHOTOS/V2/BANNER.jpg`)
    over de volle breedte, de titel groot ACHTER hem (zelfde truc als de header, uitsnede `banner-fg-*.webp` via
    `scripts/banner.py`), de twee alinea's op de lege muur links en rechts, feitenrij eronder. (De lichtvlek die de cursor volgde is weer weg: Finn haatte die.) Afgekeurd: het oude portret ("kut") en de versie
@@ -39,7 +39,7 @@ Proefversie van de landing, een voorstelscherm en een footer:
    één beweging openklapt zodra hij in beeld komt (`is-ready` + `is-open`), GEEN scroll-lock (Finn wou dat niet). Je klikt
    door vijf projecten; het scherm veegt naar het volgende, de tekst wisselt mee. Zolang je niets doet loopt hij zelf door:
    het lime lijntje onder de actieve naam is een CSS-animatie (`proj-progress`, 5,5 s) en `animationend` zet het volgende
-   project; pauze bij hover op de lijst. Geen hover-effect op de laptop en geen blur-filters in deze sectie (Finn: mag niet laggen). Projecten en teksten uit
+   project; pauze bij hover op de lijst. Sinds de gebruikerstest (28/12) klapt het gekozen project open onder zijn naam (`.proj__item` > `.proj__info`: uitleg, lime knop `.proj__visit` naar de site, link naar de projectpagina; zonder JS staan ze allemaal open), de rest schuift mee met een FLIP op `transform`, en na een eigen klik stopt het doorlopen (`is-picked`). Geen hover-effect op de laptop en geen blur-filters in deze sectie (Finn: mag niet laggen). Projecten en teksten uit
    finnvangronsveld.be (`site.ts` > `projects`). Schermbeelden in `public/projects`: sites via `.tmp/shots/shoot.mjs`
    (playwright-core uit `FlipForward/app` + Chrome); DriverDash = drie schermen (dashboard, statistieken, leaderboard) uit de
    Expo-app (`driverdash/native`) in demomodus: `APP_VARIANT=test npx expo export --platform web`, serveren,

@@ -17,6 +17,9 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 
 /* ---------- navbar: balk die een druppel wordt ---------- */
 .nav { --p: 0; position: fixed; z-index: var(--z-nav); top: var(--space-sm); inset-inline: 0; margin-inline: auto; --bar-w: min(var(--nav-bar-max), 100vw - var(--nav-edge)); --menu-w: min(var(--nav-menu-max), 100vw - var(--nav-edge)); --shift: calc((var(--menu-w) - var(--bar-w)) / 2); --mark-pad: var(--space-md); width: var(--bar-w); height: var(--nav-height); display: flex; align-items: center; justify-content: space-between; padding-inline: var(--space-xs); color: var(--color-ink); }
+/* zolang de balk nog geen glas heeft, vangt enkel het logo klikken op: de taal- en menuknop in de header eronder blijven bereikbaar */
+.nav:not(.is-named) { pointer-events: none; }
+.nav:not(.is-named) .nav__mark { pointer-events: auto; }
 .nav__glass { position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-glass); opacity: min(1, var(--p) * 3); clip-path: inset(0 calc((1 - var(--p)) * 41%) round var(--radius-glass)); -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.4); backdrop-filter: blur(var(--blur-glass)) saturate(1.4); box-shadow: 0 var(--glass-shadow-y) var(--glass-shadow-blur) calc(var(--glass-shadow-y) * -1) var(--color-glass-shade); }
 /* tint, glans en één haarfijne lichtrand liggen boven de lens; geen donkere lijn, die las als een vreemde rand */
 .nav__glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, var(--color-glass-sheen), transparent 30%, transparent 75%, var(--color-glass-sheen)), var(--color-glass); }
@@ -234,15 +237,23 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 .proj.is-ready.is-open .proj__pick.is-active::after { animation: proj-progress 5.5s linear 0.2s both; animation-play-state: paused; }
 .proj.is-ready.is-open.is-inview .proj__pick.is-active::after { animation-play-state: running; }
 .proj.is-ready.is-open .proj__side:hover .proj__pick.is-active::after, .proj.is-ready.is-open .proj__side:has(:focus-visible) .proj__pick.is-active::after { animation-play-state: paused; }
+.proj.is-ready.is-picked .proj__pick.is-active::after { animation: none; transform: scaleX(1); }
 @keyframes proj-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .proj__pick:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--offset-focus-tight); opacity: 1; }
-.proj__infos { position: relative; margin-top: var(--space-lg); min-height: var(--proj-info-min); }
-.proj__info { position: absolute; inset: 0 0 auto 0; display: grid; gap: var(--space-sm); opacity: 0; transform: translateY(var(--shift-xl)); transition: opacity 0.2s linear, transform 0.2s linear; }
-.proj__info.is-active { opacity: 1; transform: none; transition: opacity 0.4s var(--ease-out) 0.14s, transform 0.5s var(--ease-out) 0.14s; }
+/* het gekozen project klapt open onder zijn naam: korte uitleg, de site (lime knop) en de projectpagina. Zonder JS staan ze allemaal open. */
+.proj__info { display: grid; gap: var(--space-md); padding: var(--space-md) 0 var(--space-lg); }
+.js .proj__info:not(.is-active) { display: none; }
+.js .proj__info.is-active { animation: proj-in 0.45s var(--ease-out) both; }
+@keyframes proj-in { from { opacity: 0; transform: translateY(var(--shift-lg)); } to { opacity: 1; transform: none; } }
 .proj__info p { color: var(--color-ink-2); max-width: 36ch; }
-.proj__info a { justify-self: start; color: var(--color-ink); text-underline-offset: 0.3em; }
-.proj__info a:hover { color: var(--color-accent); }
-.proj__info a:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--offset-focus); }
+.proj__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
+.proj__visit { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--size-touch); padding: var(--space-xs) var(--space-lg); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; text-decoration: none; transition: transform 0.25s var(--ease-out); }
+.proj__host { font-weight: 500; }
+@media (max-width: 30rem) { .proj__host { position: absolute; width: var(--size-hidden); height: var(--size-hidden); overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+.proj__visit:hover { transform: translateY(calc(var(--shift-xs) * -1)); }
+.proj__visit:active { transform: translateY(var(--shift-xs)); }
+.proj__visit:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--offset-focus); }
+.proj__info .proj__more { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--size-touch); }
 /* de laptop: deksel scharniert op de onderrand, het dek ligt plat naar de kijker toe; we kijken er schuin van boven op */
 .laptop { width: 100%; max-width: var(--laptop-max); justify-self: center; perspective: var(--laptop-perspective); perspective-origin: 50% 0%; padding-bottom: 19%; }
 .laptop__scene { position: relative; margin-inline: 3%; transform-style: preserve-3d; transform: rotateX(-17deg); }
@@ -400,10 +411,19 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-scroll) var(--color-p
 .hero__lang { position: absolute; z-index: 5; top: var(--space-sm); right: var(--gutter); height: var(--nav-height); padding-inline: var(--space-xs); color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; text-decoration: none; }
 .hero__lang:hover { color: var(--color-accent); }
 .hero__lang:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: calc(var(--offset-focus) * -1); }
+/* rechtsboven: taalknop en een menuknop, zodat het menu ook bovenaan bereikbaar is (de hamburger in de balk komt pas bij het scrollen) */
+.hero__tools { position: absolute; z-index: 5; top: var(--space-sm); right: var(--gutter); height: var(--nav-height); display: flex; align-items: center; gap: var(--space-2xs); }
+.hero__tools .hero__lang { position: static; height: auto; min-height: var(--size-touch); }
+.hero__menu { appearance: none; border: 0; background: none; color: var(--color-ink); width: var(--size-touch); height: var(--size-touch); display: grid; place-content: center; gap: var(--burger-gap); cursor: pointer; border-radius: var(--radius-pill); transition: color 0.2s linear; }
+.hero__menu span { display: block; width: var(--burger-line-w); height: var(--burger-line-h); border-radius: var(--burger-line-h); background: currentColor; }
+.hero__menu:hover { color: var(--color-accent); }
+.hero__menu:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: calc(var(--offset-focus) * -1); }
+@media (scripting: none) { .hero__menu { display: none; } }
+@media (max-width: 30rem) { .hero__lang-text { position: absolute; width: var(--size-hidden); height: var(--size-hidden); overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .hero__tools .hero__lang { min-width: var(--size-touch); justify-content: center; } }
 /* taalwissel zonder herladen (src/glass/lang.ts): de tekstblokken vervagen uit, de woorden wisselen, ze vervagen weer in */
 :is(.hero__mid, .hero__lang, .about__title, .about__copy, .about__facts, .proj__side, .gal__head, .track__head, .track__list, .end__top, .end__mid, .end__base, .menu__links, .menu__foot) { transition: opacity 0.45s var(--ease-out); }
 .lang-out :is(.hero__mid, .hero__lang, .about__title, .about__copy, .about__facts, .proj__side, .gal__head, .track__head, .track__list, .end__top, .end__mid, .end__base, .menu__links, .menu__foot) { opacity: 0; transition-duration: 0.24s; }
-@media (prefers-reduced-motion: reduce) { .laptop__shot, .proj__pick, .proj__info, .proj__info.is-active, .track__what { transition-duration: 0.01s; transition-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .js .proj__info.is-active { animation: none; } .laptop__shot, .proj__pick, .proj__visit, .track__what { transition-duration: 0.01s; transition-delay: 0s; } }
 
 
 /* ---------- intro: het logo uit schetslijnen, dat daarna naar zijn plek in de navbar vliegt (src/glass/intro.ts) ---------- */

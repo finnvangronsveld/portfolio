@@ -20,7 +20,7 @@ Dat is de hoofdtaak uit `content.md`: weten wie Finn is, zien wat hij gebouwd he
 |---|---|
 | 1. Site openen | Wacht ze op de intro? Begrijpt ze meteen wiens site dit is? |
 | 2. Project vinden | Scrolt ze naar Projecten of opent ze het menu? Ziet ze dat je op de projectnamen kunt klikken? |
-| 3. Projectsite openen | Vindt ze via de projectpagina de knop naar de echte site? (Die opent in hetzelfde tabblad.) |
+| 3. Projectsite openen | Ziet ze onder het gekozen project de knop "Bekijk de site"? (Die opent in hetzelfde tabblad.) |
 | 4. Terugkeren | Vindt ze de terugknop van de browser, of zoekt ze een link terug? Raakt ze de weg kwijt? |
 | 5. Formulier | Vindt ze Contact? Verstuurt ze eerst iets onvolledigs (foutmelding)? Ziet ze "Bedankt"? |
 

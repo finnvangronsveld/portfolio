@@ -137,7 +137,11 @@ const scrim = document.querySelector<HTMLElement>('[data-menu-scrim]');
 if (toggle && menu) {
   const root = document.documentElement;
   let openedAt = 0;
+  // extra menuknop rechtsboven in de header (naast de taalknop): opent hetzelfde menu, ook als de balk nog geen hamburger toont
+  const extras = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-menu-extra]'));
+  let opener: HTMLElement = toggle;
   const set = (open: boolean) => {
+    extras.forEach((b) => b.setAttribute('aria-expanded', String(open)));
     root.classList.toggle('menu-open', open);
     root.classList.toggle('menu-closing', !open);
     if (!open) setTimeout(() => root.classList.remove('menu-closing'), 650);
@@ -145,14 +149,16 @@ if (toggle && menu) {
     toggle.setAttribute('aria-label', (open ? toggle.dataset.close : toggle.dataset.open) ?? '');
     menu.inert = !open;
     openedAt = window.scrollY;
-    if (open) menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true }); else update();
+    update(); // bovenaan heeft de balk nog geen glas: open zet hem meteen in de vorm met hamburger (kruis)
+    if (open) menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
   };
   toggle.addEventListener('click', () => set(!root.classList.contains('menu-open')));
   scrim?.addEventListener('click', () => set(false));
   menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); toggle.focus(); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); opener.focus(); opener = toggle; } });
   addEventListener('scroll', () => { if (root.classList.contains('menu-open') && Math.abs(window.scrollY - openedAt) > 120) set(false); }, { passive: true });
   toggle.addEventListener('click', () => { if (root.classList.contains('menu-open')) shots.reset(); });
+  extras.forEach((b) => b.addEventListener('click', () => { opener = b; set(true); shots.reset(); }));
 }
 
 // Het beeld naast de menulinks. Vroeger deed CSS dit met :hover per beeld: bij snel heen en weer ging een beeld dat

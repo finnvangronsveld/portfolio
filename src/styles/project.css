@@ -2,8 +2,6 @@
  * Enkel tokens uit tokens.css; de breekpunten in @media kunnen geen var() gebruiken en volgen die van site.css. */
 
 /* ---------- link in het projectoverzicht op de startpagina ---------- */
-.proj__infos { min-height: var(--size-proj-info); }
-.proj__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-lg); }
 .proj__info .proj__links a { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--size-touch); }
 .proj__info .proj__more { font-weight: 600; text-decoration: none; color: var(--color-accent); }
 .proj__more svg { transition: transform 0.35s var(--ease-out); }

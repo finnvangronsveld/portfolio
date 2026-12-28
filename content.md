@@ -53,7 +53,7 @@ Niets meer (28/12/2026). Wat eerder openstond is afgehandeld:
 
 - De banner bij "Over mij" is Finns eigen foto (ATLAZ-shoot, genomen met een afstandsontspanner).
 - Ground Field en de medeoprichters van Skolio gaven toestemming om hun site en logo te tonen.
-- De gebruikerstest (`gebruikerstest.md`) doet Finn zelf; de resultaten komen in het ontwerpverslag.
+- De gebruikerstest (`gebruikerstest.md`) is gedaan op 28/12/2026; resultaten en aanpassingen staan in het ontwerpverslag.
 
 ## Bronnen
 
