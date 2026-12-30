@@ -1,7 +1,7 @@
 # Ontwerpverslag: finnvangronsveld.be
 
 Individuele opdracht UI/UX, Thomas More 2026-2027. Live: https://finnvangronsveld.be · Repo: https://github.com/finnvangronsveld/portfolio
-Ook als pdf: [`ontwerpverslag.pdf`](ontwerpverslag.pdf) · Inhoudsplan: [`content.md`](content.md) · Werkafspraken: [`AGENTS.md`](AGENTS.md) · Design system: [`src/styles/tokens.css`](src/styles/tokens.css)
+Bij dit verslag horen het [inhoudsplan](content.md), de [werkafspraken voor AI-tools](AGENTS.md) en het [design system](src/styles/tokens.css), allemaal in de repo.
 
 ---
 
@@ -56,14 +56,14 @@ AI maakte snel veel voorstellen. De keuzes hieronder heb ik zelf gemaakt, vaak t
   - op 320 px vielen het mail-icoon en de laatste foto van het scherm (zie hierboven: links voor, rechts na);
   - de fotokiezer, de scrolpijl en de filterknoppen waren kleiner dan 44 px;
   - niet-actieve projectnamen haalden maar 3,3:1 contrast, nu boven 4,5:1;
-  - zo'n 170 losse `px`- en `rem`-waarden staan nu als tokens met een naam in `tokens.css`.
+  - zo'n 170 losse maten (in px en rem) staan nu als tokens met een naam in één bestand met design tokens.
 
 ## 4. Wat liep mis, en hoe loste ik het op?
 
 **Tijdens het bouwen**
 - **Het contactformulier verstuurde niets.** De eerste dienst (FormSubmit) gaf een serverfout of antwoordde niet, en de knop
   bleef "bezig". Opgelost: overgestapt naar Web3Forms, en na 15 seconden verschijnt er een foutmelding met mijn mailadres.
-- **De parallax werkte lokaal, maar niet live.** De minifier plakte `animation-timeline` in de `animation`-regel. Die staat
+- **De parallax werkte lokaal, maar niet live.** Bij het bouwen voegde de minifier twee CSS-regels voor de animatie samen tot één ongeldige regel. Die staat
   nu apart, en ik test altijd de gebouwde site, niet enkel de dev-server.
 - **Een wegwijzer op de 404-pagina liep dood.** Na het vervangen van Interesses door de galerij wees hij nog naar een
   sectie die niet meer bestond, zonder tekst. Hij wijst nu naar de galerij. Een tweede controle vond ook dat het logo daar
@@ -74,7 +74,7 @@ AI maakte snel veel voorstellen. De keuzes hieronder heb ik zelf gemaakt, vaak t
 
 **Gebruikerstest**
 
-Op 28/12/2026 deed één persoon de hoofdtaak terwijl ik toekeek zonder te helpen. Draaiboek: [`gebruikerstest.md`](gebruikerstest.md).
+Op 28/12/2026 deed één persoon de hoofdtaak terwijl ik toekeek zonder te helpen. Het volledige [draaiboek van de test](gebruikerstest.md) staat in de repo.
 
 | | Tester |
 |---|---|
