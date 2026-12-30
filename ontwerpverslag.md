@@ -1,7 +1,7 @@
 # Ontwerpverslag: finnvangronsveld.be
 
 Individuele opdracht UI/UX, Thomas More 2026-2027. Live: https://finnvangronsveld.be · Repo: https://github.com/finnvangronsveld/portfolio
-Inhoudsplan: [`content.md`](content.md) · Werkafspraken: [`AGENTS.md`](AGENTS.md) · Design system: [`src/styles/tokens.css`](src/styles/tokens.css)
+Ook als pdf: [`ontwerpverslag.pdf`](ontwerpverslag.pdf) · Inhoudsplan: [`content.md`](content.md) · Werkafspraken: [`AGENTS.md`](AGENTS.md) · Design system: [`src/styles/tokens.css`](src/styles/tokens.css)
 
 ---
 
