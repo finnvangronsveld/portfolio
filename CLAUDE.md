@@ -33,8 +33,8 @@ Proefversie van de landing, een voorstelscherm en een footer:
    links in een `<noscript>`. De rand van het glas is één uitgespaarde ring van 1 px (`.nav__glass::after`). Bovenaan staat rechts naast de taalknop een eigen menuknop (`.hero__tools` > `.hero__menu`, `data-menu-extra` in `nav.ts`), want de hamburger in de balk komt pas bij het scrollen (gebruikerstest 28/12). Zolang de balk geen glas heeft, laat `.nav` klikken door (`pointer-events`), behalve op het logo.
 4. Voorstelscherm (`#over`): Finns banner uit de ATLAZ-fotoshoot (`G:/My Drive/ATLAZ/Brand/SOCIALS/PHOTOS/V2/BANNER.jpg`)
    over de volle breedte, de titel groot ACHTER hem (zelfde truc als de header, uitsnede `banner-fg-*.webp` via
-   `scripts/banner.py`), de twee alinea's op de lege muur links en rechts, feitenrij eronder. (De lichtvlek die de cursor volgde is weer weg: Finn haatte die.) Afgekeurd: het oude portret ("kut") en de versie
-   met een lichte band boven de foto ("nog altijd niet").
+   `scripts/banner.py`), de twee alinea's op de lege muur links en rechts, feitenrij eronder. (De lichtvlek die de cursor volgde is weer weg: Finn wou die niet.) Afgekeurd: het oude portret en de versie
+   met een lichte band boven de foto.
 4b. Projecten (`#projecten`, `src/glass/projects.ts`): een CSS-3D-laptop (deksel, toetsen, trackpad, rand, schaduw) die in
    één beweging openklapt zodra hij in beeld komt (`is-ready` + `is-open`), GEEN scroll-lock (Finn wou dat niet). Je klikt
    door vijf projecten; het scherm veegt naar het volgende, de tekst wisselt mee. Zolang je niets doet loopt hij zelf door:
@@ -97,11 +97,11 @@ Proefversie van de landing, een voorstelscherm en een footer:
    pagina: een inline script in de head zet `l-en` als het adres met /en begint; de taalknop wisselt de blokken zonder
    herladen (geen `lang.ts`). Zonder JS: NL met een gewone link naar `/en/`. `Base.astro` heeft daarvoor `bare` (geen
    intro, glas, skiplink of scripts; de scripts van de hoofdpagina staan nu in `src/layouts/SiteScripts.astro`).
-6. Kleur: donkerblauw uit Finns huisstijl als basis, lime als accent (het bruin van eerst vond hij lelijk).
+6. Kleur: donkerblauw uit Finns huisstijl als basis, lime als accent (het bruin van eerst viel af).
 
-Wat Finn afkeurde (niet opnieuw doen): de zandkleurige layout met losse afdrukken ("lelijk"), een trage intro met
-laadlijn en cirkel ("mega kut"), de overgang waarbij je door het logo naar de site zoomt ("kut"), bruine sitekleur,
-een navbar die half gevormd blijft hangen bij een beetje scrollen, een donkere rand rond het glas, het font Bricolage Grotesque ("basisfont beu"), een te grote naam.
+Wat Finn afkeurde (niet opnieuw doen): de zandkleurige layout met losse afdrukken, een trage intro met
+laadlijn en cirkel, de overgang waarbij je door het logo naar de site zoomt, bruine sitekleur,
+een navbar die half gevormd blijft hangen bij een beetje scrollen, een donkere rand rond het glas, het font Bricolage Grotesque (te gewoon), een te grote naam.
 Finn kijkt mee in Zen (Firefox): altijd ook de Firefox-weg van de lens nakijken (`?lens=clone` dwingt die af in Chrome).
 
 Huisstijl: `G:\My Drive\Finn Vangronsveld5 LOGO` (SVG van het icoon, PNG's van het woordmerk). Het icoon staat in
@@ -116,7 +116,7 @@ Python, React, SQL). Die site heeft nog lege plekken tussen haakjes: dat zijn de
 ## Stack en structuur
 - Astro 7 + TypeScript, geen UI-framework. Statische HTML per taal: `src/pages/{nl,en}/index.astro`, `/` stuurt door naar `/nl/`.
 - `src/components/Page.astro` is de pagina, `src/layouts/Base.astro` de schil (intro-overlay, SVG-filter `#drop`, scripts).
-- `src/content/site.ts`: alle zichtbare tekst per taal (nu proeftekst).
+- `src/content/site.ts`: alle zichtbare tekst per taal (echte feiten, bronnen in `content.md`).
 - `src/styles/{tokens,base,site}.css`: alle kleuren en fonts via tokens in `tokens.css`. Font lokaal via Fontsource:
   Archivo Variable (breed en zwaar voor koppen, `wdth` 125 / 900; gewoon voor tekst).
 - `src/glass/nav.ts`: bouwt een verplaatsingskaart (canvas naar PNG) voor `feDisplacementMap` (filter `#drop` in Base)
@@ -125,8 +125,6 @@ Python, React, SQL). Die site heeft nog lege plekken tussen haakjes: dat zijn de
   meescrollende kopie met lens haperde bij scrollen en bestaat enkel nog achter `?lens=clone` (klasse `glass-clone`). Instellingen: `BEZEL`, `STRENGTH`, `DISTANCE`.
 - `src/glass/intro.ts` + de `intro-*`-regels in `site.css`: de intro. Klasse `intro` komt van een inline script in de head
   (niet bij "minder beweging", niet na een taalwissel); `intro-go` start het opkomen van de inhoud.
-- `src/liquid/`: onafgewerkte motor voor een vrij bewegend waterwezen (WebGL2-shader, renderer, stoffen, geluid).
-  Wordt nu nergens geladen. `director.ts`, `sim.ts` en `main.ts` bestaan nog niet of zijn leeg.
 - `scripts/cutout_ai.py <id> <foto> <ai|sky> [uitsnede|-] [focus]` (focus = vak rond een klein onderwerp, geeft een veel fijner masker; masker wordt verhard en 1 px ingekrompen) maakt een headerfoto plus voorgrondlaag (`ai` = rembg, lokaal model;
   `sky` = alles wat donkerder is dan de lucht). Venv in `.tmp/venv` (`pip install "rembg[cpu]" pillow numpy`).
   `scripts/extend_sky.py` rekt de egale lucht bovenaan uit om een onderwerp omlaag te schuiven (gebruikt voor de kale boom).
@@ -151,11 +149,10 @@ Python, React, SQL). Die site heeft nog lege plekken tussen haakjes: dat zijn de
   assets hij wil. Niet zelf een account maken of credits uitgeven.
 - Glas: in Chrome nagekeken via beide wegen; in Zen kijkt Finn zelf na.
 - Interview met Finn per thema (hij wil uitgebreid bevraagd worden), daarna echte inhoud in `src/content`.
-- Beslissen of het vrij bewegende waterwezen (`src/liquid`) er nog komt, of dat het glas van de navbar de richting wordt.
 - Geluid: bronnen (enkel CC0) eerst aan Finn voorleggen, pas daarna downloaden; `CREDITS.md` bijhouden.
 - De lens-kopie is nog niet in echte Firefox/Zen en Safari nagekeken, enkel afgedwongen in Chrome.
 - De breedteverhouding van de naam (0.316 / 0.0905 in `site.css`) is opgemeten voor Archivo; bij een ander font opnieuw meten.
-- Git: repo `finnvangronsveld/portfolio` (privé, branch main), eerste commit 9/12/2026. De oude repo's heten nu
+- Git: repo `finnvangronsveld/portfolio` (publiek sinds 19/12/2026, branch main), eerste commit 9/12/2026. De oude repo's heten nu
   `old-portfolio-2026` (daaruit draait wellicht de huidige finnvangronsveld.be op Railway), `old-portfolio-personal`, `old-portfolio-v1`.
 - Hosting (live sinds 9/12/2026): Railway-project `portfolio-2026`, service `lab-main` bouwt uit `finnvangronsveld/portfolio`
   (main, auto-deploy bij push) en draagt finnvangronsveld.be + www. Build/start via `railway.json` (`npm run build`,
